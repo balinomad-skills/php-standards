@@ -277,8 +277,6 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 - https://raw.githubusercontent.com/laravel/docs/13.x/pint.md
 - Official Laravel 13 support policy: https://raw.githubusercontent.com/laravel/docs/13.x/releases.md
 - https://raw.githubusercontent.com/laravel/docs/13.x/testing.md
-- https://raw.githubusercontent.com/laravel/framework/12.x/src/Illuminate/Database/Eloquent/Attributes/Fillable.php
-- https://raw.githubusercontent.com/laravel/framework/12.x/src/Illuminate/Database/Eloquent/Attributes/Unguarded.php
 - https://raw.githubusercontent.com/laravel/framework/12.x/src/Illuminate/Database/Migrations/MigrationCreator.php
 - CSRF and request-forgery middleware: https://raw.githubusercontent.com/laravel/framework/12.x/src/Illuminate/Foundation/Configuration/Middleware.php
 - https://raw.githubusercontent.com/laravel/framework/12.x/src/Illuminate/Foundation/Http/Middleware/ValidateCsrfToken.php
@@ -291,7 +289,6 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 - https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Foundation/Http/Middleware/ValidateCsrfToken.php
 - https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Foundation/Http/Middleware/VerifyCsrfToken.php
 - Composer constraints: https://raw.githubusercontent.com/laravel/framework/v13.0.0/composer.json requires ph...: https://raw.githubusercontent.com/laravel/framework/v12.0.0/composer.json
-- https://raw.githubusercontent.com/laravel/framework/v12.3.0/src/Illuminate/Database/Eloquent/Attributes/Scope.php
 - https://raw.githubusercontent.com/laravel/framework/v12.4.0/src/Illuminate/Database/Eloquent/Attributes/Scope.php
 - Composer constraints: https://raw.githubusercontent.com/laravel/framework/v13.0.0/composer.json
 - https://raw.githubusercontent.com/laravel/pint/main/resources/presets/laravel.php
@@ -312,7 +309,6 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 - https://raw.githubusercontent.com/symfony/symfony/6.4/CHANGELOG-6.4.md
 - https://raw.githubusercontent.com/symfony/symfony/6.4/composer.json
 - https://raw.githubusercontent.com/symfony/symfony/6.4/src/Symfony/Bundle/SecurityBundle/DependencyInjection/SecurityExtension.php
-- https://raw.githubusercontent.com/symfony/symfony/6.4/src/Symfony/Component/Security/Core/Authorization/Voter/Vote.php
 - https://raw.githubusercontent.com/symfony/symfony/6.4/src/Symfony/Component/Security/Core/Authorization/Voter/Voter.php
 - https://raw.githubusercontent.com/symfony/symfony/6.4/src/Symfony/Component/Validator/Exception/ValidationFailedException.php
 - https://raw.githubusercontent.com/symfony/symfony/7.4/CHANGELOG-7.4.md
@@ -342,8 +338,7 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 
 ### CodeIgniter
 
-- Latest release: CodeIgniter 4.7.7, released 2026-12-06. Sources: https://codeigniter.com/user_guide/changel...: https://api.github.com/repos/codeigniter4/CodeIgniter4/releases/tags/v4.7.7
-- Latest release: CodeIgniter 4.7.7, released 2026-12-06. Sources: https://codeigniter.com/user_guide/changelogs/v4.7.7.html
+- Latest release: CodeIgniter 4.7.7, released 2026-12-06. Sources: https://codeigniter.com/user_guide/changelogs/v4.7.7.html and https://api.github.com/repos/codeigniter4/CodeIgniter4/releases/tags/v4.7.7
 - https://codeigniter.com/user_guide/cli/spark_commands.html
 - Documentation pages: https://codeigniter.com/user_guide/concepts/services.html
 - https://codeigniter.com/user_guide/dbmgmt/migration.html
