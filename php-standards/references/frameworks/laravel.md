@@ -1,0 +1,262 @@
+# Laravel Conventions
+
+Loaded for the session when `laravel/framework` or an `artisan` file is detected. Extends the universal reference files.
+
+## Version policy
+
+Baseline prompt default: **Laravel 13**. New-project recommendation: **Laravel 13**.
+
+| Laravel        | Status                               | Supported PHP  | Support window                                           | Notes                                                                                                                |
+| -------------- | ------------------------------------ | -------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| 13.x           | Baseline; new-project target         | 8.3 to 8.6     | Bug fixes to Q3 2027; security fixes to 2028-03-17       | Use `$fillable` or `#[Fillable]`; `PreventRequestForgery`; `#[Scope]`; `larastan/larastan`.                          |
+| 12.x           | Override only; security-only warning | 8.2 to 8.5     | Bug fixes ended 2026-08-13; security fixes to 2027-02-24 | Use `$fillable`; `ValidateCsrfToken`; `#[Scope]` from 12.4; legacy `scope` prefix in 12.0 to 12.3; no `#[Fillable]`. |
+| 11.x and older | Unsupported; end of life             | None supported | Laravel 11 end of life 2026-03-12                        | Report end of life and stop code generation until the user chooses a supported version.                              |
+
+Laravel 12 is override-only. It is older than the Laravel 13 baseline and receives security fixes only. Upgrade to Laravel 13 when the project PHP version allows it.
+
+Laravel 13 supports PHP 8.3 to 8.6. Laravel 12 supports PHP 8.2 to 8.5. PHP 8.1 cannot run a supported Laravel version.
+
+## Naming deviations from universal rules
+
+Follow `references/naming.md` for universal naming rules; the table and interface section below record Laravel-specific deviations.
+
+| Element             | Laravel convention            | Note                                       |
+| ------------------- | ----------------------------- | ------------------------------------------ |
+| Database columns    | `snake_case`                  | e.g. `first_name`, `created_at`            |
+| Database tables     | `snake_case` plural           | e.g. `users`, `order_items`                |
+| Eloquent model      | PascalCase singular           | e.g. `User`, `OrderItem`                   |
+| Migration file      | `snake_case` timestamp prefix | `2024_01_15_000000_create_users_table.php` |
+| Route name          | `dot.notation`                | `users.index`, `admin.users.show`          |
+| Config key          | `snake_case`                  | `config('app.debug')`                      |
+| Blade view file     | `snake_case` or `kebab-case`  | `user_profile.blade.php`                   |
+| Job class           | PascalCase verb phrase        | `ProcessPaymentRefund`                     |
+| Event class         | PascalCase past tense         | `OrderShipped`                             |
+| Listener class      | PascalCase verb phrase        | `SendShipmentNotification`                 |
+| Policy class        | PascalCase + `Policy`         | `UserPolicy`, `OrderPolicy`                |
+| Observer class      | PascalCase + `Observer`       | `UserObserver`                             |
+| Rule class          | PascalCase                    | `ValidPhoneNumber`                         |
+| Form Request        | PascalCase + `Request`        | `StoreUserRequest`                         |
+| API Resource        | PascalCase + `Resource`       | `UserResource`                             |
+| Resource Collection | PascalCase + `Collection`     | `UserCollection`                           |
+
+## Interfaces: no suffix (Laravel convention)
+
+```php
+// GOOD
+interface UserRepository { ... }
+interface PaymentGateway { ... }
+
+// BAD in Laravel
+interface UserRepositoryInterface { ... }
+```
+
+## Eloquent and database
+
+Prefer Eloquent for application queries. Use the Query Builder for complex aggregations. Use raw PDO via `DB::statement()` only for DDL and bulk operations.
+
+Use eager loading to prevent N+1 queries (see `references/performance.md`):
+
+```php
+// GOOD: Eloquent with eager loading to prevent N+1
+$orders = Order::with(['customer', 'items.product'])
+    ->whereStatus(Status::Pending)
+    ->latest()
+    ->paginate(25);
+
+// BAD: N+1
+$orders = Order::all();
+foreach ($orders as $order) {
+    echo $order->customer->name; // query per iteration
+}
+```
+
+- Mass assignment: follow `references/security.md`. Laravel 12 and 13 use `$fillable`; Laravel 13 also supports `#[Fillable]`. Laravel 12 has no `#[Fillable]` attribute.
+- Use `->sole()` instead of `->first()` when exactly one result is expected.
+- Use `->firstOrFail()` / `->findOrFail()` to throw a 404 automatically.
+- Scope frequently-used query conditions with local scopes. Laravel 12.4 and later 12.x releases and Laravel 13 support `#[Scope]` on a protected method. Laravel 12.0 to 12.3 use the legacy `public function scopeActive(Builder $query): void` prefix.
+
+```php
+use Illuminate\Database\Eloquent\Attributes\Scope;
+
+#[Scope]
+protected function active(Builder $query): void
+{
+    $query->where('status', Status::Active);
+}
+```
+
+## Form Requests for validation
+
+Move validation out of controllers into dedicated Form Request classes:
+
+```php
+// GOOD: validation in its own class
+class StoreUserRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'email'    => ['required', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'min:12', 'confirmed'],
+            'name'     => ['required', 'string', 'max:100'],
+        ];
+    }
+
+    public function authorize(): bool
+    {
+        return true;
+    }
+}
+
+// GOOD: controller receives a validated, typed object
+public function store(StoreUserRequest $request): RedirectResponse
+{
+    User::create($request->validated());
+    return redirect()->route('users.index');
+}
+```
+
+## API Resources
+
+Always wrap API responses in Resource classes; never return Eloquent models directly:
+
+```php
+class UserResource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id'         => $this->id,
+            'name'       => $this->name,
+            'email'      => $this->email,
+            'created_at' => $this->created_at->toISOString(),
+        ];
+    }
+}
+
+// Controller
+return new UserResource($user);
+return UserResource::collection($users);
+```
+
+## Service classes
+
+Controllers must be thin. Business logic goes in Service classes (see `references/project-structure.md`):
+
+```php
+// GOOD: controller delegates to a service
+class UserController extends Controller
+{
+    public function __construct(private UserService $users) {}
+
+    public function store(StoreUserRequest $request): UserResource
+    {
+        $user = $this->users->create($request->validated());
+        return new UserResource($user);
+    }
+}
+```
+
+Avoid `App\Http\Controllers\*` reaching into database queries directly.
+
+## Dependency injection
+
+Use the service container for dependency injection. Bind interfaces to implementations in a Service Provider:
+
+```php
+// AppServiceProvider
+public function register(): void
+{
+    $this->app->bind(
+        \App\Contracts\PaymentGateway::class,
+        \App\Services\StripePaymentGateway::class,
+    );
+}
+```
+
+Inject via constructor, not `app()` or `resolve()` in business logic.
+
+## Jobs and queues
+
+Slow operations (email, PDF, third-party API calls) MUST be dispatched as queued jobs (see `references/performance.md`). Never block the HTTP response cycle:
+
+```php
+// GOOD
+SendWelcomeEmail::dispatch($user)->onQueue('emails');
+
+// BAD: blocks the HTTP response
+Mail::to($user)->send(new WelcomeMail($user));
+```
+
+Use Laravel Horizon for Redis queue monitoring in production. Horizon requires a Redis queue connection and is not compatible with Redis Cluster.
+
+## Events and Listeners
+
+Prefer events for decoupling side effects:
+
+```php
+// Fire event; listeners handle side effects
+OrderShipped::dispatch($order);
+
+// Listener (auto-discovered from app/Listeners)
+class SendShipmentNotification implements ShouldQueue
+{
+    public function handle(OrderShipped $event): void
+    {
+        $event->order->customer->notify(new ShipmentNotification($event->order));
+    }
+}
+```
+
+Register listeners manually with `Event::listen()` in `AppServiceProvider::boot()`.
+
+## Toolchain (Laravel)
+
+| Tool           | Laravel recommendation                                           |
+| -------------- | ---------------------------------------------------------------- |
+| `php-cs-fixer` | **Laravel Pint** (`laravel/pint`) - wraps PHP CS Fixer           |
+| `phpstan`      | **Larastan** (`larastan/larastan`) - PHPStan + Laravel extension |
+| `phpunit`      | **Pest** (`pestphp/pest`) - recommended in the Laravel ecosystem |
+
+These entries are recommendations, not overrides of the universal formatting rule in `SKILL.md` or the toolchain guidance in `references/toolchain.md`. Run Laravel Pint with rules aligned to PSR-12 / PER Coding Style. Use `vendor/bin/pint --preset psr12` or `vendor/bin/pint --preset per`, or set the `preset` in `pint.json`.
+
+```bash
+composer require --dev laravel/pint larastan/larastan pestphp/pest
+vendor/bin/pint                  # format
+vendor/bin/phpstan analyse       # analyze
+php artisan test                 # run tests (wraps PHPUnit/Pest)
+```
+
+For the Larastan extension include and PHPStan configuration, see `references/toolchain.md`.
+
+## Testing (Laravel)
+
+Use Pest with Laravel's test helpers:
+
+```php
+it('creates a user', function (): void {
+    $response = $this->postJson('/api/users', [
+        'name'  => 'Alice',
+        'email' => 'alice@example.com',
+    ]);
+
+    $response->assertCreated()
+             ->assertJsonPath('data.email', 'alice@example.com');
+
+    $this->assertDatabaseHas('users', ['email' => 'alice@example.com']);
+});
+```
+
+- Use `RefreshDatabase` (or `LazilyRefreshDatabase`) trait to reset state.
+- Use model factories for test data; never raw SQL inserts.
+- Use `actingAs($user)` for authenticated requests.
+- Test jobs, events, and notifications with `Queue::fake()`, `Event::fake()`, `Notification::fake()`.
+
+## Security (Laravel-specific)
+
+Follow `references/security.md` for universal security rules. The items below add Laravel API specifics.
+
+- CSRF and request-forgery protection: Laravel 12 uses `ValidateCsrfToken` in the `web` middleware group; Laravel 13 uses `PreventRequestForgery`, which also checks `Sec-Fetch-Site`. API routes use Sanctum or token auth instead (see `references/security.md`).
+- Mass assignment: follow `references/security.md`. Laravel 12 and 13 use `$fillable`; Laravel 13 also supports `#[Fillable]`.
+- SQL: use Eloquent or parameterized query builder. Never use raw string interpolation in `DB::select()` (see `references/security.md`).
+- File uploads: use `Storage::putFile()` with a disk outside the document root. Validate the MIME type with the `mimes:` rule (see `references/security.md`).

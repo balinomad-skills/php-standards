@@ -1,0 +1,173 @@
+# Performance
+
+## OPcache
+
+Enable OPcache in production: it is the single biggest PHP performance lever:
+
+```ini
+; php.ini
+opcache.enable=1
+opcache.memory_consumption=256
+opcache.interned_strings_buffer=16
+opcache.max_accelerated_files=20000
+opcache.validate_timestamps=0  ; disable in production (restart to clear)
+opcache.save_comments=1        ; keep docblock annotations (Doctrine, PHPUnit)
+opcache.enable_cli=0
+```
+
+In development, keep `validate_timestamps=1` so file changes take effect immediately.
+
+Attributes remain available when `opcache.save_comments=0`. Docblock annotations and docblocks require `opcache.save_comments=1`.
+
+## JIT compilation (PHP 8.0+)
+
+JIT benefits CPU-bound workloads (image processing, mathematical computation). For typical web applications (I/O-bound), the gain is marginal:
+
+```ini
+opcache.jit_buffer_size=128M
+opcache.jit=tracing          ; tracing mode: best for web
+```
+
+Benchmark before enabling in production; JIT increases memory usage.
+
+## Application-level caching
+
+Cache results that are expensive to compute and unlikely to change frequently:
+
+```php
+// PSR-16 SimpleCache interface
+$key = "users.page.$page";
+$miss = new \stdClass();
+$users = $cache->get($key, $miss);
+if ($users === $miss) {
+    $users = $this->repository->paginate($page);
+    $cache->set($key, $users, 300);
+}
+
+// PSR-6 CacheItemPool interface
+$item = $pool->getItem("user.$id");
+if (!$item->isHit()) {
+    $item->set($this->repository->find($id))
+         ->expiresAfter(300);
+    $pool->save($item);
+}
+return $item->get();
+```
+
+PSR-16 and PSR-6 require support for cache keys of up to 64 characters that contain only letters, digits, `_`, and `.`. Both reserve `{}()/\@:`.
+
+Use `has()` only to inspect or preload the cache outside request handling. Do not use `has()` to decide whether to read or write an entry during a request. Another process can remove the entry between `has()` and the next cache call. Use `get()` with a default value, as in the PSR-16 example above.
+
+Use Redis or Memcached for shared caches in multi-server deployments. APCu caches data on one server. Outside Windows, it uses shared memory across processes. On Windows, it is per-process. APCu is not shared across servers.
+
+## Database query optimization
+
+- Retrieve only the columns you need. Avoid `SELECT *`.
+- Use eager loading to prevent N+1 queries:
+
+```php
+// BAD: N+1 (one query per user's posts)
+$users = User::all();
+foreach ($users as $user) {
+    echo $user->posts->count();  // query per iteration
+}
+
+// GOOD: 2 queries total
+$users = User::with('posts')->get();
+foreach ($users as $user) {
+    echo $user->posts->count();
+}
+```
+
+- Add database indexes on columns used in `WHERE`, `JOIN`, and `ORDER BY`.
+- Use `EXPLAIN` / `EXPLAIN ANALYZE` to examine slow queries.
+- Paginate large result sets; never load unbounded result sets into memory.
+- Use chunked processing for large batches:
+
+```php
+User::query()->chunkById(500, function (Collection $users) {
+    foreach ($users as $user) {
+        dispatch(new SendReminderJob($user));
+    }
+});
+```
+
+## Memory management
+
+Unset large variables as soon as they are no longer needed:
+
+```php
+$largeArray = fetchMillionRows();
+process($largeArray);
+unset($largeArray); // free memory before the next step
+```
+
+Use generators for streaming large datasets instead of loading into an array:
+
+```php
+function readCsvRows(string $path): \Generator
+{
+    $handle = fopen($path, 'r');
+    try {
+        while (($row = fgetcsv($handle)) !== false) {
+            yield $row;
+        }
+    } finally {
+        fclose($handle);
+    }
+}
+
+foreach (readCsvRows('/data/large.csv') as $row) {
+    import($row);
+}
+```
+
+## HTTP responses
+
+- Return early from controllers rather than nesting conditionals.
+- Use HTTP caching headers (`Cache-Control`, `ETag`, `Last-Modified`) for responses that don't change per-user.
+- Compress responses: enable gzip/brotli at the web server level.
+
+## Profiling
+
+Use Blackfire or Xdebug + a visualizer to find actual bottlenecks before optimizing:
+
+```bash
+php -d xdebug.mode=profile -d xdebug.output_dir=/tmp index.php
+# then open cachegrind.* in QCacheGrind / KCacheGrind / Webgrind
+```
+
+Optimize based on measured data, not assumptions. The most common bottlenecks are N+1 queries, missing indexes, and un-cached expensive computations, not function call overhead.
+
+## Autoloader optimization (production)
+
+```bash
+composer dump-autoload --optimize --classmap-authoritative
+```
+
+The `--classmap-authoritative` flag builds a complete classmap so Composer never has to scan the filesystem. Only safe when `classmap-authoritative` is appropriate (no runtime class generation).
+
+## Session storage
+
+For multi-server setups, store sessions in Redis or a database, not the filesystem:
+
+```php
+// Laravel
+SESSION_DRIVER=redis
+
+// Symfony
+framework:
+    session:
+        handler_id: 'session.handler.redis'
+```
+
+## Queues and background jobs
+
+Move slow operations (email sending, PDF generation, third-party API calls) to background queues. Return HTTP responses immediately; process asynchronously:
+
+```php
+// Laravel: dispatch a job instead of processing inline
+SendWelcomeEmail::dispatch($user);
+```
+
+Recommended queue backends for production: Redis (via Laravel Horizon) or a managed service (AWS SQS, RabbitMQ).

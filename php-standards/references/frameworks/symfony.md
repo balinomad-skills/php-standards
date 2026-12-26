@@ -1,0 +1,285 @@
+# Symfony Conventions
+
+Loaded for the session when `symfony/framework-bundle` is detected. Extends the universal reference files.
+
+## Version policy
+
+Baseline prompt default: **Symfony 7.4 LTS**. New-project recommendation: **Symfony 8.2**.
+
+| Symfony                                    | Status                                  | Supported PHP  | Support window                                                 | Notes                                                                                   |
+| ------------------------------------------ | --------------------------------------- | -------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| 8.2.x                                      | New-project target                      | 8.4.1 to 8.6   | Bug and security fixes to July 2027                            | Current stable; use when the project PHP version is 8.4.1 or newer.                     |
+| 8.1.x                                      | Override only; near-end-of-life warning | 8.4.1 to 8.6   | Bug and security fixes to January 2027                         | Upgrade to 8.2.x when possible.                                                         |
+| 7.4 LTS                                    | Baseline                                | 8.2 to 8.6     | Bug fixes to November 2028; security fixes to November 2029    | Default baseline and long-term support line.                                            |
+| 6.4 LTS                                    | Override only; security-only warning    | 8.1 to 8.6     | Bug fixes ended November 2026; security fixes to November 2027 | Upgrade to 7.4 LTS when possible.                                                       |
+| 8.0 and older (except 7.4 LTS and 6.4 LTS) | Unsupported; end of life                | None supported | Symfony 8.0 end of life July 2026                              | Report end of life and stop code generation until the user chooses a supported version. |
+
+Symfony 8.1 is override-only. It is near end of life and receives bug and security fixes until January 2027. Upgrade to Symfony 8.2 when the project PHP version allows it.
+
+Symfony 6.4 LTS is override-only. It receives security fixes until November 2027. Upgrade to Symfony 7.4 LTS when possible.
+
+Symfony 8.2 and 8.1 require PHP 8.4.1 or newer. Symfony 7.4 LTS requires PHP 8.2 or newer. Symfony 6.4 LTS requires PHP 8.1 or newer.
+
+## Naming deviations from universal rules
+
+Follow `references/naming.md` for universal naming rules; the table and interface section below record Symfony-specific deviations.
+
+| Element               | Symfony convention                    | Note                                                 |
+| --------------------- | ------------------------------------- | ---------------------------------------------------- |
+| Interface             | PascalCase + `Interface` suffix       | `UserRepositoryInterface`                            |
+| Trait                 | PascalCase + `Trait` suffix           | `HasTimestampsTrait`                                 |
+| Abstract class        | `Abstract` prefix                     | `AbstractController`                                 |
+| Service id (YAML/XML) | `App\Service\PaymentService` (FQCN)   | autowiring default                                   |
+| Route name            | `snake_case` or `app_resource_action` | `app_user_show`                                      |
+| Database column       | `snake_case`                          | DoctrineBundle recipe sets `underscore_number_aware` |
+| Twig template         | `snake_case` with `.html.twig`        | `user/profile.html.twig`                             |
+| Console command name  | `app:verb-noun` kebab-case            | `app:send-reminders`                                 |
+| Form type class       | PascalCase + `Type`                   | `UserType`, `OrderFilterType`                        |
+| Voter class           | PascalCase + `Voter`                  | `PostVoter`                                          |
+| Event subscriber      | PascalCase + `Subscriber`             | `KernelSubscriber`                                   |
+| DTO                   | PascalCase                            | `CreateUserDto`, `OrderSummaryDto`                   |
+
+## Interfaces: `Interface` suffix (Symfony convention)
+
+```php
+// GOOD: Symfony convention; mirrors framework naming (LoggerInterface, etc.)
+interface UserRepositoryInterface { ... }
+interface MailSenderInterface { ... }
+interface PaymentGatewayInterface { ... }
+
+// BAD in a Symfony project
+interface UserRepository { ... }
+```
+
+## Doctrine ORM
+
+Prefer Doctrine entities with PHP attributes over YAML or XML mapping. MakerBundle 1.44 and later only supports entities using PHP attributes.
+
+```php
+#[ORM\Entity(repositoryClass: UserRepository::class)]
+#[ORM\Table(name: 'users')]
+class User
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(length: 254, unique: true)]
+    private string $email;
+
+    public function getId(): ?int { return $this->id; }
+    public function getEmail(): string { return $this->email; }
+    public function setEmail(string $email): static
+    {
+        $this->email = $email;
+        return $this;
+    }
+}
+```
+
+- Entities MUST NOT depend on the framework or HTTP layer (see `references/project-structure.md`).
+- Never inject `EntityManagerInterface` into a controller; delegate to a repository or service.
+- Use repositories for all query logic; keep them behind an interface:
+
+```php
+interface UserRepositoryInterface
+{
+    public function findByEmail(string $email): ?User;
+    /** @return list<User> */
+    public function findActiveUsers(): array;
+}
+```
+
+## Dependency injection and services
+
+All services are wired via Symfony's autowiring by default. Explicit bindings go in `config/services.yaml`:
+
+```yaml
+services:
+  App\Repository\UserRepositoryInterface:
+    class: App\Repository\DoctrineUserRepository
+
+  App\Service\PaymentGatewayInterface:
+    class: App\Service\StripeGateway
+    arguments:
+      $apiKey: "%env(STRIPE_SECRET_KEY)%"
+```
+
+- Inject dependencies via constructor only. Never use `$this->container->get()`.
+- Services MUST be immutable after construction (constructor injection only, no setter injection for required dependencies).
+- Mark services as `private` unless they need to be public (they should be private by default with autowiring).
+
+## Controllers
+
+Controllers should be thin and contain no business logic (see `references/project-structure.md`):
+
+```php
+#[Route('/users', name: 'app_user_')]
+class UserController extends AbstractController
+{
+    public function __construct(
+        private UserServiceInterface $userService,
+    ) {}
+
+    #[Route('/{id}', name: 'show', methods: ['GET'])]
+    public function show(int $id): JsonResponse
+    {
+        $user = $this->userService->findOrFail($id);
+        return $this->json($user);
+    }
+}
+```
+
+Use `#[Route]` PHP attributes (not YAML/XML) for route definitions.
+
+## Forms
+
+Use Symfony Form types for HTML forms and complex input validation:
+
+```php
+class UserType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('email', EmailType::class)
+            ->add('name', TextType::class, ['constraints' => [new NotBlank()]]);
+    }
+
+    public function configureOptions(OptionsResolver $resolver): void
+    {
+        $resolver->setDefaults(['data_class' => User::class]);
+    }
+}
+```
+
+For API endpoints, validate directly with the Validator component. Inject `ValidatorInterface` through a constructor dependency or an action argument:
+
+```php
+public function create(ValidatorInterface $validator): JsonResponse
+{
+    $violations = $validator->validate($dto);
+    if (count($violations) > 0) {
+        throw new ValidationFailedException($dto, $violations);
+    }
+}
+```
+
+On Symfony 8.2, an uncaught `ValidationFailedException` renders HTTP 422. On Symfony 7.4, 8.1, and 6.4, handle the exception explicitly. Otherwise, it renders HTTP 500.
+
+## Messenger (queues and async)
+
+Use Symfony Messenger for async operations:
+
+```php
+// Message (DTO)
+final class SendWelcomeEmailMessage
+{
+    public function __construct(public readonly int $userId) {}
+}
+
+// Handler
+#[AsMessageHandler]
+final class SendWelcomeEmailHandler
+{
+    public function __invoke(SendWelcomeEmailMessage $message): void
+    {
+        // send email
+    }
+}
+
+// Dispatch
+$this->messageBus->dispatch(new SendWelcomeEmailMessage($user->getId()));
+```
+
+Configure transports in `config/packages/messenger.yaml` with the `async` transport for slow operations (see `references/performance.md`).
+
+## Security component
+
+Use Symfony Security voters for access control, not inline permission checks. With `autoconfigure: true`, classes that implement `VoterInterface` receive the `security.voter` tag automatically:
+
+```php
+final class PostVoter extends Voter
+{
+    protected function supports(string $attribute, mixed $subject): bool
+    {
+        return $attribute === 'EDIT' && $subject instanceof Post;
+    }
+
+    protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, ?Vote $vote = null): bool
+    {
+        $user = $token->getUser();
+        return $subject->getAuthor() === $user;
+    }
+}
+
+// Controller
+$this->denyAccessUnlessGranted('EDIT', $post);
+```
+
+Symfony 7.4, 8.1, and 8.2 accept the four-parameter `voteOnAttribute()` signature. Symfony 8.1 and 8.2 require the fourth parameter because the abstract method declares it. On Symfony 6.4, use the three-parameter signature `(string $attribute, mixed $subject, TokenInterface $token): bool`. The `Vote` class does not exist in Symfony 6.4.
+
+## Toolchain (Symfony)
+
+```bash
+composer require --dev phpstan/phpstan phpstan/phpstan-symfony
+composer require --dev friendsofphp/php-cs-fixer
+composer require --dev phpunit/phpunit symfony/test-pack
+```
+
+For the base PHPStan configuration (`level`, `phpVersion`, `paths`, and the deprecation rules include), see `references/toolchain.md`. Add these Symfony-specific settings to `phpstan.neon`:
+
+```neon
+includes:
+    - vendor/phpstan/phpstan-symfony/extension.neon
+    - vendor/phpstan/phpstan-symfony/rules.neon
+parameters:
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml
+```
+
+If the project uses PHP config files, add `scanDirectories: [var/cache/dev/Symfony/Config]` and `scanFiles: [vendor/symfony/dependency-injection/Loader/Configurator/ContainerConfigurator.php]` to `parameters`.
+
+## Testing (Symfony)
+
+```php
+// Unit test: no framework needed
+final class UserServiceTest extends TestCase
+{
+    public function testItThrowsWhenUserNotFound(): void
+    {
+        $repo = $this->createMock(UserRepositoryInterface::class);
+        $repo->method('find')->willReturn(null);
+
+        $service = new UserService($repo);
+
+        $this->expectException(UserNotFoundException::class);
+        $service->findOrFail(99);
+    }
+}
+
+// Functional test: full Symfony kernel
+final class UserControllerTest extends WebTestCase
+{
+    public function testShowReturns404ForUnknownUser(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/users/99999');
+        $this->assertResponseStatusCodeSame(404);
+    }
+}
+```
+
+- Use `KernelTestCase` for integration tests (services, repositories).
+- Use `WebTestCase` for HTTP layer tests.
+- Use `dama/doctrine-test-bundle` to wrap each test in a database transaction and roll it back.
+- Use `doctrine/doctrine-fixtures-bundle` to load fixture data.
+
+## Security (Symfony-specific)
+
+Follow `references/security.md` for universal security rules. The items below add Symfony API specifics.
+
+- CSRF: enabled in forms automatically. For API endpoints, use API tokens or `lexik/jwt-authentication-bundle` (see `references/security.md`).
+- Never use `$_GET`, `$_POST`, `$_SESSION` directly; use the `Request` object and session service (see `references/security.md`).
+- Secrets: follow `references/security.md`. Use the Symfony Secrets vault (`bin/console secrets:set`) or environment variables. Never commit secrets; exclude `.env` in `.gitignore`.
