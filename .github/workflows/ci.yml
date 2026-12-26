@@ -54,7 +54,7 @@ jobs:
         with:
           # Temporary: the release pages 404 until the first release exists.
           # Remove this exclusion after the first release.
-          args: --no-progress --exclude=github.com/balinomad-skills/php-standards/releases "**/*.md"
+          args: --no-progress --exclude=github.com/balinomad-skills/php-standards/releases --exclude=skillmd.com/skills/balinomad-skills/php-standards "**/*.md"
           fail: true
 
   release-tools:
