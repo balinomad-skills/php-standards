@@ -201,6 +201,18 @@ class Services extends BaseService
 
 In tests, inject a mock with `Config\Services::injectMock()` and clear shared instances and mocks with `Config\Services::reset()`. `CIUnitTestCase::resetServices()` calls `reset()`. Use `Config\Services::resetServicesCache()` (available from 4.6.0) after loading module service definitions dynamically.
 
+## HTTP clients
+
+Use CodeIgniter's `CURLRequest` service for outbound HTTP requests. For universal outbound HTTP client rules, see `references/http-clients.md`.
+
+- Load the shared client with `service('curlrequest', $options)` and inject it into services instead of creating a new client for each call.
+- Set explicit `timeout` and `connect_timeout` values. CodeIgniter defaults are `0` seconds for the total timeout and `150` seconds for the connect timeout.
+- Keep `verify => true`. For a private CA, pass the CA bundle path as the `verify` value. Never set `verify => false` in application code.
+- Redirects are disabled by default. If you enable `allow_redirects`, set an explicit `max`, such as `3`, and keep `protocols` limited to `['http', 'https']`. Do not enable redirects for user-controlled URLs without the checks in `references/http-clients.md`.
+- `CURLRequest` does not provide retry logic. Implement bounded retries in a service wrapper only for idempotent requests or requests with idempotency keys.
+- `CURLRequest` throws `HTTPException` for status codes 400 and above by default. Set `http_errors => false` only when the caller must inspect the response body.
+- Keep `$shareOptions` set to `false`. On CodeIgniter 4.1.6 and 4.2.11 the application config defaults it to `true`; on 4.4.4 and later it defaults to `false`. Keeping it false prevents headers and authentication options from persisting between requests.
+
 ## Filters (middleware)
 
 Filters run before and/or after a controller. Register in `app/Config/Filters.php`.

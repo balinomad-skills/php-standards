@@ -187,6 +187,18 @@ public function register(): void
 
 Inject via constructor, not `app()` or `resolve()` in business logic.
 
+## HTTP clients
+
+Use Laravel's `Http` client for outbound requests. For universal outbound HTTP client rules, see `references/http-clients.md`.
+
+- Set explicit timeouts with `Http::timeout()` and `Http::connectTimeout()`. Laravel defaults are 30 seconds total and 10 seconds connect.
+- Configure defaults for all requests with `Http::globalOptions()` in `AppServiceProvider::boot()`, or wrap a configured client in a dedicated service.
+- Use `withoutRedirecting()` or `maxRedirects()` to enforce the redirect policy. Use `withOptions(['allow_redirects' => false])` when redirects are disabled globally.
+- Keep TLS verification enabled. Never use `withoutVerifying()` outside tests. Use `withOptions(['verify' => ...])` only to select a trusted CA bundle, not to disable verification.
+- Use `retry()` with the `$when` callback to restrict retries to transient failures and idempotent requests. Without `$when`, Laravel retries failed responses.
+- Use `Http::pool()` for concurrent independent requests.
+- Laravel does not throw on 4xx or 5xx responses by default. Call `throw()` or check `successful()`, `clientError()`, or `serverError()`.
+
 ## Jobs and queues
 
 Slow operations (email, PDF, third-party API calls) MUST be dispatched as queued jobs (see `references/performance.md`). Never block the HTTP response cycle:

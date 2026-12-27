@@ -205,6 +205,17 @@ $this->messageBus->dispatch(new SendWelcomeEmailMessage($user->getId()));
 
 Configure transports in `config/packages/messenger.yaml` with the `async` transport for slow operations (see `references/performance.md`).
 
+## HTTP clients
+
+Use Symfony HttpClient for outbound requests. Inject `Symfony\Contracts\HttpClient\HttpClientInterface`, and configure scoped clients under `framework.http_client.scoped_clients` when services need different base URIs or options. For universal outbound HTTP client rules, see `references/http-clients.md`.
+
+- Set `timeout` for the idle timeout and `max_duration` for the total request duration in client defaults or per request. `timeout` defaults to `default_socket_timeout`, and `max_duration` defaults to unlimited.
+- Keep `verify_peer` and `verify_host` enabled. Both default to true. Configure `cafile` or `capath` for a private trust store instead of disabling verification.
+- Configure `max_redirects` explicitly. Use `0` to disable redirects. Symfony does not forward `Authorization` or `Cookie` headers to a different origin on redirects.
+- Decorate clients that accept user-provided URLs with `NoPrivateNetworkHttpClient`. It blocks private networks by default. When the application uses an HTTP proxy, the proxy must enforce destination blocking because the decorator cannot check the proxy's destination.
+- Use `RetryableHttpClient` or `framework.http_client.default_options.retry_failed` when retries are required. When enabled, the default retry strategy retries configured transient statuses and idempotent methods with exponential backoff.
+- Use `Psr18Client` only when the application requires a PSR-18 `ClientInterface`. Use `HttpClientInterface` inside Symfony applications.
+
 ## Security component
 
 Use Symfony Security voters for access control, not inline permission checks. With `autoconfigure: true`, classes that implement `VoterInterface` receive the `security.voter` tag automatically:

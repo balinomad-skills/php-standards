@@ -366,6 +366,10 @@ Permissions-Policy: geolocation=(), microphone=(), camera=()
 
 In Laravel, add via middleware. In Symfony, configure `SecurityBundle`.
 
+## Outbound HTTP requests
+
+For outbound HTTP client TLS verification, redirect handling, SSRF protection, and retry rules, see `references/http-clients.md`.
+
 ## Session security
 
 ```php
