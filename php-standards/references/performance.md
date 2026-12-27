@@ -62,6 +62,8 @@ Use Redis or Memcached for shared caches in multi-server deployments. APCu cache
 
 ## Database query optimization
 
+For connection, transaction, and NULL handling, see `references/database.md`.
+
 - Retrieve only the columns you need. Avoid `SELECT *`.
 - Use eager loading to prevent N+1 queries:
 

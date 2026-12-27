@@ -61,6 +61,10 @@ interface UserRepositoryInterface { ... }
 
 Prefer Eloquent for application queries. Use the Query Builder for complex aggregations. Use raw PDO via `DB::statement()` only for DDL and bulk operations.
 
+- Use `DB::transaction()` for multi-statement writes that must succeed or fail together.
+- Run migrations with `php artisan migrate` as a separate deployment step.
+- For universal connection, transaction, NULL, and migration rules, see `references/database.md`.
+
 Use eager loading to prevent N+1 queries (see `references/performance.md`):
 
 ```php

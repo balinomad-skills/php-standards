@@ -2,6 +2,8 @@
 
 ## SQL injection
 
+For connection, transaction, and NULL handling, see `references/database.md`.
+
 Never construct queries by concatenating user input. Use parameterized queries via PDO or a query builder that produces parameterized SQL:
 
 ```php

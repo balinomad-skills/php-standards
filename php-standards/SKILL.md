@@ -176,6 +176,7 @@ If the session was interrupted or the user sends "continue":
 | New project or package layout, PSR-4, composer.json structure                                     | `references/project-structure.md`                 |
 | Packages, dependencies, Packagist, Composer package selection                                     | `references/packages.md`                          |
 | Configuration management, environment variables, config validation, config-object redaction       | `references/configuration.md`                     |
+| Database access, PDO, transactions, NULL handling, migrations                                     | `references/database.md`                          |
 | Performance, OPcache, caching, profiling                                                          | `references/performance.md`                       |
 | Tests, PHPUnit, mocking, data providers                                                           | `references/testing.md`                           |
 | Tooling, linting, static analysis, PHPStan, CS Fixer                                              | `references/toolchain.md`                         |

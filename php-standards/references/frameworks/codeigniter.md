@@ -154,6 +154,12 @@ For raw queries that are genuinely needed (complex aggregations), always use par
 $db->query('SELECT * FROM users WHERE status = ?', [$status]);
 ```
 
+## Database transactions
+
+Use `$db->transStart()` and `$db->transComplete()` to group database writes. Check `$db->transStatus()` and handle `false` as a failure. On CodeIgniter 4.3.0 and later, `$db->transException(true)` throws when a transaction query fails. Older 4.x overrides such as 4.1.6 and 4.2.11 use `$db->transStatus()` with explicit error handling.
+
+Run migrations with `php spark migrate` as a separate deployment step. For universal connection, transaction, NULL, and migration rules, see `references/database.md`.
+
 ## Services
 
 CodeIgniter 4 provides services through `Config\Services`. Create services only in controllers. Pass dependencies to models and libraries through constructors or setters. Since CodeIgniter 4.5.0, use `service()` instead of `Services::` when you pass no parameters:

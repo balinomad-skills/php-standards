@@ -97,6 +97,10 @@ interface UserRepositoryInterface
 }
 ```
 
+- Use `EntityManagerInterface::wrapInTransaction()` for Doctrine ORM transactions and `Doctrine\DBAL\Connection::transactional()` for DBAL operations.
+- Use Doctrine Migrations for schema changes and run migrations as a separate deployment step.
+- For universal connection, transaction, NULL, and migration rules, see `references/database.md`.
+
 ## Dependency injection and services
 
 All services are wired via Symfony's autowiring by default. Explicit bindings go in `config/services.yaml`:
