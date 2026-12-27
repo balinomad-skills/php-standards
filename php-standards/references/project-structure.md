@@ -125,8 +125,8 @@ src/Domain/User/UserRepository.php → namespace App\Domain\User; class UserRepo
 
 - Pin a minimum PHP version in `require.php`.
 - Keep dev tools in `require-dev`, not `require`.
-- Run `composer validate` in CI.
 - Commit `composer.lock`; never commit `vendor/`.
+- For CI checks, see `references/ci.md`.
 
 ## One class per file
 

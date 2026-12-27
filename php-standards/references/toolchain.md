@@ -10,15 +10,7 @@ Use a `.php-version` file at the project root to pin the PHP version:
 
 For local version switching, use [phpenv](https://github.com/phpenv/phpenv) or [mise](https://mise.jdx.dev/) (`mise use php@8.3`).
 
-In CI, set the PHP version explicitly:
-
-```yaml
-# GitHub Actions
-- uses: shivammathur/setup-php@2.41.0
-  with:
-    php-version: "8.3"
-    coverage: pcov
-```
+For CI workflow setup and PHP version matrices, see `references/ci.md`.
 
 ## Composer
 
@@ -61,7 +53,7 @@ return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true);
 ```
 
-Run in CI:
+Run the check:
 
 ```bash
 vendor/bin/php-cs-fixer fix --dry-run --diff
@@ -109,7 +101,7 @@ parameters:
         - app
 ```
 
-Run in CI:
+Run the check:
 
 ```bash
 vendor/bin/phpstan analyse --error-format=github
@@ -126,46 +118,9 @@ Alternative: [Psalm](https://psalm.dev/) (similar capability, different annotati
 - **IDE inspections**: optional. Set the IDE PHP language level to the declared version. IDE deprecation inspections are not a CI gate.
 - **Table maintenance**: update the curated table in `references/pitfalls.md` when a supported PHP version is added or a PHP release changes deprecation status.
 
-## Linting and pre-commit hooks
+## CI and pre-commit
 
-Use [GrumPHP](https://github.com/phpro/grumphp) or [CaptainHook](https://github.com/captainhookphp/captainhook) to run checks before every commit:
-
-```yaml
-# grumphp.yml
-grumphp:
-  tasks:
-    phpcsfixer: ~
-    phpstan: ~
-    phpunit: ~
-```
-
-Or add a simple `.git/hooks/pre-commit` script that runs `composer test`.
-
-## CI pipeline
-
-Recommended minimal pipeline (GitHub Actions):
-
-```yaml
-name: CI
-
-on: [push, pull_request]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: shivammathur/setup-php@2.41.0
-        with:
-          php-version: "8.3"
-          coverage: pcov
-      - run: composer install --no-progress --prefer-dist
-      - run: composer validate
-      - run: composer audit
-      - run: vendor/bin/php-cs-fixer fix --dry-run --diff
-      - run: vendor/bin/phpstan analyse
-      - run: vendor/bin/phpunit --coverage-clover clover.xml
-```
+For CI/CD workflows, PHP version matrices, Composer validation and audit in CI, pre-commit hooks, release workflows, and dependency updates, see `references/ci.md`.
 
 ## Recommended libraries
 

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/balinomad-skills/php-standards/actions/workflows/ci.yml/badge.svg)](https://github.com/balinomad-skills/php-standards/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/balinomad-skills/php-standards)](https://github.com/balinomad-skills/php-standards/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![SkillMD](https://skillmd.com/badge/balinomad-skills/php-standards.svg)](https://skillmd.com/skills/balinomad-skills/php-standards)
 
-Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types, security, encryption, temporary files, file permissions. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
+Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types, security, encryption, temporary files, file permissions, CI/CD, GitHub Actions, pre-commit, Dependabot. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
 
 ## Install
 
@@ -75,7 +75,8 @@ php-standards governs PHP source code for writing, reviewing, debugging, and imp
 - Project and package layout, PSR-4, and Composer
 - Performance: OPcache, caching, profiling, and background queues
 - Testing: PHPUnit, Pest, mocking, data providers, coverage, and integration tests
-- Tooling: PHP CS Fixer, PHPStan, Larastan, Rector, GrumPHP, and CI checks
+- Tooling: PHP CS Fixer, PHPStan, Larastan, Rector, and GrumPHP
+- CI/CD and pre-commit workflows: GitHub Actions, least-privilege permissions, PHP version matrices, Composer validation and audit, coverage, release artifacts, dependency updates, and pre-commit hooks
 - PHPDoc tags, DocBlocks, generics, array shapes, and @template
 - Always-on rules: strict_types, typed signatures, explicit property visibility, no @ error suppression, no eval, strict equality, no deprecated, soft-deprecated, removed, or no-op APIs, no closing tag in pure-PHP files, and PSR-12/PER formatting
 

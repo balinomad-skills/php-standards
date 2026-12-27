@@ -1,7 +1,7 @@
 ---
 name: php-standards
 description: |
-    Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types, security, encryption, temporary files, file permissions. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
+    Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types, security, encryption, temporary files, file permissions, CI/CD, GitHub Actions, pre-commit, Dependabot. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
 license: MIT
 metadata:
     version: 1.0.0
@@ -177,6 +177,7 @@ If the session was interrupted or the user sends "continue":
 | Performance, OPcache, caching, profiling                                                          | `references/performance.md`                       |
 | Tests, PHPUnit, mocking, data providers                                                           | `references/testing.md`                           |
 | Tooling, linting, static analysis, PHPStan, CS Fixer                                              | `references/toolchain.md`                         |
+| CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, Dependabot                                 | `references/ci.md`                                |
 | PHPDoc tags, DocBlocks, generics, array shapes, @template                                         | `references/phpdoc.md`                            |
 
 **Non-code questions**: when no code is involved, do not load the foundation. Load only the reference file whose topic matches the question. Load no file when no topic matches or the question needs no reference.

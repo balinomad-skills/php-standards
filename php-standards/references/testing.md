@@ -228,7 +228,7 @@ Generate a coverage report:
 XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-html build/coverage
 ```
 
-Coverage requires the Xdebug or PCOV PHP extension loaded in the PHP CLI. These are PHP extensions, not Composer packages. Install the driver through the OS package manager, PIE, or the CI environment. See `toolchain.md` for the `shivammathur/setup-php` coverage setup.
+Coverage requires the Xdebug or PCOV PHP extension loaded in the PHP CLI. These are PHP extensions, not Composer packages. Install the driver through the OS package manager, PIE, or the CI environment. See `references/ci.md` for the `shivammathur/setup-php` coverage setup.
 
 - PCOV is faster than Xdebug for coverage and collects line coverage only. PCOV does not need `XDEBUG_MODE=coverage`.
 - Xdebug also collects branch and path coverage. `XDEBUG_MODE=coverage` is only needed for Xdebug.
