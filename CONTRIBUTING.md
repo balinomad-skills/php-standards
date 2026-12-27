@@ -106,3 +106,24 @@ bash scripts/structural-check.sh
 ```
 
 This runs the structural check described above. It checks `SKILL.md` frontmatter and, when `references/` exists, routing rows and cross-references. It rejects symbolic links inside the skill folder and em dashes in repository files. A single `SKILL.md` with no `references/` directory is valid. Fix whatever the check reports before opening the pull request. CI runs ShellCheck, the structural check, the SkillMD lint, the link check, the release tools check, and the action pin check on every push to master and every pull request.
+
+## Releasing
+
+Follow `## Versioning` for version, changelog, metadata, and release-tag validation, then complete the release sequence for the existing `balinomad-skills/php-standards` repository:
+
+1. Update the top `CHANGELOG.md` section with the target version and actual release date.
+2. Update `README.md` if the release changes user-facing coverage or installation behavior.
+3. Run `bash scripts/check-version.sh`.
+4. Run `actionlint -no-color` when workflow files changed.
+5. Ensure the target commit is on `master` and the CI gate passes.
+6. Verify `bash scripts/check-version.sh --tag vX.Y.Z`.
+7. Create and push the annotated release tag `vX.Y.Z`.
+8. Wait for the `Release` workflow CI and package jobs to succeed.
+9. Verify `php-standards.zip` and `php-standards.txt` are attached to the release.
+10. Add the release body manually. The release workflow only builds and attaches assets.
+11. Download both release assets.
+12. Unzip the ZIP into a temporary skills directory and verify the installed folder contains `SKILL.md` and all references.
+13. Verify the single-page text reconstructs the expected file list with balanced boundaries.
+14. Confirm no repository files are installed as part of the skill.
+15. Compare the published assets with the tagged repository content.
+16. Record the release verification in the audit file for the release audit, or in release notes when no audit applies.
