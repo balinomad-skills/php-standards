@@ -2,22 +2,22 @@
 
 Date: 2026-12-25
 
-This file is the recurring reference for audits of `php-standards`. It contains the audit baseline, process, verification gates, publish sequence, consolidated verification sources, and maintenance triggers. Per-audit findings, plans, and verification results live in a separate dated audit file.
+This file is the recurring reference for audits of `php-standards`. It contains the audit baseline, process, verification gates, consolidated verification sources, and maintenance triggers. Per-audit findings, plans, and verification results live in a separate dated audit file.
 
 ## Audit file structure and naming
 
 - `audit/audit-guide.md`: this recurring guide. It spans all audits and records the audit history.
 - `audit/audit-YYYY-MM.md`: one file per audit, named by year and month. The current audit is `audit/audit-2026-12.md`.
 - Use `audit/audit-YYYY-MM-DD.md` when two audits happen in the same month.
-- Record the target release, phase, and scope in the audit file header, not in the filename.
-- `ISSUES.md` is the untracked working list for pending issues. It is not added to `.gitignore` because it will be deleted once the pending issues are resolved. Do not stage or commit it.
-- When a pending item in `ISSUES.md` is resolved, append its record to the current audit file. When a new audit starts, create a new dated audit file and add it to the audit history table below.
+- Record the target release and scope in the audit file header, not in the filename.
+- Record resolved issues in one sequential list ordered by `PHP-*` number. Do not add work-area phase groups.
+- When a new audit starts, create a new dated audit file and add it to the audit history table below.
 
 ## Audit history
 
-| Date    | Target                | Phase       | File                     | Status                                                       |
-| ------- | --------------------- | ----------- | ------------------------ | ------------------------------------------------------------ |
-| 2026-12 | `php-standards` 1.0.0 | Pre-release | `audit/audit-2026-12.md` | 42 resolved issues recorded; 3 pending issues in `ISSUES.md` |
+| Date    | Target                | Phase       | File                     | Status                      |
+| ------- | --------------------- | ----------- | ------------------------ | --------------------------- |
+| 2026-12 | `php-standards` 1.0.0 | Pre-release | `audit/audit-2026-12.md` | 48 resolved issues recorded |
 
 ## Audit baseline and locked decisions
 
@@ -28,17 +28,11 @@ This file is the recurring reference for audits of `php-standards`. It contains 
 - Coverage statement in `README.md`: `Reviewed against PHP 8.3 to 8.6 (2026-12).`
 - Coverage metadata in `php-standards/SKILL.md`: `php_reviewed: 8.6.1` under `metadata`, unquoted. Use the latest PHP 8.6 patch at review time.
 - Coverage line in `php-standards/SKILL.md` Scope: `Coverage baseline: PHP 8.3 through PHP 8.6, reviewed against PHP 8.6.1 (released 2026-12-17).`
-- Framework scope: Laravel, Symfony, and CodeIgniter 4 are included in 1.0.0 and receive a full content audit.
+- Framework scope: Laravel, Symfony, and CodeIgniter 4 are included in the current release and receive a full content audit.
 - Em dashes: forbidden in every repository file. Use a hyphen, colon, comma, semicolon, or parentheses.
 - Sources and audit notes: keep them in `audit/`, visible in the repository for proof and later rework. Do not add citations or reviewer-facing material inside `php-standards/`.
 - Current framework policy baselines: Laravel 13 baseline and new-project target, Laravel 12 override only; Symfony 7.4 LTS baseline, Symfony 8.2 new-project target, Symfony 8.1 and 6.4 LTS override only; CodeIgniter 4.7.x baseline and new-project target, 4.6.x and older 4.x override only, 3.x unsupported legacy. Exact support tables are owned by the three framework files.
 - Update the date-sensitive coverage and baseline values when a new audit changes them.
-
-## Priority definitions
-
-- **P0**: factual, security, version, or internal-consistency defects. Required before the initial commit.
-- **P1**: repository, documentation, and verification work. Required before the initial commit.
-- **P2**: follow-up work after the first release.
 
 ## Audit process and record conventions
 
@@ -47,10 +41,34 @@ This file is the recurring reference for audits of `php-standards`. It contains 
 3. Write a detailed implementation plan with file-level steps and verification criteria.
 4. Apply one change at a time within the authorized scope.
 5. Run the applicable verification gates and record the issue-specific results, including commands, PHP versions, tool versions, fixtures, and observed output.
-6. Record the issue in the current audit file with priority, files, outcome, finding verification, solution assessment, plan, changes applied, issue-specific verification, and remaining follow-up.
+6. Record the issue in the current audit file with files, outcome, finding verification, solution assessment, plan, changes applied, issue-specific verification, and remaining follow-up.
 7. Do not include routine repeated checks, such as per-issue em-dash, structural, or Markdown checks, unless the check is the subject of the issue or its result is issue-specific.
 8. One file owns each rule. Restatements must name the owning file and must not add or weaken a requirement.
 9. Keep `php-standards/` free of citations and reviewer-facing material. Keep all sources in this guide and issue-specific source mapping in the audit file.
+
+## Audit issue resolution process
+
+This process applies to every audit issue, whether it originates as a coverage-gap `ISS-*` item, an accepted extension assessment, or a new audit finding. Extension assessments (`EXT-*`) not accepted for audit remain outside this process. Each resolved issue is recorded in the current dated audit file with a consecutive `PHP-*` number.
+
+For each issue, follow this sequence:
+
+1. **Select the next issue.** Work in the order of the current audit list or coverage-gap list unless the user changes the order.
+2. **Verify the finding.** Check the current `php-standards` files, the relevant sister-repository coverage, and authoritative PHP, framework, and tool sources. Decide whether the finding is real, already covered, or not applicable to PHP. When the finding or solution introduces an external action, package, tool, binary, service, or source, apply the third-party trust and supply-chain review in `## Verification gates`. Record the evidence and sources.
+3. **Assess the solution.** Identify the correct universal owning file and any framework-specific owner for the topic, scope, constraints, interactions with existing rules, duplication risks, and version gates. For recommended external dependencies, record the trust evidence and pinning decision. Decide whether a change is required or whether the issue should be closed as `No change required` or `Stale`.
+4. **Write a detailed implementation plan.** Include file-level steps, exact proposed changes or drop-in text, verification criteria, and any open questions that need user decisions.
+5. **Discuss issue-specific problems.** Present finding verification, solution assessment, the implementation plan, and open questions to the user. Resolve scope, wording, ownership, and design decisions before implementation.
+6. **Confirm readiness.** Ask whether the issue is ready to implement. Do not implement until the user accepts the solution and explicitly requests implementation.
+7. **Implement.** Apply one change at a time within the accepted scope. Do not change unrelated files, rules, examples, or framework coverage.
+8. **Verify.** Run the applicable verification gates and issue-specific checks: PHP lint and runtime probes on PHP 8.1 through 8.6, Composer or tool fixtures where relevant, framework and version source checks, the framework ownership review when framework or universal rules change, structural, Markdown, and dash checks, and the skill-use check. The skill-use check exercises representative prompts to confirm that the routing table loads the owning file, the new guidance is applied, and no contradictory rule is triggered. Record commands, versions, fixtures, prompts, and observed output.
+9. **Resolve and record.** After verification passes and the user accepts the result:
+   - If the issue originated as an `ISS-*` coverage gap, remove it from the untracked coverage-gap list.
+   - Assign the next consecutive `PHP-*` number after the highest resolved issue in the current audit file when the issue does not already have one. Issues already tracked as `PHP-*` keep their existing number.
+   - Add or update the issue in the audit issue index with its files and outcome.
+   - Add or update the resolved issue section in the current audit file as the next sequential `PHP-*` entry. Do not add phase or work-area group headings.
+   - Include files, outcome, finding verification, solution assessment, detailed implementation plan, changes applied, issue-specific verification, and remaining follow-up.
+   - Record sources, environment, tool versions, commands, fixtures, prompts, and observed output in the issue audit notes. Add reusable sources to this guide only when they are not already present.
+   - Update the resolved-issue count in the audit history table.
+10. **Keep the untracked list separate.** Do not stage or commit the coverage-gap list. Do not add citations, source notes, or reviewer-facing material inside `php-standards/`.
 
 ## Verification gates
 
@@ -61,7 +79,7 @@ This file is the recurring reference for audits of `php-standards`. It contains 
 - Em-dash and en-dash scan over changed files, including `audit/`.
 - `shellcheck scripts/*.sh`.
 - `bash scripts/check-action-pins.sh`: every third-party `uses:` line must use a full semantic version tag.
-- `bash scripts/check-version.sh` and `bash scripts/check-version.sh --tag v1.0.0`: `metadata.version`, the top changelog section, and the tag must agree.
+- `bash scripts/check-version.sh` and `bash scripts/check-version.sh --tag vX.Y.Z`: `metadata.version`, the top changelog section, and the tag must agree.
 - Release artifact smoke tests: run `bash scripts/package.sh --output-dir <temp>` and `bash scripts/single-page.sh --output-dir <temp>`; verify the ZIP contains only the skill folder and mirrors its tree, and the single-page text contains only `SKILL.md` and the reference Markdown files with balanced BEGIN and END boundaries and one boundary token.
 
 ### Content and version verification
@@ -69,16 +87,38 @@ This file is the recurring reference for audits of `php-standards`. It contains 
 - Lint changed PHP snippets with `php -l` on PHP 8.1 through 8.6.
 - Run runtime probes on PHP 8.1 through 8.6 for version-dependent behavior and deprecation claims.
 - Use an ignored Composer fixture with current PHPStan, Larastan, PHP CS Fixer, PHPUnit, and Rector versions to execute configuration blocks and examples. Re-verify the `toolchain.md` blocks: run GrumPHP in a temporary Git repository with PHPUnit configured and run Larastan in a minimal Laravel application with `bootstrap/app.php`. Run the PHPUnit attribute and data provider examples, re-verify the `phpdoc.md` examples, and run Rector in dry-run mode.
-- Verify `LIBXML_NO_XXE` on PHP 8.4 or later with libxml 2.13.0 or later. The official PHP 8.4 image uses libxml 2.9.14, so use a custom container or build. Confirm `defined('LIBXML_NO_XXE')` is true, `LIBXML_NONET | LIBXML_NOENT | LIBXML_NO_XXE` blocks external entities without leaking local files, and the `libxml_set_external_entity_loader()` fallback returning `null` also blocks external entities. Record the environment, libxml version, and result in the audit file.
 - Verify PHPStan and Psalm claims on executable examples at the stated levels; mark non-executable examples as illustrative.
 - Verify framework APIs, support dates, PHP compatibility, and tool package names against official framework and tool sources.
 - Treat PHP 8.0 and earlier as unsupported and out of scope.
+
+### Framework ownership review
+
+- Universal reference files own universal PHP rules.
+- Framework files own framework-specific naming, layout, framework API conventions, and framework-specific configuration, database, testing, tooling, and security details.
+- A framework file may override a universal rule only for naming, layout, and framework API conventions. It must not weaken security rules in `references/security.md` or the always-on rules in `php-standards/SKILL.md`.
+- Move framework-specific rules from universal files to the matching framework file.
+- Universal files may include framework examples only when the examples are illustrative, add no requirement, and do not contradict the owning framework file.
+- Every restatement of a universal rule in a framework file must name the owning universal file.
+- Add cross-references from framework files to the universal owner where framework-specific rules apply.
+- When an audit adds or changes a universal or framework reference file, verify the topic ownership matrix and check each affected framework file.
+- Use skill-use prompts for both universal and framework paths to confirm the owning file loads and no contradictory rule is triggered.
+
+### Third-party trust and supply-chain review
+
+- Prefer official first-party documentation, repositories, release pages, and package vendors.
+- For GitHub Actions, verify the repository owner, maintainers, release history, security policy, license, and adoption. Prefer GitHub-owned actions, verified marketplace publishers, or established maintained projects. Reject unverified forks, personal actions with no release history, and floating refs.
+- Pin actions to a full release tag or commit SHA and verify that the referenced tag exists.
+- For PHP packages and tools, verify the official Packagist package name and vendor, maintenance status, release cadence, license, security advisories, and transitive dependencies. Check for typosquatting. Pin through `composer.lock` or a verified release artifact.
+- For binaries and installers, verify official release URLs and checksums or signatures. Do not recommend `curl | sh`, unofficial mirrors, or unverified download scripts.
+- For services and APIs, verify the official domain, ownership, data handling, credentials required, and terms. Do not recommend a service solely because an example or blog mentions it.
+- Record the trust evidence and pinning decision in the issue audit notes. If trust cannot be established, select a more established alternative or omit the recommendation.
+- Keep the criteria in this guide and issue-specific evidence in the dated audit file. Do not add citations or reviewer-facing material inside `php-standards/`.
 
 ### Skill validators and link checks
 
 - `agentskills validate php-standards`.
 - SkillMD lint in strict mode.
-- Link checker over Markdown files. Keep only the temporary release-page exclusion `github.com/balinomad-skills/php-standards/releases` until the first release exists. Do not exclude GitHub repository links, the SkillMD badge or listing, or the skills.sh listing because they resolve after repository creation or indexing.
+- Link checker over Markdown files. Use the configured CI link-check rules; temporary first-release exclusions belong in the release process, not in this audit guide.
 
 ### CI jobs and gate
 
@@ -96,32 +136,12 @@ The CI workflow has these jobs:
 
 - Every gate applicable to the change passes, or the failure is documented with its cause and resolution.
 - Record issue-specific verification results in the audit file. Record reusable gate definitions here.
-- Maintain a claim ledger in the current audit file for version-gated, security, and tool-specific claims, with source, date, and verdict. Every P0 finding must have a source and a resolution.
-- Git-dependent checks run only after the repository exists; record their results in the current audit file when they run.
-
-## Publish sequence
-
-This is the reusable sequence for the first release and later releases. Pending execution items stay in `ISSUES.md` until completed.
-
-1. Align `CHANGELOG.md` with the actual initial commit date in `YYYY-MM-DD` form after the initial commit exists. Keep `## [1.0.0] - ` and `Initial release.` only under the top section. Do not guess the date before the initial commit.
-2. Verify version alignment with `bash scripts/check-version.sh` and `bash scripts/check-version.sh --tag v1.0.0`.
-3. Confirm `ISSUES.md` remains untracked and is not staged or committed. It is not ignored.
-4. Verify `.gitignore` keeps `audit/` visible and ignores only editor and OS artifacts plus existing `.directory` and `tmp/`.
-5. After the repository is initialized, run `actionlint -no-color` and verify no workflow errors.
-6. Run the GrumPHP check in a temporary Git repository with PHPUnit configured.
-7. Create the GitHub repository `balinomad-skills/php-standards`, initialize Git on `master` to match the CI trigger, commit after the pre-commit phases pass, and push `master`. Verify CI starts on the first push.
-8. Wait for the CI gate to pass. Verify the first CI link check passes without new listing exclusions, keeping only the release-page exclusion until the first release.
-9. After repository creation, verify the Discussions link in `.github/ISSUE_TEMPLATE/config.yml` resolves; enable Discussions if needed.
-10. Protect `master` and version tags, enable private vulnerability reporting so `SECURITY.md` points to a working path, and confirm Dependabot is active.
-11. Tag the release commit `v1.0.0` after `bash scripts/check-version.sh --tag v1.0.0` passes on that commit, and push the tag.
-12. Verify the release workflow publishes `php-standards.zip` and `php-standards.txt`.
-13. Download both release assets, unzip the ZIP into a temporary skills directory, verify the installed folder contains `SKILL.md` and all references, verify the single-page text reconstructs the expected file list, confirm no repository files are installed as part of the skill, and verify the assets match the repository content.
-14. After the first release, remove the temporary release-page link exclusion from `.github/workflows/ci.yml` and verify CI passes without it.
-15. Record the release verification and any follow-up results in the current audit file.
+- Maintain a claim ledger in the current audit file for version-gated, security, and tool-specific claims, with source, date, and verdict. Every finding must have a source and a resolution.
+- Run Git-dependent checks in the repository environment and record their results in the current audit file.
 
 ## Verification sources
 
-This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit files that were merged into `audit/audit-2026-12.md`. Issue records reference these sources by URL and state which source verified which claim.
+This list consolidates reusable verification sources for audits of `php-standards`. Issue records reference these sources by URL and state which source verified which claim.
 
 ### PHP language, support, and manual
 
@@ -152,6 +172,21 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 - utf8_decode(): https://www.php.net/manual/en/function.utf8-decode.php
 - utf8_encode(): https://www.php.net/manual/en/function.utf8-encode.php
 - xml_parser_free(): https://www.php.net/manual/en/function.xml-parser-free.php
+- chmod(): https://www.php.net/manual/en/function.chmod.php
+- hash_hkdf(): https://www.php.net/manual/en/function.hash-hkdf.php
+- mkdir(): https://www.php.net/manual/en/function.mkdir.php
+- openssl_cipher_key_length(): https://www.php.net/manual/en/function.openssl-cipher-key-length.php
+- openssl_encrypt(): https://www.php.net/manual/en/function.openssl-encrypt.php
+- random_bytes(): https://www.php.net/manual/en/function.random-bytes.php
+- sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(): https://www.php.net/manual/en/function.sodium-crypto-aead-xchacha20poly1305-ietf-decrypt.php
+- sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(): https://www.php.net/manual/en/function.sodium-crypto-aead-xchacha20poly1305-ietf-encrypt.php
+- sodium_crypto_aead_xchacha20poly1305_ietf_keygen(): https://www.php.net/manual/en/function.sodium-crypto-aead-xchacha20poly1305-ietf-keygen.php
+- sodium_crypto_kdf_derive_from_key(): https://www.php.net/manual/en/function.sodium-crypto-kdf-derive-from-key.php
+- sodium_memzero(): https://www.php.net/manual/en/function.sodium-memzero.php
+- tempnam(): https://www.php.net/manual/en/function.tempnam.php
+- tmpfile(): https://www.php.net/manual/en/function.tmpfile.php
+- umask(): https://www.php.net/manual/en/function.umask.php
+- Sodium installation: https://www.php.net/manual/en/sodium.installation.php
 - PHP 8.1 enums: https://www.php.net/manual/en/language.enumerations.php
 - PHP manual late static bindings: https://www.php.net/manual/en/language.oop5.late-static-bindings.php
 - PHP manual magic methods: https://www.php.net/manual/en/language.oop5.magic.php
@@ -178,6 +213,76 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 - Password Argon2 installation: https://www.php.net/manual/en/password.installation.php
 - ReflectionProperty::setAccessible(): https://www.php.net/manual/en/reflectionproperty.setaccessible.php
 - PHP supported versions: https://www.php.net/supported-versions.php
+
+### Composer, Packagist, and PHP extensions
+
+- Composer basic usage: https://getcomposer.org/doc/01-basic-usage.md
+- Composer libraries: https://getcomposer.org/doc/02-libraries.md
+- Composer schema: https://getcomposer.org/doc/04-schema.md
+- Composer config: https://getcomposer.org/doc/06-config.md
+- Composer versions: https://getcomposer.org/doc/articles/versions.md
+- Composer changelog: https://raw.githubusercontent.com/composer/composer/main/CHANGELOG.md
+- PHP extensions manual: https://www.php.net/manual/en/extensions.php
+- Packagist security advisories: https://packagist.org/security-advisories/
+- Packagist API documentation: https://packagist.org/apidoc
+
+### PHP configuration references
+
+- PHP manual `$_ENV`: https://www.php.net/manual/en/reserved.variables.environment.php
+- PHP manual `getenv()`: https://www.php.net/manual/en/function.getenv.php
+- PHP manual `variables_order`: https://www.php.net/manual/en/ini.core.php#ini.variables-order
+- PHP manual `parse_ini_file()`: https://www.php.net/manual/en/function.parse-ini-file.php
+- PHP manual `filter_var()`: https://www.php.net/manual/en/function.filter-var.php
+- PHP manual `SensitiveParameter`: https://www.php.net/manual/en/class.sensitiveparameter.php
+- PHP manual magic methods and `__debugInfo()`: https://www.php.net/manual/en/language.oop5.magic.php#object.debuginfo
+- Laravel 13 configuration documentation: https://github.com/laravel/docs/blob/13.x/configuration.md
+- Symfony configuration documentation: https://symfony.com/doc/current/configuration.html
+- CodeIgniter 4 configuration documentation: https://codeigniter4.github.io/userguide/general/configuration.html
+
+### Database and PDO references
+
+- PHP manual PDO error handling: https://www.php.net/manual/en/pdo.error-handling.php
+- PHP manual PDO constants: https://www.php.net/manual/en/pdo.constants.php
+- PHP manual PDO connections: https://www.php.net/manual/en/pdo.connections.php
+- PHP manual PDO transactions: https://www.php.net/manual/en/pdo.transactions.php
+- PHP manual PDO prepare: https://www.php.net/manual/en/pdo.prepare.php
+- PHP manual PDOStatement fetch: https://www.php.net/manual/en/pdostatement.fetch.php
+- PHP manual PDOStatement bindValue: https://www.php.net/manual/en/pdostatement.bindvalue.php
+- PHP manual PDOStatement execute: https://www.php.net/manual/en/pdostatement.execute.php
+- Laravel 13 queries: https://github.com/laravel/docs/blob/13.x/queries.md
+- Laravel 13 migrations: https://github.com/laravel/docs/blob/13.x/migrations.md
+- Doctrine ORM transactions and concurrency: https://www.doctrine-project.org/projects/doctrine-orm/en/current/reference/transactions-and-concurrency.html
+- Doctrine DBAL transactions: https://www.doctrine-project.org/projects/doctrine-dbal/en/current/reference/transactions.html
+- Doctrine Migrations introduction: https://www.doctrine-project.org/projects/doctrine-migrations/en/current/reference/introduction.html
+- Symfony Doctrine documentation: https://symfony.com/doc/current/doctrine.html
+- CodeIgniter 4 Models: https://codeigniter4.github.io/userguide/models/model.html
+- CodeIgniter 4 Query Builder: https://codeigniter4.github.io/userguide/database/query_builder.html
+- CodeIgniter 4 transactions: https://codeigniter4.github.io/userguide/database/transactions.html
+- CodeIgniter 4 migrations: https://codeigniter4.github.io/userguide/dbmgmt/migration.html
+
+### HTTP client references
+
+- PHP-FIG PSR-18 HTTP Client: https://www.php-fig.org/psr/psr-18/
+- PHP-FIG PSR-7 HTTP message interfaces: https://www.php-fig.org/psr/psr-7/
+- PHP-FIG PSR-17 HTTP factories: https://www.php-fig.org/psr/psr-17/
+- PSR-18 ClientInterface source: https://raw.githubusercontent.com/php-fig/http-client/master/src/ClientInterface.php
+- PSR-7 RequestInterface source: https://raw.githubusercontent.com/php-fig/http-message/master/src/RequestInterface.php
+- PSR-17 RequestFactoryInterface source: https://raw.githubusercontent.com/php-fig/http-factory/master/src/RequestFactoryInterface.php
+- PHP manual `curl_setopt()`: https://www.php.net/manual/en/function.curl-setopt.php
+- PHP manual HTTP context options: https://www.php.net/manual/en/context.http.php
+- PHP manual SSL context options: https://www.php.net/manual/en/context.ssl.php
+- libcurl `CURLOPT_SSL_VERIFYHOST`: https://curl.se/libcurl/c/CURLOPT_SSL_VERIFYHOST.html
+- libcurl `CURLOPT_TIMEOUT`: https://curl.se/libcurl/c/CURLOPT_TIMEOUT.html
+- Guzzle request options: https://docs.guzzlephp.org/en/stable/request-options.html
+- Guzzle 8.9.1 Client source: https://raw.githubusercontent.com/guzzle/guzzle/8.9.1/src/Client.php
+- Guzzle 8.9.1 RequestOptions source: https://raw.githubusercontent.com/guzzle/guzzle/8.9.1/src/RequestOptions.php
+- Guzzle 8.9.1 RedirectMiddleware source: https://raw.githubusercontent.com/guzzle/guzzle/8.9.1/src/RedirectMiddleware.php
+- Guzzle 8.9.1 Middleware source: https://raw.githubusercontent.com/guzzle/guzzle/8.9.1/src/Middleware.php
+- OWASP Server Side Request Forgery Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+
+### Operating system and filesystem references
+
+- Windows access control lists: https://learn.microsoft.com/en-us/windows/win32/secauthz/access-control-lists
 
 ### PSR, PER, and PHPDoc standards
 
@@ -262,6 +367,12 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 - Laravel 13 testing documentation: https://github.com/laravel/docs/blob/13.x/testing.md
 - Laravel 13 upgrade guide: https://github.com/laravel/docs/blob/13.x/upgrade.md
 - Laravel 13 validation documentation: https://github.com/laravel/docs/blob/13.x/validation.md
+- Laravel 12 HTTP client documentation: https://github.com/laravel/docs/blob/12.x/http-client.md
+- Laravel 13 HTTP client documentation: https://github.com/laravel/docs/blob/13.x/http-client.md
+- Laravel 12 HTTP client pending request: https://raw.githubusercontent.com/laravel/framework/12.x/src/Illuminate/Http/Client/PendingRequest.php
+- Laravel 13 HTTP client pending request: https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Http/Client/PendingRequest.php
+- Laravel 12 HTTP client factory: https://raw.githubusercontent.com/laravel/framework/12.x/src/Illuminate/Http/Client/Factory.php
+- Laravel 13 HTTP client factory: https://raw.githubusercontent.com/laravel/framework/13.x/src/Illuminate/Http/Client/Factory.php
 - Laravel 12 test stub: https://github.com/laravel/framework/blob/12.x/src/Illuminate/Foundation/Console/stubs/test.stub
 - Laravel 12 contracts: https://github.com/laravel/framework/tree/12.x/src/Illuminate/Contracts
 - https://raw.githubusercontent.com/laravel/docs/12.x/eloquent-resources.md
@@ -335,6 +446,15 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 - Symfony coding standards: https://symfony.com/doc/current/contributing/code/standards.html
 - Symfony releases and support policy: https://symfony.com/releases
 - Official releases: https://symfony.com/releases and: https://symfony.com/releases.json
+- Symfony 7.4 HTTP client documentation: https://symfony.com/doc/7.4/http_client.html
+- Symfony 7.4 framework HTTP client configuration reference: https://symfony.com/doc/7.4/reference/configuration/framework.html
+- Symfony HttpClient 6.4 interface defaults: https://raw.githubusercontent.com/symfony/symfony/6.4/src/Symfony/Contracts/HttpClient/HttpClientInterface.php
+- Symfony HttpClient 7.4 interface defaults: https://raw.githubusercontent.com/symfony/symfony/7.4/src/Symfony/Contracts/HttpClient/HttpClientInterface.php
+- Symfony HttpClient 8.1 interface defaults: https://raw.githubusercontent.com/symfony/symfony/8.1/src/Symfony/Contracts/HttpClient/HttpClientInterface.php
+- Symfony HttpClient 8.2 interface defaults: https://raw.githubusercontent.com/symfony/symfony/8.2/src/Symfony/Contracts/HttpClient/HttpClientInterface.php
+- Symfony HttpClient 7.4 `NoPrivateNetworkHttpClient`: https://raw.githubusercontent.com/symfony/symfony/7.4/src/Symfony/Component/HttpClient/NoPrivateNetworkHttpClient.php
+- Symfony HttpClient 7.4 `RetryableHttpClient`: https://raw.githubusercontent.com/symfony/symfony/7.4/src/Symfony/Component/HttpClient/RetryableHttpClient.php
+- Symfony HttpClient 7.4 `Psr18Client`: https://raw.githubusercontent.com/symfony/symfony/7.4/src/Symfony/Component/HttpClient/Psr18Client.php
 
 ### CodeIgniter
 
@@ -390,10 +510,24 @@ This list consolidates the sources from `ISSUES.md` and the 21 per-issue audit f
 - https://raw.githubusercontent.com/codeigniter4/shield/070237f73a1f0a584e3c7640b862a4e12b205ff3/src/Helpers/auth_helper.php
 - https://repo.packagist.org/p2/codeigniter4/framework.json
 - CodeIgniter Shield authentication helper: https://repo.packagist.org/p2/codeigniter4/shield.json
+- CodeIgniter 4 CURLRequest documentation: https://codeigniter4.github.io/userguide/libraries/curlrequest.html
+- CodeIgniter 4.7.7 CURLRequest source: https://raw.githubusercontent.com/codeigniter4/CodeIgniter4/v4.7.7/system/HTTP/CURLRequest.php
+- CodeIgniter 4.7.7 CURLRequest config: https://raw.githubusercontent.com/codeigniter4/CodeIgniter4/v4.7.7/app/Config/CURLRequest.php
+- CodeIgniter 4.7.7 Services source: https://raw.githubusercontent.com/codeigniter4/CodeIgniter4/v4.7.7/system/Config/Services.php
 
 ### Repository, GitHub, and workflow references
 
+- actions/checkout: https://github.com/actions/checkout
 - actions/checkout releases: https://github.com/actions/checkout/releases
+- actionlint: https://github.com/rhysd/actionlint
+- CaptainHook: https://github.com/captainhookphp/captainhook
+- Composer CLI: https://getcomposer.org/doc/03-cli.md
+- Dependabot configuration options: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+- GitHub Actions permissions: https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/assigning-permissions-to-jobs
+- GitHub Actions workflow syntax: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+- GrumPHP commands: https://github.com/phpro/grumphp/blob/v2.x/doc/commands.md
+- shivammathur/setup-php: https://github.com/shivammathur/setup-php
+- softprops/action-gh-release: https://github.com/softprops/action-gh-release
 - https://github.com/balinomad
 - https://github.com/balinomad-skills/php-standards/discussions
 - https://github.com/contact/report-abuse
@@ -412,5 +546,6 @@ Re-run the applicable audit checks and update this guide and the current audit f
 - A supported framework line is released, reaches end of life, or changes its PHP compatibility range.
 - PHPUnit, PHPStan, Larastan, PHP CS Fixer, Rector, GrumPHP, Pest, Psalm, or another referenced tool has a major release or changes configuration.
 - The coverage statement, coverage metadata, or baseline in `php-standards/SKILL.md`, `README.md`, or the framework version policy tables changes.
+- A recommended action, package, tool, or service changes owner, release channel, security policy, or maintenance status.
+- A universal or framework reference file is added or changes topic ownership.
 - A new audit starts; create a dated audit file and add it to the audit history table.
-- A pending one-time item in `ISSUES.md` is resolved; append its record to the current audit file and remove it from `ISSUES.md`.
