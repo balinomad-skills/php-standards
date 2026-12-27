@@ -12,7 +12,7 @@ When reviewing PHP code, work through these categories in order. Flag every find
 
 ## 2. Security (blockers)
 
-Check every item in `references/security.md`. Flag security violations as blockers. Common issues include:
+Check every item in `references/security.md`, including symmetric encryption and key management, temporary files, and file and directory permissions. Flag security violations as blockers. Common issues include:
 
 - User input interpolated into SQL queries, including raw ORM queries (SQL injection).
 - Unescaped output in HTML or script contexts (XSS).

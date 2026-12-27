@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/balinomad-skills/php-standards/actions/workflows/ci.yml/badge.svg)](https://github.com/balinomad-skills/php-standards/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/balinomad-skills/php-standards)](https://github.com/balinomad-skills/php-standards/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![SkillMD](https://skillmd.com/badge/balinomad-skills/php-standards.svg)](https://skillmd.com/skills/balinomad-skills/php-standards)
 
-Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
+Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types, security, encryption, temporary files, file permissions. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
 
 ## Install
 
@@ -70,7 +70,7 @@ php-standards governs PHP source code for writing, reviewing, debugging, and imp
 - Style and naming baseline for every coding task
 - Reviewing and improving existing code, with common pitfalls
 - Error handling, exceptions, and custom error types
-- Security: SQL injection, XSS, CSRF, input validation, uploads, secrets, session security, and mass assignment
+- Security: SQL injection, XSS, CSRF, input validation, uploads, secrets, session security, mass assignment, symmetric encryption and key management, temporary files, and file and directory permissions
 - Types: strict_types, union, intersection, and DNF types, and enums
 - Project and package layout, PSR-4, and Composer
 - Performance: OPcache, caching, profiling, and background queues
