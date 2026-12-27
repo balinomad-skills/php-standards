@@ -397,7 +397,7 @@ Run `composer audit` in CI to detect known CVEs in dependencies:
 composer audit
 ```
 
-Keep dependencies updated. Use Dependabot or Renovate for automated PRs.
+Keep dependencies updated. Use Dependabot or Renovate for automated PRs. For package selection and abandoned-package handling, see `references/packages.md`.
 
 ## eval() and code execution
 

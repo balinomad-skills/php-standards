@@ -1,6 +1,6 @@
 # CI/CD and pre-commit
 
-This file owns CI/CD workflows, pre-commit hooks, dependency update automation, and release workflows for PHP projects. For tool versions and configuration, see `references/toolchain.md`. For test design and coverage targets, see `references/testing.md`. For dependency vulnerability policy, see `references/security.md`.
+This file owns CI/CD workflows, pre-commit hooks, dependency update automation, and release workflows for PHP projects. For tool versions and configuration, see `references/toolchain.md`. For test design and coverage targets, see `references/testing.md`. For dependency vulnerability policy, see `references/security.md`. For package selection and dependency hygiene policy, see `references/packages.md`.
 
 This file covers PHP-specific CI requirements. Use the project's existing CI system; the examples use GitHub Actions. GitHub Actions keys such as `permissions`, `concurrency`, `timeout-minutes`, and `pull_request_target` are examples, not portable syntax. Apply the same PHP requirements and safeguards in GitLab CI, Jenkins, or another CI system, and use that system's syntax instead of copying GitHub Actions syntax.
 

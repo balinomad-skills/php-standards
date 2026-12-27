@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/balinomad-skills/php-standards/actions/workflows/ci.yml/badge.svg)](https://github.com/balinomad-skills/php-standards/actions/workflows/ci.yml) [![Latest release](https://img.shields.io/github/v/release/balinomad-skills/php-standards)](https://github.com/balinomad-skills/php-standards/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![SkillMD](https://skillmd.com/badge/balinomad-skills/php-standards.svg)](https://skillmd.com/skills/balinomad-skills/php-standards)
 
-Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types, security, encryption, temporary files, file permissions, CI/CD, GitHub Actions, pre-commit, Dependabot. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
+Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types, security, encryption, temporary files, file permissions, CI/CD, GitHub Actions, pre-commit, Dependabot, Packagist, dependency selection. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
 
 ## Install
 
@@ -73,6 +73,7 @@ php-standards governs PHP source code for writing, reviewing, debugging, and imp
 - Security: SQL injection, XSS, CSRF, input validation, uploads, secrets, session security, mass assignment, symmetric encryption and key management, temporary files, and file and directory permissions
 - Types: strict_types, union, intersection, and DNF types, and enums
 - Project and package layout, PSR-4, and Composer
+- Package and dependency selection: standard library and extensions first, Packagist package evaluation, license review, dependency hygiene, Composer plugin allowlists, and abandoned-package handling
 - Performance: OPcache, caching, profiling, and background queues
 - Testing: PHPUnit, Pest, mocking, data providers, coverage, and integration tests
 - Tooling: PHP CS Fixer, PHPStan, Larastan, Rector, and GrumPHP

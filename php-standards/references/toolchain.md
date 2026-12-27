@@ -24,7 +24,7 @@ composer validate         # validate composer.json
 composer outdated         # list packages with newer versions available
 ```
 
-Never commit the `vendor/` directory. Always commit `composer.lock`.
+For `composer.lock` and `vendor/` layout rules, see `references/project-structure.md`.
 
 ## Code formatting: php-cs-fixer
 
@@ -59,7 +59,7 @@ Run the check:
 vendor/bin/php-cs-fixer fix --dry-run --diff
 ```
 
-Alternative: [Laravel Pint](https://laravel.com/docs/pint) (wraps php-cs-fixer with Laravel-specific defaults; zero-config for Laravel projects).
+Alternative: [Laravel Pint](https://github.com/laravel/pint) (wraps php-cs-fixer with Laravel-specific defaults; zero-config for Laravel projects).
 
 ## Static analysis: PHPStan
 
@@ -138,7 +138,7 @@ For CI/CD workflows, PHP version matrices, Composer validation and audit in CI, 
 | Validation                    | `respect/validation`, `symfony/validator`  |
 | JSON serialization            | `symfony/serializer`, `crell/serde`        |
 
-Avoid dependencies that are no longer actively maintained. Run `composer outdated` periodically and address stale packages.
+For package evaluation and dependency hygiene, see `references/packages.md`.
 
 ## Rector (automated refactoring)
 

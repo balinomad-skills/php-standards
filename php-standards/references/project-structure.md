@@ -127,6 +127,7 @@ src/Domain/User/UserRepository.php → namespace App\Domain\User; class UserRepo
 - Keep dev tools in `require-dev`, not `require`.
 - Commit `composer.lock`; never commit `vendor/`.
 - For CI checks, see `references/ci.md`.
+- For package selection, license review, and dependency hygiene, see `references/packages.md`.
 
 ## One class per file
 
