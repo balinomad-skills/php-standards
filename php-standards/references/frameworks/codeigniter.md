@@ -50,6 +50,13 @@ CodeIgniter 4 does not enforce an interface naming convention. Apply the framewo
 interface UserRepository { ... }
 ```
 
+## Configuration
+
+- Use `Config\*` classes for application configuration.
+- Environment variables override existing scalar configuration properties; they cannot add properties or change scalar values to arrays.
+- Treat configuration objects as immutable, especially when configuration caching is used.
+- For universal configuration rules, see `references/configuration.md`.
+
 ## MVC structure
 
 ```text

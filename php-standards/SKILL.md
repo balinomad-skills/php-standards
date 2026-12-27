@@ -175,6 +175,7 @@ If the session was interrupted or the user sends "continue":
 | Types, strict_types, union/intersection/DNF, enums                                                | `references/types.md`                             |
 | New project or package layout, PSR-4, composer.json structure                                     | `references/project-structure.md`                 |
 | Packages, dependencies, Packagist, Composer package selection                                     | `references/packages.md`                          |
+| Configuration management, environment variables, config validation, config-object redaction       | `references/configuration.md`                     |
 | Performance, OPcache, caching, profiling                                                          | `references/performance.md`                       |
 | Tests, PHPUnit, mocking, data providers                                                           | `references/testing.md`                           |
 | Tooling, linting, static analysis, PHPStan, CS Fixer                                              | `references/toolchain.md`                         |

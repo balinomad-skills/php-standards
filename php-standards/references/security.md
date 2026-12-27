@@ -334,6 +334,8 @@ if (!chmod($path, 0600)) {
 
 ## Secrets management
 
+For configuration loading, precedence, validation, and redaction, see `references/configuration.md`.
+
 - Never commit secrets (API keys, database passwords, JWT secrets) to VCS.
 - Store in environment variables or a secrets manager (AWS Secrets Manager, HashiCorp Vault, Doppler).
 - Use `.env` files locally and `.env.example` (no real values) in the repo.

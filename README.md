@@ -74,6 +74,7 @@ php-standards governs PHP source code for writing, reviewing, debugging, and imp
 - Types: strict_types, union, intersection, and DNF types, and enums
 - Project and package layout, PSR-4, and Composer
 - Package and dependency selection: standard library and extensions first, Packagist package evaluation, license review, dependency hygiene, Composer plugin allowlists, and abandoned-package handling
+- Configuration management: precedence, environment variables and .env, config files, fail-fast validation, secret redaction, and library versus application configuration
 - Performance: OPcache, caching, profiling, and background queues
 - Testing: PHPUnit, Pest, mocking, data providers, coverage, and integration tests
 - Tooling: PHP CS Fixer, PHPStan, Larastan, Rector, and GrumPHP

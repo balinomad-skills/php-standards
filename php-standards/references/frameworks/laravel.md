@@ -50,6 +50,13 @@ interface PaymentGateway { ... }
 interface UserRepositoryInterface { ... }
 ```
 
+## Configuration
+
+- Store application configuration in `config/*.php` files.
+- Use `config('key')` in application code.
+- Call `env()` only in configuration files because `.env` is not loaded after `config:cache`.
+- For universal configuration rules, see `references/configuration.md`.
+
 ## Eloquent and database
 
 Prefer Eloquent for application queries. Use the Query Builder for complex aggregations. Use raw PDO via `DB::statement()` only for DDL and bulk operations.

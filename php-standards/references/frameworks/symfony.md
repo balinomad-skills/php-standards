@@ -51,6 +51,12 @@ interface PaymentGatewayInterface { ... }
 interface UserRepository { ... }
 ```
 
+## Configuration
+
+- Use container parameters and `%env(...)%` in service configuration.
+- Real environment variables override values from `.env`.
+- For universal configuration rules, see `references/configuration.md`.
+
 ## Doctrine ORM
 
 Prefer Doctrine entities with PHP attributes over YAML or XML mapping. MakerBundle 1.44 and later only supports entities using PHP attributes.

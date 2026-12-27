@@ -151,9 +151,7 @@ Domain code must never import from Infrastructure. Dependency inversion: the dom
 
 ## Configuration
 
-- Read configuration from environment variables via a config file. Never read `$_ENV` or `getenv()` directly in domain/application code.
-- Use `config('key')` (Laravel) or parameters (Symfony).
-- Never hard-code credentials, URIs, or environment-specific values in code.
+For configuration management, see `references/configuration.md`.
 
 ## Entry point
 
