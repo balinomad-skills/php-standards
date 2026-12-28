@@ -86,7 +86,7 @@ php-standards governs PHP source code for writing, reviewing, debugging, and imp
 - Portability: runtime capability detection, operating-system differences, path and line-ending handling, fallbacks, and supported-platform testing
 - CLI applications: argument parsing, exit codes, standard input/output/error, graceful shutdown, and testable command entrypoints
 - PHPDoc tags, DocBlocks, generics, array shapes, and @template
-- Always-on rules: strict_types, typed signatures, explicit property visibility, no @ error suppression, no eval, strict equality, no deprecated, soft-deprecated, removed, or no-op APIs, no closing tag in pure-PHP files, and PSR-12/PER formatting
+- Always-on rules: strict_types, typed signatures, explicit property visibility, no @ error suppression, no eval, strict equality, no deprecated, soft-deprecated, removed, or no-op APIs, no closing tag in pure-PHP files, and project formatting conventions with PSR-12/PER as the default
 
 ## Example prompts
 

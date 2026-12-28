@@ -53,7 +53,7 @@ See `references/naming.md` and the active framework file. Common issues:
 - Interface named `FooInterface` in a non-Symfony project, or missing the suffix in a Symfony project (see `references/frameworks/symfony.md`).
 - Boolean-returning methods or properties not prefixed with `is`, `has`, `can`, `should`, or `needs`.
 - Mismatch between file name and class name (see `references/project-structure.md`).
-- CodeIgniter model without the `Model` suffix, or model naming that conflicts with the active framework file (Laravel uses singular PascalCase names such as `User`).
+- Model naming that conflicts with the active framework file (Laravel uses singular PascalCase names such as `User`; see `references/frameworks/laravel.md` and `references/frameworks/codeigniter.md`).
 
 ## 6. Design
 
@@ -73,7 +73,7 @@ See `references/style.md`.
 
 - Is `declare(strict_types=1)` present after the opening tag and optional file-level docblock?
 - Is the closing `?>` omitted?
-- Are tabs used instead of 4 spaces?
+- Does the indentation follow `references/style.md`, with no mixed indentation in one file?
 - Are there lines over the 120-character soft limit?
 - Is visibility declared on all constants, properties, and methods?
 - Are `abstract`/`final` before visibility, and `static` after?

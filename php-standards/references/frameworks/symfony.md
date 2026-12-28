@@ -1,7 +1,5 @@
 # Symfony Conventions
 
-Loaded for the session when `symfony/framework-bundle` is detected. Extends the universal reference files.
-
 ## Version policy
 
 Baseline prompt default: **Symfony 7.4 LTS**. New-project recommendation: **Symfony 8.2**.
@@ -392,6 +390,8 @@ composer require --dev phpstan/phpstan phpstan/phpstan-symfony
 composer require --dev friendsofphp/php-cs-fixer
 composer require --dev phpunit/phpunit symfony/test-pack
 ```
+
+For PHP CS Fixer configuration and the formatting standard, see `references/toolchain.md` and `references/style.md`.
 
 For the base PHPStan configuration (`level`, `phpVersion`, `paths`, and the deprecation rules include), see `references/toolchain.md`. Add these Symfony-specific settings to `phpstan.neon`:
 

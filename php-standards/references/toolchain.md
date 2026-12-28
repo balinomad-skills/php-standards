@@ -28,7 +28,7 @@ For `composer.lock` and `vendor/` layout rules, see `references/project-structur
 
 ## Code formatting: php-cs-fixer
 
-Use [PHP CS Fixer](https://cs.symfony.com/) to enforce PSR-12 / PER style:
+Use [PHP CS Fixer](https://cs.symfony.com/) to enforce the project formatting standard defined in `references/style.md`. When `references/style.md` selects the PSR-12/PER indentation default, start with this default configuration:
 
 ```bash
 composer require --dev friendsofphp/php-cs-fixer
@@ -52,6 +52,8 @@ return (new PhpCsFixer\Config())
     ->setFinder($finder)
     ->setRiskyAllowed(true);
 ```
+
+Follow `references/style.md` for formatter precedence and indentation conflicts.
 
 Run the check:
 

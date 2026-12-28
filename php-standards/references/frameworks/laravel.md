@@ -1,7 +1,5 @@
 # Laravel Conventions
 
-Loaded for the session when `laravel/framework` or an `artisan` file is detected. Extends the universal reference files.
-
 ## Version policy
 
 Baseline prompt default: **Laravel 13**. New-project recommendation: **Laravel 13**.
@@ -352,7 +350,7 @@ final class ExportOrders extends Command
 | `phpstan`      | **Larastan** (`larastan/larastan`) - PHPStan + Laravel extension |
 | `phpunit`      | **Pest** (`pestphp/pest`) - recommended in the Laravel ecosystem |
 
-These entries are recommendations, not overrides of the universal formatting rule in `SKILL.md` or the toolchain guidance in `references/toolchain.md`. Run Laravel Pint with rules aligned to PSR-12 / PER Coding Style. Use `vendor/bin/pint --preset psr12` or `vendor/bin/pint --preset per`, or set the `preset` in `pint.json`.
+These entries are recommendations, not overrides of the universal formatting rules in `references/style.md` or the toolchain guidance in `references/toolchain.md`. For any project with formatter configuration or a declared style standard, follow `references/style.md` and use any project `pint.json` or other formatter configuration. For a new Laravel project with no formatter configuration or declared style standard, use `vendor/bin/pint --preset psr12` or `vendor/bin/pint --preset per`, or set the `preset` in `pint.json`. Follow `references/style.md` for indentation conflicts.
 
 ```bash
 composer require --dev laravel/pint larastan/larastan pestphp/pest

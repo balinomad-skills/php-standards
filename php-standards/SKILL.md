@@ -205,4 +205,4 @@ Load only what the task requires. Never pre-load all files.
 - Use `===` (strict equality) instead of `==` unless type coercion is intentional and documented.
 - Do not use deprecated, soft-deprecated, removed, or no-op APIs for the declared PHP version in new or changed code. Flag existing usage and recommend the replacement (see `references/pitfalls.md` and `references/toolchain.md`).
 - Omit the closing `?>` tag from pure-PHP files.
-- Format with `php-cs-fixer` rules aligned to PSR-12 / PER Coding Style. Never produce unformatted output.
+- Follow the formatting rules in `references/style.md`. Never produce unformatted output.

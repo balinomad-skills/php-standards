@@ -1,6 +1,6 @@
 # Style
 
-Rules are sourced from PSR-1, PSR-12, and PER Coding Style 3.1.
+Rules are sourced from PSR-1, PSR-12, and PER Coding Style 3.1. This file owns indentation detection, project-standard precedence, and the PSR-12/PER indentation default. Apply the PSR-12/PER indentation default only when neither a declared project standard nor a file or project convention applies. For existing code, follow the indentation convention precedence defined below.
 
 ## File layout
 
@@ -33,7 +33,15 @@ use const Vendor\A\CONST_X;   // 7. Constant imports
 
 ## Indentation and lines
 
-- 4 spaces per indent level. Never tabs.
+- Follow an explicit user instruction for indentation before these rules.
+- Use the indentation already established in the file for edits to that file. If the file has no clear convention, use the project convention. If the project has no clear convention, use the PSR-12/PER baseline: 4 spaces per indent level and no tabs.
+- For a new file in an existing project, match the project convention. If no project convention is detectable, use the PSR-12/PER baseline unless the user specifies another standard.
+- A project formatter configuration (PHP CS Fixer, Pint, PHP_CodeSniffer, or EditorConfig) or a style standard declared by the project in documentation or tooling configuration defines the declared project standard. It takes precedence over the PSR-12/PER baseline.
+- If the declared project standard conflicts with existing file or project indentation, ask the user whether to preserve the existing indentation for the current change or normalize the affected file or files to the declared standard. Recommend preserving the existing indentation for the current change and offering a separate normalization pass.
+- If multiple project declarations conflict, ask the user which project standard applies.
+- Do not ask about indentation when the existing file or project has a clear convention and no declared standard conflicts with it.
+- Do not mix indentation styles in one file. Do not reformat unrelated lines unless the user explicitly approves normalization to the declared standard.
+- Examples in this skill use the PSR-12/PER baseline indentation; adapt them to the project convention.
 - Soft limit: 120 characters. Ideal: ≤ 80.
 - No trailing whitespace.
 - One statement per line.
@@ -132,7 +140,7 @@ public function fooBar(int $a, string $b = 'default'): ?string
 ```
 
 - Visibility on all methods.
-- Opening brace on its own line.
+- Opening brace on its own line, except for a split signature list (see below).
 - No space between method name and `(`.
 - No space after `(` or before `)`.
 - No underscore prefix to signal protected/private.

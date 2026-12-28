@@ -1,6 +1,6 @@
 # CodeIgniter Conventions
 
-Loaded for the session when `codeigniter4/framework` is detected. Targets **CodeIgniter 4**. CodeIgniter 4 has no LTS designation. Only the latest version is maintained. CodeIgniter 3 is legacy; if detected, flag it and recommend upgrading.
+Targets **CodeIgniter 4**. CodeIgniter 4 has no LTS designation. Only the latest version is maintained. CodeIgniter 3 is legacy; if detected, flag it and recommend upgrading.
 
 ## Version policy
 
@@ -339,6 +339,8 @@ composer require --dev "phpunit/phpunit:^10.5.16 || ^11.2"
 composer require --dev phpstan/phpstan phpstan/phpstan-deprecation-rules
 composer require --dev friendsofphp/php-cs-fixer
 ```
+
+For PHP CS Fixer configuration and the formatting standard, see `references/toolchain.md` and `references/style.md`.
 
 For CodeIgniter 4.5.x through 4.7.x, pin PHPUnit to the framework's declared range (`^10.5.16 || ^11.2`). Older 4.x overrides use the PHPUnit range declared by that release's `composer.json`; releases 4.1.6, 4.2.11, and 4.4.4 declare `^9.1`.
 
