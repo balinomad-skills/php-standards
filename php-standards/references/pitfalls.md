@@ -75,19 +75,7 @@ if ($contents === false) {
 }
 ```
 
-Never use `@`. Use `JSON_THROW_ON_ERROR` for JSON, check return values from IO functions, and validate input everywhere else. See `references/error-handling.md`.
-
-## `json_decode` silent failure
-
-Without `JSON_THROW_ON_ERROR`, `json_decode` returns `null` on failure, indistinguishable from a valid JSON `null` value:
-
-```php
-// BAD: silent null on parse error
-$data = json_decode($input);
-
-// GOOD: exception on parse error
-$data = json_decode($input, true, 512, JSON_THROW_ON_ERROR);
-```
+Never use `@`. Use `JSON_THROW_ON_ERROR` for JSON (see `references/encoding.md`), check return values from IO functions, and validate input everywhere else. See `references/error-handling.md`.
 
 ## `strtotime` and date parsing fragility
 

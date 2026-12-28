@@ -167,22 +167,23 @@ If the session was interrupted or the user sends "continue":
 
 **Topic files**: load _in addition to_ the foundation when the primary focus matches:
 
-| Primary focus                                                                                     | Also load                                         |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Reviewing or improving existing code                                                              | `references/review.md` + `references/pitfalls.md` |
-| Error handling, exceptions, custom error types                                                    | `references/error-handling.md`                    |
-| Security, input validation, SQL, XSS, CSRF, auth, cryptography, temporary files, file permissions | `references/security.md`                          |
-| Types, strict_types, union/intersection/DNF, enums                                                | `references/types.md`                             |
-| New project or package layout, PSR-4, composer.json structure                                     | `references/project-structure.md`                 |
-| Packages, dependencies, Packagist, Composer package selection                                     | `references/packages.md`                          |
-| Configuration management, environment variables, config validation, config-object redaction       | `references/configuration.md`                     |
-| Database access, PDO, transactions, NULL handling, migrations                                     | `references/database.md`                          |
-| HTTP clients, outbound HTTP, timeouts, TLS verification, redirects, SSRF, retries, PSR-18, PSR-7  | `references/http-clients.md`                      |
-| Performance, OPcache, caching, profiling                                                          | `references/performance.md`                       |
-| Tests, PHPUnit, mocking, data providers                                                           | `references/testing.md`                           |
-| Tooling, linting, static analysis, PHPStan, CS Fixer                                              | `references/toolchain.md`                         |
-| CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, Dependabot                                 | `references/ci.md`                                |
-| PHPDoc tags, DocBlocks, generics, array shapes, @template                                         | `references/phpdoc.md`                            |
+| Primary focus                                                                                                                                    | Also load                                         |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| Reviewing or improving existing code                                                                                                             | `references/review.md` + `references/pitfalls.md` |
+| Error handling, exceptions, custom error types                                                                                                   | `references/error-handling.md`                    |
+| Security, input validation, SQL, XSS, CSRF, auth, cryptography, temporary files, file permissions                                                | `references/security.md`                          |
+| Types, strict_types, union/intersection/DNF, enums                                                                                               | `references/types.md`                             |
+| New project or package layout, PSR-4, composer.json structure                                                                                    | `references/project-structure.md`                 |
+| Packages, dependencies, Packagist, Composer package selection                                                                                    | `references/packages.md`                          |
+| Configuration management, environment variables, config validation, config-object redaction                                                      | `references/configuration.md`                     |
+| Database access, PDO, transactions, NULL handling, migrations                                                                                    | `references/database.md`                          |
+| HTTP clients, outbound HTTP, timeouts, TLS verification, redirects, SSRF, retries, PSR-18, PSR-7                                                 | `references/http-clients.md`                      |
+| JSON, JSON encoding and decoding, JSON_THROW_ON_ERROR, JsonException, JSON_BIGINT_AS_STRING, JsonSerializable, UTF-8, character encoding, NDJSON | `references/encoding.md`                          |
+| Performance, OPcache, caching, profiling                                                                                                         | `references/performance.md`                       |
+| Tests, PHPUnit, mocking, data providers                                                                                                          | `references/testing.md`                           |
+| Tooling, linting, static analysis, PHPStan, CS Fixer                                                                                             | `references/toolchain.md`                         |
+| CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, Dependabot                                                                                | `references/ci.md`                                |
+| PHPDoc tags, DocBlocks, generics, array shapes, @template                                                                                        | `references/phpdoc.md`                            |
 
 **Non-code questions**: when no code is involved, do not load the foundation. Load only the reference file whose topic matches the question. Load no file when no topic matches or the question needs no reference.
 

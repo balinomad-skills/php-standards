@@ -136,12 +136,65 @@ class UserController extends AbstractController
     public function show(int $id): JsonResponse
     {
         $user = $this->userService->findOrFail($id);
-        return $this->json($user);
+
+        return $this->json([
+            'id'    => $user->getId(),
+            'email' => $user->getEmail(),
+        ]);
     }
 }
 ```
 
-Use `#[Route]` PHP attributes (not YAML/XML) for route definitions.
+Use `#[Route]` PHP attributes (not YAML/XML) for route definitions. For JSON response rules, see `references/encoding.md`.
+
+## JSON responses and serialization
+
+`AbstractController::json()` uses `SerializerInterface` when the serializer service is enabled and uses `json_encode()` otherwise. The default serializer normalizes all readable properties and getter methods unless metadata or context excludes them.
+
+- Return response DTOs or explicit arrays, not Doctrine entities:
+
+```php
+// GOOD: explicit response fields
+return $this->json(new UserResponse($user->getId(), $user->getEmail()));
+
+// BAD: serializing a Doctrine entity can expose internal fields, getters, and associations
+return $this->json($user);
+```
+
+- Control serialized fields with `#[Groups]`, `#[Ignore]`, or serializer context. Configure date formatting with `#[Context]` and `DateTimeNormalizer::FORMAT_KEY`, or map dates explicitly in the DTO:
+
+```php
+use Symfony\Component\Serializer\Attribute\Context;
+use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\Ignore;
+use Symfony\Component\Serializer\Normalizer\DateTimeNormalizer;
+
+final class UserResponse
+{
+    #[Groups(['public'])]
+    public string $email;
+
+    #[Ignore]
+    public string $passwordHash;
+
+    #[Context([DateTimeNormalizer::FORMAT_KEY => \DateTimeInterface::ATOM])]
+    public \DateTimeImmutable $createdAt;
+}
+```
+
+- Use `#[MapRequestPayload]` on a DTO argument to map and validate a JSON request payload. Declare the route format as `json` so validation errors render as JSON:
+
+```php
+#[Route('/users', name: 'app_user_', format: 'json')]
+public function create(#[MapRequestPayload] CreateUserDto $dto): JsonResponse
+{
+    ...
+}
+```
+
+- Set `allow_extra_attributes` to `false` in serializer context when the contract rejects unknown fields. Example: set `framework.serializer.default_context.allow_extra_attributes: false` in application config, or pass the context to `serialize()` or `deserialize()`.
+
+For universal JSON encoding flags, depth limits, UTF-8, numbers, dates, and boundary rules, see `references/encoding.md`.
 
 ## Forms
 

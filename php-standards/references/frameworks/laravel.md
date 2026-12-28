@@ -127,7 +127,17 @@ public function store(StoreUserRequest $request): RedirectResponse
 }
 ```
 
+Laravel Form Requests validate parsed request input. `$request->json()` decodes the request body into request input and converts malformed JSON into an empty input set without throwing `JsonException`. When the contract requires an explicit malformed-JSON error, decode the raw body before validation:
+
+```php
+$payload = json_decode($request->getContent(), true, 64, JSON_THROW_ON_ERROR);
+```
+
+For universal JSON decoding and boundary rules, see `references/encoding.md`.
+
 ## API Resources
+
+API Resources own Laravel JSON response shaping. For universal JSON encoding flags, numbers, dates, and boundary rules, see `references/encoding.md`.
 
 Always wrap API responses in Resource classes; never return Eloquent models directly:
 

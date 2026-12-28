@@ -201,6 +201,26 @@ class Services extends BaseService
 
 In tests, inject a mock with `Config\Services::injectMock()` and clear shared instances and mocks with `Config\Services::reset()`. `CIUnitTestCase::resetServices()` calls `reset()`. Use `Config\Services::resetServicesCache()` (available from 4.6.0) after loading module service definitions dynamically.
 
+## JSON requests and responses
+
+CodeIgniter's `Response::setJSON()` formats values through `JSONFormatter`. For universal JSON encoding flags, depth limits, UTF-8, numbers, dates, and boundary rules, see `references/encoding.md`.
+
+- `JSONFormatter` forces `JSON_PARTIAL_OUTPUT_ON_ERROR` in CodeIgniter 4.1.6 through 4.7.7 regardless of the `Config\Format` `$formatterOptions['application/json']` value. It also accepts `JSON_ERROR_RECURSION` without throwing. At strict JSON boundaries, encode explicitly with `JSON_THROW_ON_ERROR` and set the raw body:
+
+```php
+$json = json_encode($payload, JSON_THROW_ON_ERROR, 64);
+
+return $this->response
+    ->setBody($json)
+    ->setContentType('application/json');
+```
+
+- `$this->request->getJSON()` decodes the request body with `json_decode()` and throws `HTTPException` for invalid JSON by default. Pass explicit `depth` and `$options` arguments. Pass `JSON_THROW_ON_ERROR` in `$options` when the caller catches `JsonException` instead of `HTTPException`:
+
+```php
+$payload = $this->request->getJSON(true, 64, JSON_THROW_ON_ERROR | JSON_BIGINT_AS_STRING);
+```
+
 ## HTTP clients
 
 Use CodeIgniter's `CURLRequest` service for outbound HTTP requests. For universal outbound HTTP client rules, see `references/http-clients.md`.

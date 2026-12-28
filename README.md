@@ -77,6 +77,7 @@ php-standards governs PHP source code for writing, reviewing, debugging, and imp
 - Configuration management: precedence, environment variables and .env, config files, fail-fast validation, secret redaction, and library versus application configuration
 - Database access: PDO and DBAL selection, connection handling, transactions, NULL handling, migrations, and N+1 prevention
 - HTTP clients: PSR-18 and PSR-7 usage, client reuse, timeouts, TLS verification, redirects, SSRF protection, and retries
+- JSON and encoding: JSON encoding and decoding, error handling, depth limits, UTF-8, numbers, dates, streaming, and JSON boundaries
 - Performance: OPcache, caching, profiling, and background queues
 - Testing: PHPUnit, Pest, mocking, data providers, coverage, and integration tests
 - Tooling: PHP CS Fixer, PHPStan, Larastan, Rector, and GrumPHP
