@@ -141,6 +141,8 @@ php -d xdebug.mode=profile -d xdebug.output_dir=/tmp index.php
 
 Optimize based on measured data, not assumptions. The most common bottlenecks are N+1 queries, missing indexes, and un-cached expensive computations, not function call overhead.
 
+For logs, metrics, and traces, see `references/observability.md`.
+
 ## Autoloader optimization (production)
 
 ```bash

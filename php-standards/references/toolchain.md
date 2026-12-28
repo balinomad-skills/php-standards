@@ -124,19 +124,22 @@ For CI/CD workflows, PHP version matrices, Composer validation and audit in CI, 
 
 ## Recommended libraries
 
-| Purpose                       | Package                                    |
-| ----------------------------- | ------------------------------------------ |
-| Testing                       | `phpunit/phpunit`                          |
-| Expressive test runner        | `pestphp/pest`                             |
-| Mocking                       | `mockery/mockery`                          |
-| Static analysis               | `phpstan/phpstan`                          |
-| Code style fixer              | `friendsofphp/php-cs-fixer`                |
-| Coverage collection           | `pcov` (extension) or Xdebug               |
-| Logging (PSR-3)               | `monolog/monolog`                          |
-| HTTP client (PSR-18)          | `guzzlehttp/guzzle`, `symfony/http-client` |
-| Dependency injection (PSR-11) | `php-di/php-di`, `league/container`        |
-| Validation                    | `respect/validation`, `symfony/validator`  |
-| JSON serialization            | `symfony/serializer`, `crell/serde`        |
+| Purpose                       | Package                                                                    |
+| ----------------------------- | -------------------------------------------------------------------------- |
+| Testing                       | `phpunit/phpunit`                                                          |
+| Expressive test runner        | `pestphp/pest`                                                             |
+| Mocking                       | `mockery/mockery`                                                          |
+| Static analysis               | `phpstan/phpstan`                                                          |
+| Code style fixer              | `friendsofphp/php-cs-fixer`                                                |
+| Coverage collection           | `pcov` (extension) or Xdebug                                               |
+| Logging (PSR-3)               | `monolog/monolog`                                                          |
+| Metrics and tracing           | `open-telemetry/api`, `open-telemetry/sdk`, `open-telemetry/exporter-otlp` |
+| HTTP client (PSR-18)          | `guzzlehttp/guzzle`, `symfony/http-client`                                 |
+| Dependency injection (PSR-11) | `php-di/php-di`, `league/container`                                        |
+| Validation                    | `respect/validation`, `symfony/validator`                                  |
+| JSON serialization            | `symfony/serializer`, `crell/serde`                                        |
+
+Current OpenTelemetry PHP packages require PHP 8.2 or newer. Verify a compatible package set before using them in PHP 8.1 and 8.2 override projects.
 
 For package evaluation and dependency hygiene, see `references/packages.md`.
 

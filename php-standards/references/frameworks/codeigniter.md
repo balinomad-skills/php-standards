@@ -258,6 +258,25 @@ class AuthFilter implements FilterInterface
 }
 ```
 
+## Logging
+
+For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only CodeIgniter logging APIs and configuration. For secret, PII, and redaction rules, see `references/security.md` and `references/configuration.md`. For package evaluation, see `references/toolchain.md` and `references/packages.md`.
+
+- `CodeIgniter\Log\Logger` implements `Psr\Log\LoggerInterface`. Use `log_message($level, $message, $context)` or `service('logger')`.
+- Configure `Config\Logger::$threshold` and `$handlers`. The default threshold is 4 in CodeIgniter 4.1.6 and 4.2.11, and 4 in production or 9 outside production in CodeIgniter 4.4.4 and later.
+- The default `FileHandler` writes plain text and does not preserve structured context. The default CodeIgniter logger does not produce structured JSON; for PSR-3 structured logging, see `references/observability.md`.
+- The default logger interpolates context into the message and expands `{post_vars}`, `{get_vars}`, `{env:KEY}`, `{env}`, `{session_vars}`, `{file}`, and `{line}` in CodeIgniter 4.1.6 through 4.7.7. Pass only application-controlled literal message strings, and never pass user input as the message template. Never use these special placeholders because they can expose request, session, and environment values.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+$orderId = 'ord_123';
+
+log_message('info', 'Order {orderId} paid.', ['orderId' => $orderId]);
+```
+
 ## Spark CLI commands
 
 ```bash

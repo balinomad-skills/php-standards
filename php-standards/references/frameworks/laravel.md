@@ -243,6 +243,65 @@ class SendShipmentNotification implements ShouldQueue
 
 Register listeners manually with `Event::listen()` in `AppServiceProvider::boot()`.
 
+## Logging
+
+For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only Laravel logging APIs and configuration. For secret, PII, and redaction rules, see `references/security.md` and `references/configuration.md`. For package evaluation, see `references/toolchain.md` and `references/packages.md`.
+
+- Inject `Psr\Log\LoggerInterface` in services and domain code. Laravel 12 and 13 bind it to `Illuminate\Log\LogManager`. The `Log` facade is a Laravel API convention for entry points such as controllers, middleware, and jobs, and must not replace injected loggers in domain services.
+- Configure channels in `config/logging.php`. Laravel logging uses Monolog. Use `Log::withContext()` for request-scoped context and `Log::withoutContext()` to clear it. When using `Log::shareContext()` across channels, clear it with `Log::withoutContext()` and `Log::flushSharedContext()`. In long-running workers, clear request-scoped context between requests and jobs. For queued jobs, add job context with job middleware.
+- Use a channel `tap` to install `Monolog\Formatter\JsonFormatter` for structured production logs. The `tap` class receives the channel logger and replaces the formatter on each handler.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Logging;
+
+use Illuminate\Log\Logger;
+use Monolog\Formatter\JsonFormatter;
+
+final class JsonLogFormatter
+{
+    public function __invoke(Logger $logger): void
+    {
+        foreach ($logger->getHandlers() as $handler) {
+            $handler->setFormatter(new JsonFormatter());
+        }
+    }
+}
+```
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// config/logging.php
+return [
+    'channels' => [
+        'single' => [
+            'driver' => 'single',
+            'tap' => [App\Logging\JsonLogFormatter::class],
+            'path' => storage_path('logs/laravel.log'),
+            'level' => env('LOG_LEVEL', 'info'),
+        ],
+    ],
+];
+```
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Support\Facades\Log;
+
+$orderId = 'ord_123';
+
+Log::info('Order {orderId} paid.', ['orderId' => $orderId]);
+```
+
 ## Toolchain (Laravel)
 
 | Tool           | Laravel recommendation                                           |

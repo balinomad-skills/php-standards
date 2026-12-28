@@ -107,6 +107,8 @@ try {
 $this->service->process($data);
 ```
 
+For structured logging, levels, context, and correlation IDs, see `references/observability.md`.
+
 ## Error levels and error_reporting
 
 In production, configure PHP to log all errors but display none:

@@ -180,6 +180,7 @@ If the session was interrupted or the user sends "continue":
 | HTTP clients, outbound HTTP, timeouts, TLS verification, redirects, SSRF, retries, PSR-18, PSR-7                                                 | `references/http-clients.md`                      |
 | JSON, JSON encoding and decoding, JSON_THROW_ON_ERROR, JsonException, JSON_BIGINT_AS_STRING, JsonSerializable, UTF-8, character encoding, NDJSON | `references/encoding.md`                          |
 | Performance, OPcache, caching, profiling                                                                                                         | `references/performance.md`                       |
+| Structured logging, PSR-3, Monolog, log context, correlation IDs, metrics, tracing, OpenTelemetry                                                | `references/observability.md`                     |
 | Tests, PHPUnit, mocking, data providers                                                                                                          | `references/testing.md`                           |
 | Tooling, linting, static analysis, PHPStan, CS Fixer                                                                                             | `references/toolchain.md`                         |
 | CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, Dependabot                                                                                | `references/ci.md`                                |

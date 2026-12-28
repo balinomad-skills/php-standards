@@ -294,6 +294,50 @@ $this->denyAccessUnlessGranted('EDIT', $post);
 
 Symfony 7.4, 8.1, and 8.2 accept the four-parameter `voteOnAttribute()` signature. Symfony 8.1 and 8.2 require the fourth parameter because the abstract method declares it. On Symfony 6.4, use the three-parameter signature `(string $attribute, mixed $subject, TokenInterface $token): bool`. The `Vote` class does not exist in Symfony 6.4.
 
+## Logging
+
+For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only Symfony logging APIs and configuration. For secret, PII, and redaction rules, see `references/security.md` and `references/configuration.md`. For package evaluation, see `references/toolchain.md` and `references/packages.md`.
+
+- Inject `Psr\Log\LoggerInterface`. Symfony's minimal PSR-3 `Logger` defaults to ERROR for `null`, `php://stdout`, or `php://stderr` output and WARNING for other output streams; `SHELL_VERBOSITY` changes the minimum level. `ConsoleLogger` writes ERROR and above to the console error output when available and applies output verbosity to lower levels.
+- Install `symfony/monolog-bundle` when handlers, channels, or JSON formatting are required. Use `monolog.formatter.json` for JSON log entries.
+- Use `symfony/monolog-bundle` 3.11.x for Symfony 6.4 and PHP 8.1, and 4.1.x for Symfony 7.3 or newer and PHP 8.2 or newer.
+- `#[WithMonologChannel]` requires Monolog 3.5.0 or later. Using the attribute on constructor arguments requires MonologBundle 4.1 or later, so it is unavailable on Symfony 6.4 with MonologBundle 3.11.x.
+- In long-running processes, call `reset()` on the Monolog logger between jobs and tasks.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+use Psr\Log\LoggerInterface;
+use Symfony\Component\HttpFoundation\Response;
+
+final class UserController
+{
+    public function __construct(
+        private readonly LoggerInterface $logger,
+    ) {}
+
+    public function show(string $userId): Response
+    {
+        $this->logger->info('User {userId} logged in.', ['userId' => $userId]);
+
+        return new Response();
+    }
+}
+```
+
+```yaml
+# config/packages/prod/monolog.yaml
+monolog:
+    handlers:
+        file:
+            type: stream
+            level: error
+            path: '%kernel.logs_dir%/%kernel.environment%.log'
+            formatter: 'monolog.formatter.json'
+```
+
 ## Toolchain (Symfony)
 
 ```bash
