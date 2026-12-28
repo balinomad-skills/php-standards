@@ -83,6 +83,7 @@ php-standards governs PHP source code for writing, reviewing, debugging, and imp
 - Testing: PHPUnit, Pest, mocking, data providers, coverage, and integration tests
 - Tooling: PHP CS Fixer, PHPStan, Larastan, Rector, and GrumPHP
 - CI/CD and pre-commit workflows: GitHub Actions, least-privilege permissions, PHP version matrices, Composer validation and audit, coverage, release artifacts, dependency updates, and pre-commit hooks
+- Portability: runtime capability detection, operating-system differences, path and line-ending handling, fallbacks, and supported-platform testing
 - PHPDoc tags, DocBlocks, generics, array shapes, and @template
 - Always-on rules: strict_types, typed signatures, explicit property visibility, no @ error suppression, no eval, strict equality, no deprecated, soft-deprecated, removed, or no-op APIs, no closing tag in pure-PHP files, and PSR-12/PER formatting
 

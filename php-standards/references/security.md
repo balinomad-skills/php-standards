@@ -155,7 +155,7 @@ function decryptSecret(string $payload, string $key, string $context): string
 }
 ```
 
-Check `extension_loaded('sodium')` or the required function before using Sodium. The extension is bundled since PHP 7.2, but it can be compiled out.
+Check that the required Sodium function exists before using it. Example: `function_exists('sodium_crypto_aead_xchacha20poly1305_ietf_encrypt')`. The extension is bundled since PHP 7.2, but it can be compiled out. For capability-detection rules, see `references/portability.md`.
 
 When Sodium is unavailable or AES-GCM interoperability is required, use OpenSSL AES-256-GCM with a 32-byte key, a 12-byte random IV, and a 16-byte authentication tag. Verify that the cipher is available, store the IV and tag with the ciphertext, pass the same AAD on decrypt, and check for `false`:
 
@@ -214,7 +214,7 @@ if ($key === false || strlen($key) !== SODIUM_CRYPTO_AEAD_XCHACHA20POLY1305_IETF
 - Bind ciphertext to its context with AAD, such as a tenant, user, or record ID. Store the format version, cipher, and key ID with the ciphertext so keys can be rotated.
 - Rotate keys by keeping the old key for decryption until existing ciphertext is re-encrypted under the new key.
 - Fail closed when authentication fails. Do not return partial plaintext, and never log plaintext or keys.
-- When Sodium is loaded, call `sodium_memzero()` on key variables after use; treat it as best-effort because PHP may retain copies.
+- When `sodium_memzero()` is available, call it on key variables after use; treat it as best-effort because PHP may retain copies.
 
 ## File upload security
 
