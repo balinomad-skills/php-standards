@@ -1,6 +1,6 @@
 # Observability
 
-This file owns universal PHP observability guidance for structured logging, metrics, and tracing. For log-and-rethrow and PHP error reporting, see `references/error-handling.md`. For secret, PII, and logging prohibitions, see `references/security.md`. For config-object redaction, see `references/configuration.md`. For profiling tools and bottleneck analysis, see `references/performance.md`. For logger test assertions, see `references/testing.md`. For package recommendations, see `references/toolchain.md` and `references/packages.md`. For framework-specific logging APIs and observability integration, see the active framework file under `references/frameworks/`.
+This file owns universal PHP observability guidance for structured logging, metrics, and tracing. For log-and-rethrow and PHP error reporting, see `references/error-handling.md`. For secret, PII, and logging prohibitions, see `references/security.md`. For config-object redaction, see `references/configuration.md`. For profiling tools and bottleneck analysis, see `references/performance.md`. For CLI standard stream separation and command entrypoints, see `references/cli-applications.md`. For logger test assertions, see `references/testing.md`. For package recommendations, see `references/toolchain.md` and `references/packages.md`. For framework-specific logging APIs and observability integration, see the active framework file under `references/frameworks/`.
 
 ## Structured logging
 

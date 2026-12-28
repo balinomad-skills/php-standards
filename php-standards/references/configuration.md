@@ -1,6 +1,6 @@
 # Configuration Management
 
-This file owns universal PHP configuration management for PHP projects. For secret storage and secret logging prohibitions, see `references/security.md`. For structured logging, see `references/observability.md`. For project layout, see `references/project-structure.md`. For framework-specific conventions, see the active framework file under `references/frameworks/`.
+This file owns universal PHP configuration management for PHP projects. For secret storage and secret logging prohibitions, see `references/security.md`. For structured logging, see `references/observability.md`. For project layout, see `references/project-structure.md`. For CLI option parsing and command entrypoints, see `references/cli-applications.md`. For framework-specific conventions, see the active framework file under `references/frameworks/`.
 
 ## Precedence
 

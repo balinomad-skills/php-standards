@@ -279,6 +279,10 @@ log_message('info', 'Order {orderId} paid.', ['orderId' => $orderId]);
 
 ## Spark CLI commands
 
+For universal CLI rules, see `references/cli-applications.md`. This section owns only CodeIgniter Spark command APIs and generator commands. For signal availability and platform guards, see `references/portability.md`. For logging, see `references/observability.md`. For untrusted input and shell execution, see `references/security.md`. For test structure, see `references/testing.md`.
+
+Use the built-in generators:
+
 ```bash
 php spark make:controller User            # User; add --suffix for UserController
 php spark make:model User --suffix        # UserModel (recommended)
@@ -286,6 +290,46 @@ php spark make:entity User                # User; add --suffix for UserEntity
 php spark migrate                        # run migrations
 php spark db:seed UserSeeder             # seed data
 php spark routes                         # inspect registered routes
+```
+
+- Spark command classes live under a PSR-4 namespace such as `app/Commands`, extend `CodeIgniter\CLI\BaseCommand`, and define `$group`, `$name`, `$description`, `$usage`, `$arguments`, and `$options` for help output.
+- Implement `run(array $params)` and return an integer exit code. Use `EXIT_SUCCESS` (0) for success, `EXIT_ERROR` (1) for general runtime failure, and CodeIgniter constants such as `EXIT_USER_INPUT` (7) and `EXIT_DATABASE` (8) for application-level failures. Use exit code 2 for command-line option usage errors per `references/cli-applications.md`.
+- Use `$this->call()` to invoke another Spark command.
+- CodeIgniter 4.7.0 and newer provide `SignalTrait` for graceful shutdown. It requires PCNTL for signal registration and POSIX for pause and resume, disables signal handling on Windows and when PCNTL is unavailable, and provides `registerSignals()`, `isRunning()`, `shouldTerminate()`, `requestTermination()`, and `withSignalsBlocked()`. Follow `references/portability.md` for capability checks and platform behavior. On CodeIgniter 4.6.x and older, use the universal signal pattern in `references/cli-applications.md` and the capability rules in `references/portability.md`.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Commands;
+
+use CodeIgniter\CLI\BaseCommand;
+use CodeIgniter\CLI\CLI;
+
+final class ExportOrders extends BaseCommand
+{
+    protected $group       = 'Orders';
+    protected $name        = 'orders:export';
+    protected $description = 'Export orders to a CSV file.';
+    protected $usage       = 'orders:export <path>';
+    protected $arguments   = [
+        'path' => 'Destination path.',
+    ];
+
+    public function run(array $params): int
+    {
+        $path = $params[0] ?? '';
+        if (!is_string($path) || $path === '') {
+            CLI::error('A destination path is required.');
+
+            return 2;
+        }
+
+        // Export orders to the validated path.
+        return EXIT_SUCCESS;
+    }
+}
 ```
 
 ## Toolchain (CodeIgniter)
@@ -361,6 +405,7 @@ final class UserControllerTest extends CIUnitTestCase
 - Use `FeatureTestTrait` for HTTP-level tests (controller + routing).
 - Use `CIUnitTestCase` (not bare PHPUnit `TestCase`) for full CI bootstrap.
 - When you override `setUp()` or `tearDown()`, call `parent::setUp()` and `parent::tearDown()` so framework and trait staging still run.
+- Test Spark commands with the `command()` helper. CodeIgniter 4.5.0 and newer provides `MockInputOutput` for command input and output assertions; on older versions, use the stream filter helpers available in that release. Follow `references/cli-applications.md` for command entrypoints and exit codes and `references/testing.md` for test structure.
 
 ## Security (CodeIgniter-specific)
 

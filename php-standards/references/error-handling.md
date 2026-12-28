@@ -107,7 +107,7 @@ try {
 $this->service->process($data);
 ```
 
-For structured logging, levels, context, and correlation IDs, see `references/observability.md`.
+For structured logging, levels, context, and correlation IDs, see `references/observability.md`. For CLI exit codes, standard streams, and top-level cleanup, see `references/cli-applications.md`.
 
 ## Error levels and error_reporting
 

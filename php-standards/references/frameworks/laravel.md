@@ -302,6 +302,48 @@ $orderId = 'ord_123';
 Log::info('Order {orderId} paid.', ['orderId' => $orderId]);
 ```
 
+## Console commands (Laravel)
+
+For universal CLI rules, see `references/cli-applications.md`. This section owns only Laravel Artisan command APIs and conventions. For signal availability and platform guards, see `references/portability.md`. For logging, see `references/observability.md`. For untrusted input and shell execution, see `references/security.md`. For test structure, see `references/testing.md`.
+
+- Keep commands in `app/Console/Commands` and delegate business logic to services as described in `references/project-structure.md` and `references/review.md`.
+- Laravel 13 defines the command signature and description with `#[Signature]` and `#[Description]` attributes from `Illuminate\Console\Attributes`. Laravel 12 uses protected `$signature` and `$description` properties and does not provide those attributes.
+- `handle()` runs the command. Returning `void` exits with code 0; return an integer to set the exit code. Call `fail()` to end the command with code 1.
+- Use `$this->trap()` for graceful shutdown signals such as `SIGTERM` and `SIGINT`. For signal availability, follow `references/portability.md`.
+- `Artisan::call()` returns the command exit code when one command invokes another.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Console\Commands;
+
+use App\Services\OrderExporter;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
+use Illuminate\Console\Command;
+
+#[Signature('orders:export {path}')]
+#[Description('Export orders to a CSV file')]
+final class ExportOrders extends Command
+{
+    public function handle(OrderExporter $exporter): int
+    {
+        $path = $this->argument('path');
+        if (!is_string($path) || $path === '') {
+            $this->getOutput()->getErrorStyle()->error('A destination path is required.');
+
+            return 2;
+        }
+
+        $exporter->export($path);
+
+        return 0;
+    }
+}
+```
+
 ## Toolchain (Laravel)
 
 | Tool           | Laravel recommendation                                           |
@@ -343,6 +385,7 @@ it('creates a user', function (): void {
 - Use model factories for test data; never raw SQL inserts.
 - Use `actingAs($user)` for authenticated requests.
 - Test jobs, events, and notifications with `Queue::fake()`, `Event::fake()`, `Notification::fake()`.
+- Test Artisan commands with `$this->artisan('orders:export', ['path' => $path])`, `expectsOutput()`, and `assertExitCode()`. `Artisan::call()` also returns the command exit code. Follow `references/cli-applications.md` for command entrypoints and exit codes and `references/testing.md` for test structure.
 
 ## Security (Laravel-specific)
 

@@ -1,5 +1,7 @@
 # Testing
 
+For CLI command entrypoints, exit codes, standard streams, and testable command structure, see `references/cli-applications.md`.
+
 ## Framework: PHPUnit
 
 PHPUnit is the de-facto standard. Require it in `require-dev`:

@@ -338,6 +338,53 @@ monolog:
             formatter: 'monolog.formatter.json'
 ```
 
+## Console commands (Symfony)
+
+For universal CLI rules, see `references/cli-applications.md`. This section owns only Symfony Console APIs and conventions. For signal availability and platform guards, see `references/portability.md`. For logging, see `references/observability.md`. For untrusted input and shell execution, see `references/security.md`. For test structure, see `references/testing.md`. For package evaluation, see `references/toolchain.md` and `references/packages.md`.
+
+- Register commands with `#[AsCommand]` and return `Command::SUCCESS` (0), `Command::FAILURE` (1), or `Command::INVALID` (2).
+- On Symfony 6.4, extend `Command` and implement `execute(InputInterface $input, OutputInterface $output): int`. Symfony 7.3 and newer also support invokable command classes with `__invoke(): int` and the `#[Argument]` and `#[Option]` parameter attributes.
+- Implement `SignalableCommandInterface` for command signal handling, or listen to `ConsoleEvents::SIGNAL`. Follow `references/portability.md` for `pcntl` availability. Use the `handleSignal()` signature declared by the active Symfony version; Symfony 6.4 differs from 7.4 and newer.
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Command;
+
+use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Output\ConsoleOutputInterface;
+use Symfony\Component\Console\Output\OutputInterface;
+
+#[AsCommand(name: 'app:export-orders', description: 'Export orders to a CSV file')]
+final class ExportOrdersCommand extends Command
+{
+    protected function configure(): void
+    {
+        $this->addArgument('path', InputArgument::REQUIRED, 'Destination path');
+    }
+
+    protected function execute(InputInterface $input, OutputInterface $output): int
+    {
+        $path = $input->getArgument('path');
+        if (!is_string($path) || $path === '') {
+            $errorOutput = $output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output;
+            $errorOutput->writeln('<error>A destination path is required.</error>');
+
+            return Command::INVALID;
+        }
+
+        $output->writeln("Exported to {$path}.");
+
+        return Command::SUCCESS;
+    }
+}
+```
+
 ## Toolchain (Symfony)
 
 ```bash
@@ -393,6 +440,7 @@ final class UserControllerTest extends WebTestCase
 - Use `WebTestCase` for HTTP layer tests.
 - Use `dama/doctrine-test-bundle` to wrap each test in a database transaction and roll it back.
 - Use `doctrine/doctrine-fixtures-bundle` to load fixture data.
+- Test console commands with `CommandTester` and console applications with `ApplicationTester`; call `setAutoExit(false)` before passing an application to `ApplicationTester`. Follow `references/cli-applications.md` for command entrypoints and exit codes and `references/testing.md` for test structure.
 
 ## Security (Symfony-specific)
 

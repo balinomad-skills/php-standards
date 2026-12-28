@@ -138,8 +138,11 @@ For CI/CD workflows, PHP version matrices, Composer validation and audit in CI, 
 | Dependency injection (PSR-11) | `php-di/php-di`, `league/container`                                        |
 | Validation                    | `respect/validation`, `symfony/validator`                                  |
 | JSON serialization            | `symfony/serializer`, `crell/serde`                                        |
+| CLI applications              | `symfony/console`                                                          |
 
 Current OpenTelemetry PHP packages require PHP 8.2 or newer. Verify a compatible package set before using them in PHP 8.1 and 8.2 override projects.
+
+Symfony Console 8.2 requires PHP 8.4.1 or newer, 7.4 requires PHP 8.2 or newer, and 6.4 LTS requires PHP 8.1 or newer. Framework applications use the framework console component. Pin the package through `composer.lock` and evaluate package changes through `references/packages.md`.
 
 For package evaluation and dependency hygiene, see `references/packages.md`.
 

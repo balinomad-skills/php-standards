@@ -59,16 +59,19 @@ Run once at the start of any session where `.php` files, `composer.json`, or `co
 
     If existing code, a dependency, or a user request is incompatible with the fixed PHP version, report the incompatibility. Stop code generation. Present two options with trade-offs and a recommended default. The options are to change the PHP version or replace the incompatible code. Before changing the version, check existing code for compatibility. Wait for the user to decide before continuing.
 
-2. **Detect framework**: scan `composer.json` `require` and `require-dev`, and look for framework-specific files:
+2. **Detect framework**: scan `composer.json` `require` and `require-dev`, look for framework-specific files, and check the conversation for an explicit framework statement:
 
-    | Signal                                  | Framework              |
-    | --------------------------------------- | ---------------------- |
-    | `laravel/framework` in `require`        | Laravel                |
-    | `artisan` file at project root          | Laravel                |
-    | `symfony/framework-bundle` in `require` | Symfony                |
-    | `codeigniter4/framework` in `require`   | CodeIgniter 4          |
-    | `codeigniter/framework` in `require`    | CodeIgniter 3 (legacy) |
-    | None of the above                       | Framework-agnostic     |
+    | Signal                                       | Framework                                                                                                |
+    | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+    | `laravel/framework` in `require`             | Laravel                                                                                                  |
+    | `artisan` file at project root               | Laravel                                                                                                  |
+    | `symfony/framework-bundle` in `require`      | Symfony                                                                                                  |
+    | `codeigniter4/framework` in `require`        | CodeIgniter 4                                                                                            |
+    | `codeigniter/framework` in `require`         | CodeIgniter 3 (legacy)                                                                                   |
+    | Explicit framework statement in conversation | Named framework, including Laravel, Symfony, CodeIgniter 4, CodeIgniter 3 (legacy), or another framework |
+    | None of the above                            | Framework-agnostic                                                                                       |
+
+    Use an explicit conversation statement when the project files do not identify a framework. If project files and the conversation disagree, report both and ask which framework applies before proceeding.
 
     Announce the result and load the framework file for the session:
 
@@ -167,25 +170,26 @@ If the session was interrupted or the user sends "continue":
 
 **Topic files**: load _in addition to_ the foundation when the primary focus matches:
 
-| Primary focus                                                                                                                                                                                                                      | Also load                                         |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Reviewing or improving existing code                                                                                                                                                                                               | `references/review.md` + `references/pitfalls.md` |
-| Error handling, exceptions, custom error types                                                                                                                                                                                     | `references/error-handling.md`                    |
-| Security, input validation, SQL, XSS, CSRF, auth, cryptography, temporary files, file permissions                                                                                                                                  | `references/security.md`                          |
-| Types, strict_types, union/intersection/DNF, enums                                                                                                                                                                                 | `references/types.md`                             |
-| New project or package layout, PSR-4, composer.json structure                                                                                                                                                                      | `references/project-structure.md`                 |
-| Packages, dependencies, Packagist, Composer package selection                                                                                                                                                                      | `references/packages.md`                          |
-| Configuration management, environment variables, config validation, config-object redaction                                                                                                                                        | `references/configuration.md`                     |
-| Runtime portability for non-security capabilities, OS-specific APIs, platform differences, architecture, fallbacks, and supported-platform tests (see `references/security.md` for cryptography, temporary files, and permissions) | `references/portability.md`                       |
-| Database access, PDO, transactions, NULL handling, migrations                                                                                                                                                                      | `references/database.md`                          |
-| HTTP clients, outbound HTTP, timeouts, TLS verification, redirects, SSRF, retries, PSR-18, PSR-7                                                                                                                                   | `references/http-clients.md`                      |
-| JSON, JSON encoding and decoding, JSON_THROW_ON_ERROR, JsonException, JSON_BIGINT_AS_STRING, JsonSerializable, UTF-8, character encoding, NDJSON                                                                                   | `references/encoding.md`                          |
-| Performance, OPcache, caching, profiling                                                                                                                                                                                           | `references/performance.md`                       |
-| Structured logging, PSR-3, Monolog, log context, correlation IDs, metrics, tracing, OpenTelemetry                                                                                                                                  | `references/observability.md`                     |
-| Tests, PHPUnit, mocking, data providers                                                                                                                                                                                            | `references/testing.md`                           |
-| Tooling, linting, static analysis, PHPStan, CS Fixer                                                                                                                                                                               | `references/toolchain.md`                         |
-| CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, Dependabot                                                                                                                                                                  | `references/ci.md`                                |
-| PHPDoc tags, DocBlocks, generics, array shapes, @template                                                                                                                                                                          | `references/phpdoc.md`                            |
+| Primary focus                                                                                                                                                                                                                          | Also load                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Reviewing or improving existing code                                                                                                                                                                                                   | `references/review.md` + `references/pitfalls.md` |
+| Error handling, exceptions, custom error types                                                                                                                                                                                         | `references/error-handling.md`                    |
+| Security, input validation, SQL, XSS, CSRF, auth, cryptography, temporary files, file permissions                                                                                                                                      | `references/security.md`                          |
+| Types, strict_types, union/intersection/DNF, enums                                                                                                                                                                                     | `references/types.md`                             |
+| New project or package layout, PSR-4, composer.json structure                                                                                                                                                                          | `references/project-structure.md`                 |
+| Packages, dependencies, Packagist, Composer package selection                                                                                                                                                                          | `references/packages.md`                          |
+| Configuration management, environment variables, config validation, config-object redaction                                                                                                                                            | `references/configuration.md`                     |
+| Runtime portability for non-security capabilities, OS-specific APIs, platform differences, architecture, fallbacks, and supported-platform tests (see `references/security.md` for cryptography, temporary files, and permissions)     | `references/portability.md`                       |
+| CLI application structure and process behavior: argument parsing, exit codes, standard streams, signal-driven shutdown, and testable command entrypoints (for signal availability and platform guards see `references/portability.md`) | `references/cli-applications.md`                  |
+| Database access, PDO, transactions, NULL handling, migrations                                                                                                                                                                          | `references/database.md`                          |
+| HTTP clients, outbound HTTP, timeouts, TLS verification, redirects, SSRF, retries, PSR-18, PSR-7                                                                                                                                       | `references/http-clients.md`                      |
+| JSON, JSON encoding and decoding, JSON_THROW_ON_ERROR, JsonException, JSON_BIGINT_AS_STRING, JsonSerializable, UTF-8, character encoding, NDJSON                                                                                       | `references/encoding.md`                          |
+| Performance, OPcache, caching, profiling                                                                                                                                                                                               | `references/performance.md`                       |
+| Structured logging, PSR-3, Monolog, log context, correlation IDs, metrics, tracing, OpenTelemetry                                                                                                                                      | `references/observability.md`                     |
+| Tests, PHPUnit, mocking, data providers                                                                                                                                                                                                | `references/testing.md`                           |
+| Tooling, linting, static analysis, PHPStan, CS Fixer                                                                                                                                                                                   | `references/toolchain.md`                         |
+| CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, Dependabot                                                                                                                                                                      | `references/ci.md`                                |
+| PHPDoc tags, DocBlocks, generics, array shapes, @template                                                                                                                                                                              | `references/phpdoc.md`                            |
 
 **Non-code questions**: when no code is involved, do not load the foundation. Load only the reference file whose topic matches the question. Load no file when no topic matches or the question needs no reference.
 
