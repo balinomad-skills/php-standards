@@ -1,7 +1,7 @@
 ---
 name: php-standards
 description: |
-    Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, namespace, trait, enum, readonly, strict_types, security, encryption, temporary files, file permissions, CI/CD, GitHub Actions, pre-commit, Dependabot, Packagist, dependency selection. Does not apply to general web-development questions that mention PHP incidentally, or to non-PHP code in a mixed-language project.
+    Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Applies PHP coding standards and review rules to PHP source code, project layout, dependencies, testing, and tooling. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, strict_types, Packagist. Does not apply to general web-development questions that mention PHP incidentally. Does not apply to non-PHP code in a mixed-language project, where the matching language skill applies when available. Does not apply to generic CI/CD, security, or dependency questions that do not involve PHP or a PHP project.
 license: MIT
 metadata:
     version: 1.0.0
