@@ -1,6 +1,6 @@
 # Style
 
-Rules are sourced from PSR-1, PSR-12, and PER Coding Style 3.1. This file owns indentation detection, project-standard precedence, and the PSR-12/PER indentation default. Apply the PSR-12/PER indentation default only when neither a declared project standard nor a file or project convention applies. For existing code, follow the indentation convention precedence defined below.
+This file owns indentation detection, project-standard precedence, and the PSR-12/PER indentation default.
 
 ## File layout
 
@@ -41,7 +41,6 @@ use const Vendor\A\CONST_X;   // 7. Constant imports
 - If multiple project declarations conflict, ask the user which project standard applies.
 - Do not ask about indentation when the existing file or project has a clear convention and no declared standard conflicts with it.
 - Do not mix indentation styles in one file. Do not reformat unrelated lines unless the user explicitly approves normalization to the declared standard.
-- Examples in this skill use the PSR-12/PER baseline indentation; adapt them to the project convention.
 - Soft limit: 120 characters. Ideal: ≤ 80.
 - No trailing whitespace.
 - One statement per line.
@@ -168,7 +167,7 @@ public function find(?int $id): ?User { ... }
 
 No space between `?` and the type.
 
-### Union / intersection / DNF types
+### Union / intersection / DNF (Disjunctive Normal Form) types
 
 ```php
 // Union: no spaces around |
@@ -185,7 +184,7 @@ function handle(
 ): void { ... }
 ```
 
-For PHP 8.1 overrides, use a union or intersection type without DNF. The union and intersection examples above are valid alternatives.
+For PHP 8.1 overrides, use a union or intersection type without DNF.
 
 - `null` in a union MUST be last: `string|null`, not `null|string`.
 - A single type unioned with `null` SHOULD use `?T` shorthand.
@@ -363,7 +362,6 @@ enum Status: string
 
 - Backed enums use `int` or `string` backing type.
 - Methods and constants follow the same visibility and formatting rules as class methods and constants, except that non-public enum methods and constants MUST use `private`.
-- Non-public enum methods and constants MUST NOT use `protected`.
 
 ## Readonly properties and classes
 

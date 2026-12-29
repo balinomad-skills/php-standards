@@ -2,8 +2,8 @@
 
 ## General rules
 
-- Names convey intent. Prefer clarity over brevity.
-- Abbreviations and acronyms SHOULD be avoided unless the abbreviation is far more widely known than the long form (e.g. `Http`, `Url`, `Api`, `Db`).
+- Names convey intent. Prefer clarity over brevity. Examples: `UserRepository` not `UsrRepo`, `calculateInvoiceTotal()` not `process()`, and `isPublished` not `$flag`.
+- Abbreviations and acronyms SHOULD be avoided unless widely known. Examples of accepted abbreviations and acronyms include `Http`, `Url`, `Api`, and `Db`.
 - Acronyms SHOULD be treated as regular words: `HttpClient` not `HTTPClient`, `UrlParser` not `URLParser`, `ApiResponse` not `APIResponse`.
 
 ## Summary table
