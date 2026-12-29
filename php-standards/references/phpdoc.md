@@ -1,12 +1,12 @@
 # PHPDoc
 
-Sources: PSR-5 (PHPDoc format), PSR-19 (PHPDoc tags), PHPStan type system, Psalm annotations. PHPStan and Psalm understand the same core syntax; prefixed variants (`@phpstan-*`, `@psalm-*`) exist only as escape hatches when a tool would reject a tag the other doesn't understand.
+PHPStan and Psalm understand the same core syntax; prefixed variants (`@phpstan-*`, `@psalm-*`) exist only as escape hatches when a tool would reject a tag the other doesn't understand.
+
+Examples are illustrative and not executable.
 
 ## When to write a DocBlock
 
 Write a DocBlock when the signature alone is insufficient:
-
-Illustrative example; not executable.
 
 ```php
 // OMIT: signature is self-documenting
@@ -26,8 +26,6 @@ public function findByFilters(array $filters): array { ... }
 
 Never write a DocBlock that duplicates what native types already express:
 
-Illustrative example; not executable.
-
 ```php
 // BAD: pure noise; adds nothing over the signature
 /**
@@ -41,8 +39,6 @@ public function find(int $id): ?User { ... }
 ```
 
 ## DocBlock structure
-
-Illustrative example; not executable.
 
 ```php
 /**
@@ -63,7 +59,7 @@ Illustrative example; not executable.
 Rules:
 
 - A DocBlock MAY contain tags only. Tag-only DocBlocks are valid, for example `/** @api */`, `/** @var Type $name */`, `/** @deprecated 2.4.0 Use Replacement::method(). */`, and `/** @use HasFactory<User> */`.
-- When a DocBlock contains a summary, the summary MUST be a single line ending with a period. This is a skill convention.
+- When a DocBlock contains a summary, the summary MUST be a single line ending with a period.
 - When a DocBlock contains a summary and a description, a blank line separates the summary from the description.
 - When a DocBlock contains a summary or description, a blank line separates the summary or description from the tags.
 - When a DocBlock contains a summary or description, tags MUST follow the blank line. Never inline tags with the description.
@@ -87,8 +83,6 @@ Tags appear in this order, omitting sections that are not applicable:
 
 ### @param
 
-Illustrative example; not executable.
-
 ```php
 /**
  * @param string          $email   Email address to validate.
@@ -105,8 +99,6 @@ public function send(string $email, int $retries, array $tags): void { ... }
 
 ### @return
 
-Illustrative example; not executable.
-
 ```php
 /** @return list<User> Always 0-indexed; empty array when no results. */
 
@@ -120,8 +112,6 @@ Illustrative example; not executable.
 - Omit when the native return type already conveys everything.
 
 ### @throws
-
-Illustrative example; not executable.
 
 ```php
 /**
@@ -139,8 +129,6 @@ public function findOrFail(int $id): User { ... }
 
 Used on class properties and local variables when the native type is too broad:
 
-Illustrative example; not executable.
-
 ```php
 class ProductRepository
 {
@@ -153,8 +141,6 @@ class ProductRepository
 ```
 
 For local variables in method bodies (use sparingly):
-
-Illustrative example; not executable.
 
 ```php
 /**
@@ -170,8 +156,6 @@ public function parse(string $json): array
 
 ### @deprecated
 
-Illustrative example; not executable.
-
 ```php
 /**
  * @deprecated 2.4.0 Use UserService::createFromDto() instead.
@@ -185,8 +169,6 @@ Format: `@deprecated <version> <replacement or reason>.` PHPStan core does not r
 
 Marks a symbol as implementation detail, not part of the public API. PHPStan reports internal usages only when `bleedingEdge` is enabled (PHPStan 2.1.13+ Bleeding Edge). PHPStan checks the top-level namespace, not the package. Psalm reports internal usage by default.
 
-Illustrative example; not executable.
-
 ```php
 /**
  * @internal Use PaymentFacade::charge() instead.
@@ -198,8 +180,6 @@ final class StripeHttpClient { ... }
 
 Explicitly marks a symbol as public API, useful when `@internal` is applied to the surrounding class but one method is intentionally public:
 
-Illustrative example; not executable.
-
 ```php
 /** @api */
 public function getVersion(): string { ... }
@@ -208,8 +188,6 @@ public function getVersion(): string { ... }
 ### @inheritDoc
 
 Signals that the DocBlock is intentionally inherited from the parent:
-
-Illustrative example; not executable.
 
 ```php
 interface Repository
@@ -238,8 +216,6 @@ Use `{@inheritDoc}` (inline form) when you want to _augment_ the parent descript
 
 Documents magic `__call` methods on a class, enabling IDE and PHPStan support:
 
-Illustrative example; not executable.
-
 ```php
 /**
  * @method static User         find(int $id)
@@ -252,8 +228,6 @@ class User extends Model { ... }
 ### @property / @property-read / @property-write
 
 Documents magic properties accessed via `__get` / `__set`:
-
-Illustrative example; not executable.
 
 ```php
 /**
@@ -268,8 +242,6 @@ class User extends Model { ... }
 
 Cross-reference to related code or external documentation:
 
-Illustrative example; not executable.
-
 ```php
 /**
  * @see UserRepository::findById()  For the database-backed implementation.
@@ -282,8 +254,6 @@ Illustrative example; not executable.
 These annotations extend the native type system. Prefer the unprefixed form; both PHPStan and Psalm understand it. Use `@phpstan-*` or `@psalm-*` prefixes only when a tool or IDE in the pipeline does not understand advanced syntax. phpDocumentor 3.0 and later understand generics and generic-like array syntax.
 
 ### Array types
-
-Illustrative example; not executable.
 
 ```php
 // Generic indexed array: key type, value type
@@ -307,8 +277,6 @@ Illustrative example; not executable.
 Use `list<T>` over `array<int, T>` when you want to signal that the array is always sequential (no gaps, starts at 0). PHPStan enforces this distinction.
 
 ### Generics with @template
-
-Illustrative example; not executable.
 
 ```php
 /**
@@ -342,8 +310,6 @@ $users->add(new User(1, 'Alice'));
 
 Constrain the type parameter to a supertype:
 
-Illustrative example; not executable.
-
 ```php
 /**
  * @template T of \Throwable
@@ -356,8 +322,6 @@ function wrapAndRethrow(\Throwable $exception): \Throwable { ... }
 ### @extends, @implements, @use
 
 Required when a class/interface extends or implements a generic type:
-
-Illustrative example; not executable.
 
 ```php
 /**
@@ -397,8 +361,6 @@ class UserFactory
 
 Define a reusable type alias in a class DocBlock. PHPStan requires the class-level form and reports `class.notFound` for a file-level alias. Psalm also accepts a file-level alias.
 
-Illustrative example; not executable.
-
 ```php
 /**
  * @phpstan-type UserId positive-int
@@ -412,8 +374,6 @@ class UserMapper
 ```
 
 Import a type alias defined elsewhere with `@phpstan-import-type`:
-
-Illustrative example; not executable.
 
 ```php
 /**
@@ -452,8 +412,6 @@ PHPStan treats `interface-string` as an alias for `class-string` and accepts `st
 
 ### Callable and Closure types
 
-Illustrative example; not executable.
-
 ```php
 // Generic callable (any callable)
 /** @param callable $fn */
@@ -484,8 +442,6 @@ function map(array $items, \Closure $fn): array
 
 ### Purity annotations
 
-Illustrative example; not executable.
-
 ```php
 /**
  * @phpstan-pure
@@ -515,8 +471,6 @@ Override when:
 - The implementation is more restrictive or more permissive than the contract.
 
 Use `{@inheritDoc}` inline when augmenting the parent description:
-
-Illustrative example; not executable.
 
 ```php
 /**
@@ -561,8 +515,6 @@ declare(strict_types=1);
 
 Class-level (describe the class, not its constructor):
 
-Illustrative example; not executable.
-
 ```php
 /**
  * Represents a registered user in the system.
@@ -574,3 +526,7 @@ Illustrative example; not executable.
  */
 final class User implements Equatable { ... }
 ```
+
+## Inline comments
+
+Default to no inline comments. Write an inline comment only for an external constraint, a required workaround, or a rejected alternative. Do not use inline comments to restate what the code does. Improve the code instead of adding an inline comment.
