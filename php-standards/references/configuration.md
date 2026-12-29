@@ -16,7 +16,7 @@ Implement this precedence once in one place. Do not let individual settings choo
 ## Environment variables and `.env`
 
 - Treat environment variables as the primary configuration channel for containerized or orchestrated services.
-- Use `.env` files for local development only. Never commit `.env`; keep `.env.example` without real values.
+- Use `.env` files for local development only. Never commit `.env`; exclude `.env` in `.gitignore`; keep `.env.example` without real values.
 - Use the framework environment loader. Do not parse `.env` files with `parse_ini_file()`; `.env` is not INI.
 - Use one access path consistently. Do not mix `$_ENV`, `$_SERVER`, and `getenv()`.
 - `$_ENV` is populated only when `variables_order` includes `E`. When no framework loader exists, read environment variables once in a bootstrap with `getenv()`.
@@ -25,7 +25,6 @@ Implement this precedence once in one place. Do not let individual settings choo
 ## Config files
 
 - Use trusted PHP config files that return arrays or the framework config directory.
-- Keep secrets in environment variables or a secrets manager, not in committed config files.
 - Load configuration once at bootstrap. Do not read environment variables or config files from domain or application code.
 - Only include trusted config files from the project. Do not load config files from user-controlled paths.
 - If you parse INI files, account for `parse_ini_file()` reserved keys and untrusted-input warnings. Use `INI_SCANNER_RAW` for untrusted input. Do not treat `.env` as INI.

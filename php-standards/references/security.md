@@ -51,6 +51,8 @@ In template engines (Blade, Twig), use their auto-escaping syntax:
 
 All state-mutating requests (POST, PUT, PATCH, DELETE) that use session cookies MUST be protected by a CSRF token. Laravel and Symfony provide middleware; CodeIgniter 4 provides filters. Always enable CSRF protection. Do not disable CSRF protection for convenience. Use separate stateless API routes with token authentication for API clients.
 
+For example, include the server-issued CSRF token in a hidden form field or request header, and reject the request when the submitted token does not match the token bound to the session.
+
 ## Input validation and sanitization
 
 Validate before trusting any external input (HTTP parameters, headers, body, environment variables, uploaded files):
@@ -340,8 +342,6 @@ For configuration loading, precedence, validation, and redaction, see `reference
 
 - Never commit secrets (API keys, database passwords, JWT secrets) to VCS.
 - Store in environment variables or a secrets manager (AWS Secrets Manager, HashiCorp Vault, Doppler).
-- Use `.env` files locally and `.env.example` (no real values) in the repo.
-- Exclude `.env` in `.gitignore`.
 
 ```php
 // GOOD: read from environment
