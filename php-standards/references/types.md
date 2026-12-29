@@ -2,10 +2,6 @@
 
 ## Version baseline
 
-The default PHP baseline is **8.3**. The skill supports PHP 8.3 through 8.6.
-
-Projects that declare PHP 8.1 or 8.2 receive an end-of-life warning. Use only syntax compatible with the declared version. Projects that declare PHP 8.0 or earlier are unsupported. The session-start protocol stops code generation for those projects.
-
 Features are tagged with their minimum version. This table is not exhaustive.
 
 | Feature                                                                                                                                                                                                                                                  | Minimum version            |
@@ -230,7 +226,7 @@ Use property hooks instead of explicit getters/setters when the logic is simple 
 | `fn(float $n)` called with `5` | `$n === 5.0`         | `$n === 5.0` (int accepted and widened) |
 | `"0" == false`                 | `true`               | `true` (operator issue, not type)       |
 
-Use `===` instead of `==` unless type coercion is intentional and documented (see `SKILL.md`). Strict types do not affect comparison operators.
+Use `===` instead of `==` unless type coercion is intentional and documented. Strict types do not affect comparison operators.
 
 ## PHPDoc types vs. native types
 

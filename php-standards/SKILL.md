@@ -13,19 +13,9 @@ metadata:
 
 ## Scope
 
-This skill covers PHP source code only. PHP minimum version default: **8.3** (unless the project specifies otherwise). For new projects, recommend PHP 8.5, with PHP 8.6 acceptable when dependencies support it; 8.3 remains the supported floor. For documentation formatting, follow the repository's Markdown conventions. For architecture decisions that span languages, apply this skill only to the PHP components.
+This skill covers PHP source code only. PHP default and compatibility floor: **8.3**. For new projects, recommend PHP 8.5, with PHP 8.6 acceptable when dependencies support it. Fully supported and verified: PHP 8.3 through 8.6. Override-eligible with end-of-life warning: PHP 8.1 and 8.2. Unsupported: PHP 8.0 and earlier. For documentation formatting, follow the repository's Markdown conventions. For architecture decisions that span languages, apply this skill only to the PHP components.
 
 Coverage baseline: PHP 8.3 through PHP 8.6, reviewed against PHP 8.6.1 (released 2026-12-17).
-
-## Behavior (always applies)
-
-- Skip PHP basics unless asked.
-- If a request can be answered correctly without clarification, answer it. Ask only when the missing information affects correctness, behavior, or API design. When you must ask:
-    1. State the blocking question(s) explicitly.
-    2. Explain briefly why it matters and what it affects.
-    3. List options with trade-offs and a recommended default.
-
-Wait for confirmation before applying any assumption-driven change.
 
 ## Session-start protocol
 
@@ -193,7 +183,7 @@ If the session was interrupted or the user sends "continue":
 
 **Non-code questions**: when no code is involved, do not load the foundation. Load only the reference file whose topic matches the question. Load no file when no topic matches or the question needs no reference.
 
-Load only what the task requires. Never pre-load all files.
+For a review task, load the files from every topic row whose primary focus matches the code under review. Load only what the task requires. Never pre-load all files.
 
 ## Rules that always apply
 
