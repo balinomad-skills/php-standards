@@ -224,6 +224,8 @@ In Laravel, use the `RefreshDatabase` or `DatabaseTransactions` trait.
 
 Aim for ≥ 80% line coverage on domain and application layers. Coverage is a diagnostic, not a goal: 100% coverage with meaningless assertions is worse than 70% with meaningful ones.
 
+Every new public method and significant logic path MUST have tests with meaningful assertions. The coverage target does not replace this requirement.
+
 Generate a coverage report:
 
 ```bash

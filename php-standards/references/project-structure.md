@@ -149,6 +149,14 @@ Status.php          → enum Status
 
 Domain code must never import from Infrastructure. Dependency inversion: the domain defines interfaces; infrastructure implements them.
 
+## Design principles
+
+- Give each class a single, clear responsibility.
+- Do not duplicate logic across methods or classes.
+- Inject dependencies through constructor arguments instead of instantiating services inside business logic.
+- Avoid `static` calls to non-trivial logic.
+- Follow the Law of Demeter and avoid chains such as `$a->getB()->getC()->doSomething()`.
+
 ## Configuration
 
 For configuration management, see `references/configuration.md`.

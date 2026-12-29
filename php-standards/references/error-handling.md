@@ -36,6 +36,25 @@ public function findUser(int $id): User
 
 When the absence of a value is a normal, expected outcome (e.g. search), return `null` or an empty collection. Reserve exceptions for truly exceptional conditions.
 
+## Do not swallow exceptions
+
+Never catch an exception with an empty body. Handle the exception, log it at the boundary, or rethrow it:
+
+```php
+// BAD: failure is hidden
+try {
+    $this->process($data);
+} catch (\Throwable $e) {
+}
+
+// GOOD: preserve the cause
+try {
+    $this->process($data);
+} catch (\Throwable $e) {
+    throw new ProcessingException('Processing failed', previous: $e);
+}
+```
+
 ## Custom exception classes
 
 Define custom exceptions per domain boundary. This lets callers distinguish and handle them precisely:
