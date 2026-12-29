@@ -126,7 +126,7 @@ class Foo
 
 ```php
 abstract protected function foo(): void;    // abstract → visibility
-final public static function bar(): void    // final → visibility → static
+final public static function bar(): void {}    // final → visibility → static
 ```
 
 ## Methods and functions
@@ -305,7 +305,7 @@ $closure = function (int $a, int $b) use ($c): int {
 $fn = fn(int $x): int => $x * 2;   // arrow function: no use clause needed
 ```
 
-- No space between `function`/`fn` and `(`.
+- Space between `function` and `(` for closures; no space between `fn` and `(` for arrow functions.
 - Space before `use`.
 - Trailing comma on last item in multi-line `use` list.
 
