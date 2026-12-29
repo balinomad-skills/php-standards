@@ -86,7 +86,7 @@ Run once at the start of any session where `.php` files, `composer.json`, or `co
     | CodeIgniter  | `references/frameworks/codeigniter.md`          |
     | Other / none | (no framework file; apply universal rules only) |
 
-    A framework file extends the universal reference files. When a conflict occurs, the framework file takes precedence only for naming, layout, and framework API conventions. A framework file never overrides the security rules in `references/security.md`. A framework file never overrides the always-on rules in `## Rules that always apply`.
+    A framework file extends the universal reference files. When a conflict occurs, the framework file takes precedence only for naming, layout, and framework API conventions. A framework file never overrides the security rules in `references/security.md` or the universal rules in the other reference files.
 
 4. **Detect framework version**: for the active framework file, check in order:
 
@@ -145,16 +145,15 @@ If the session was interrupted or the user sends "continue":
 
 Read each matching file once. Never pre-load files. Apply every matching condition.
 
-When writing, changing, reviewing, debugging, or improving PHP code, read `references/style.md` and `references/naming.md`. Do not load either file for a PHP question that involves no code work.
+When writing, changing, reviewing, debugging, or improving PHP code, read `references/style.md`, `references/naming.md`, `references/types.md`, and `references/versions.md`. Do not load these files for a PHP question that involves no code work.
 
 When the session-start protocol selects Laravel, Symfony, or CodeIgniter 4, read and keep active only its framework file: `references/frameworks/laravel.md` for Laravel, `references/frameworks/symfony.md` for Symfony, or `references/frameworks/codeigniter.md` for CodeIgniter 4. Do not detect the framework again here. Do not load other framework files. Read the active framework file together with the baseline and topic files, never instead of them.
 
 For any coding task, read every topic file below whose condition matches the actual subject of the task or the code under review. Ignore incidental mentions. Multiple topic files may apply. For a review task, match conditions against the reviewed code itself.
 
 - **Reviewing, improving, or debugging existing code**: read `references/review.md` and `references/pitfalls.md`.
-- **Handling errors, exceptions, or custom error types**: read `references/error-handling.md`.
-- **Working with security, input validation, SQL, XSS, CSRF, authentication, authorization, cryptography, temporary files, or file permissions**: read `references/security.md`.
-- **Working with types, `strict_types`, union or intersection types, DNF, or enums**: read `references/types.md`.
+- **Handling errors, exceptions, error suppression, or custom error types**: read `references/error-handling.md`.
+- **Working with security, code execution, input validation, SQL, XSS, CSRF, authentication, authorization, cryptography, temporary files, or file permissions**: read `references/security.md`.
 - **Creating or changing project or package layout, PSR-4 mapping, or `composer.json` structure**: read `references/project-structure.md`.
 - **Selecting, evaluating, or managing packages and dependencies**: read `references/packages.md`.
 - **Working with configuration management, environment variables, validation, or config-object redaction**: read `references/configuration.md`.
@@ -171,15 +170,3 @@ For any coding task, read every topic file below whose condition matches the act
 - **Working with PHPDoc tags, DocBlocks, generics, array shapes, or `@template`**: read `references/phpdoc.md`.
 
 For a PHP question that involves no code work, read only the topic files whose conditions match the question. If no condition matches, read no file.
-
-## Rules that always apply
-
-- Always include `declare(strict_types=1);` at the top of every PHP file.
-- All class, function, and method signatures MUST carry type declarations.
-- Never use `var` to declare properties; always declare explicit visibility.
-- Never suppress errors with `@`. Fix root causes.
-- No `eval()` in application code.
-- Use `===` (strict equality) instead of `==` unless type coercion is intentional and documented.
-- Do not use deprecated, soft-deprecated, removed, or no-op APIs for the declared PHP version in new or changed code. Flag existing usage and recommend the replacement (see `references/pitfalls.md` and `references/toolchain.md`).
-- Omit the closing `?>` tag from pure-PHP files.
-- Follow the formatting rules in `references/style.md`. Never produce unformatted output.

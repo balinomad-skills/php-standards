@@ -1,20 +1,5 @@
 # Types
 
-## Version baseline
-
-Features are tagged with their minimum version. This table is not exhaustive.
-
-| Feature                                                                                                                                                                                                                                                  | Minimum version            |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
-| Enums, readonly properties, intersection types, `never`                                                                                                                                                                                                  | **8.1** (override only)    |
-| Readonly classes, DNF types, `true`/`false`/`null` standalone types                                                                                                                                                                                      | **8.2** (override only)    |
-| Typed class constants                                                                                                                                                                                                                                    | **8.3** (default baseline) |
-| Property hooks, asymmetric visibility, `new` without parentheses                                                                                                                                                                                         | **8.4**                    |
-| Pipe operator `\|>`, closures in constant expressions, `#[\NoDiscard]`, attributes on constants, `#[\Override]` on properties, static asymmetric visibility, promoted final properties, `clone()` with properties                                        | **8.5**                    |
-| Default values for readonly properties, reference assignment on `WeakMap`, `__debugInfo()` on enums, `#[\Override]` on class constants, partial function application, mutating objects stored in constants, endianness modifiers for `pack()`/`unpack()` | **8.6**                    |
-
-When writing code, stay within the PHP version detected in the session-start protocol. When a higher-version feature would meaningfully improve the code, show it in a separate block annotated with the required version.
-
 ## strict_types declaration
 
 Every PHP file MUST begin with `declare(strict_types=1)`. Without it, PHP silently coerces types (e.g. the string `"5"` becomes the integer `5`), masking bugs.
@@ -24,6 +9,10 @@ Every PHP file MUST begin with `declare(strict_types=1)`. Without it, PHP silent
 
 declare(strict_types=1);
 ```
+
+## Type declarations
+
+All class, function, and method signatures MUST carry type declarations.
 
 ## Scalar types
 
@@ -61,16 +50,16 @@ public function abort(string $message, int $code = 500): never
 Use the `?T` shorthand when a type is `T|null`:
 
 ```php
-public function findByEmail(?string $email): ?User { ... }
+public ?string $email = null;
 ```
 
 In a union, `null` MUST be last:
 
 ```php
-function process(string|int|null $value): string|null { ... }
+public string|int|null $value = null;
 ```
 
-## Union types (PHP 8.0+)
+## Union types
 
 ```php
 function format(int|float $number): string { ... }
@@ -79,7 +68,7 @@ function render(string|Stringable $content): string { ... }
 
 Do not use unions as a substitute for proper polymorphism. If you have more than three types in a union, consider introducing an abstraction.
 
-## Intersection types (PHP 8.1+)
+## Intersection types
 
 The value must satisfy _all_ types simultaneously. Useful for generic-style constraints:
 
@@ -87,7 +76,7 @@ The value must satisfy _all_ types simultaneously. Useful for generic-style cons
 function paginate(Countable&Traversable $collection): array { ... }
 ```
 
-## DNF (Disjunctive Normal Form) types (PHP 8.2+)
+## DNF (Disjunctive Normal Form) types
 
 Combinations of unions and intersections. Intersections are parenthesized; each union segment goes on its own line when split:
 
@@ -106,7 +95,7 @@ function complex(
 - `mixed`: accepts any type. Avoid; prefer specific types or unions.
 - `never`: function never returns (always throws or exits). Required for total-abort helpers.
 
-## Enums (PHP 8.1+)
+## Enums
 
 Prefer backed enums for anything stored in a database or serialized:
 
@@ -143,7 +132,7 @@ enum Direction
 }
 ```
 
-## Readonly properties (PHP 8.1+)
+## Readonly properties
 
 A readonly property can only be initialized once, in the constructor. Use for DTOs, value objects, and domain events:
 
@@ -158,7 +147,7 @@ class OrderCreated
 }
 ```
 
-## Readonly classes (PHP 8.2+; not available in 8.1)
+## Readonly classes
 
 `readonly class` makes every property implicitly readonly. Prefer over annotating each property individually when all properties are readonly:
 
@@ -180,7 +169,7 @@ readonly class Money
 }
 ```
 
-## Asymmetric visibility (PHP 8.4+; not available in 8.1–8.3)
+## Asymmetric visibility
 
 Control read and write access independently:
 
@@ -194,7 +183,7 @@ class Product
 
 Use for domain entities where reads should be public but writes should be controlled by the class or its subclasses.
 
-## Property hooks (PHP 8.4+; not available in 8.1–8.3)
+## Property hooks
 
 Add get/set logic directly on a property instead of a separate method:
 
