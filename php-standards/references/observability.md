@@ -124,10 +124,6 @@ try {
 }
 ```
 
-## Profiling
-
-Use logs, metrics, and traces to identify slow paths, then profile with the tools in `references/performance.md`.
-
 ## Common mistakes
 
 | Mistake                                                          | Fix                                                                                                                 |

@@ -11,7 +11,6 @@ This file owns universal PHP CLI application guidance for command entrypoints, a
 - Support the `--` terminator so values that start with `-` can be passed as operands. Do not abbreviate long options.
 - Do not use `getopt()` for strict option validation or subcommands. PHP stops parsing at the first non-option, discards later options, and does not report unknown options.
 - Treat command-line arguments as untrusted input. Follow `references/security.md` for shell execution, file paths, database input, and secrets. Do not interpolate arguments into shell command strings.
-- For configuration precedence, see `references/configuration.md`.
 
 ```php
 <?php

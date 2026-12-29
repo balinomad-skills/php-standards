@@ -22,7 +22,7 @@ CodeIgniter 4.7 requires PHP 8.2 or newer (`^8.2`). The minimum CodeIgniter 4 ve
 - PHP 8.2 requires CodeIgniter 4.2.11 or later.
 - PHP 8.1 requires CodeIgniter 4.1.6 or later.
 
-PHP 8.6 is unverified for CodeIgniter 4.7.x and older 4.x because CodeIgniter 4 documentation does not list PHP 8.6 support. Apply the framework and PHP compatibility protocol in `SKILL.md`.
+PHP 8.6 is unverified for CodeIgniter 4.7.x and older 4.x because CodeIgniter 4 documentation does not list PHP 8.6 support. Apply the framework and PHP compatibility protocol.
 
 ## Naming deviations from universal rules
 
@@ -44,7 +44,7 @@ Spark generators append the component suffix only when you pass `--suffix`. With
 
 ## Interfaces: no suffix
 
-CodeIgniter 4 does not enforce an interface naming convention. Apply the framework-agnostic default from `references/naming.md`: no prefix or suffix.
+Apply the framework-agnostic default: no prefix or suffix.
 
 ```php
 interface UserRepository { ... }
@@ -260,7 +260,7 @@ class AuthFilter implements FilterInterface
 
 ## Logging
 
-For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only CodeIgniter logging APIs and configuration. For secret, PII, and redaction rules, see `references/security.md` and `references/configuration.md`. For package evaluation, see `references/toolchain.md` and `references/packages.md`.
+For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only CodeIgniter logging APIs and configuration.
 
 - `CodeIgniter\Log\Logger` implements `Psr\Log\LoggerInterface`. Use `log_message($level, $message, $context)` or `service('logger')`.
 - Configure `Config\Logger::$threshold` and `$handlers`. The default threshold is 4 in CodeIgniter 4.1.6 and 4.2.11, and 4 in production or 9 outside production in CodeIgniter 4.4.4 and later.
@@ -279,7 +279,7 @@ log_message('info', 'Order {orderId} paid.', ['orderId' => $orderId]);
 
 ## Spark CLI commands
 
-For universal CLI rules, see `references/cli-applications.md`. This section owns only CodeIgniter Spark command APIs and generator commands. For signal availability and platform guards, see `references/portability.md`. For logging, see `references/observability.md`. For untrusted input and shell execution, see `references/security.md`. For test structure, see `references/testing.md`.
+For universal CLI rules, see `references/cli-applications.md`. This section owns only CodeIgniter Spark command APIs and generator commands.
 
 Use the built-in generators:
 
@@ -413,8 +413,8 @@ final class UserControllerTest extends CIUnitTestCase
 
 Follow `references/security.md` for universal security rules. The items below add CodeIgniter 4 API specifics.
 
-- CSRF: enable the `'csrf'` alias (`CodeIgniter\Filters\CSRF`) in `$globals['before']` or `$methods` in `app/Config/Filters.php`. The filter verifies only POST, PUT, PATCH, and DELETE requests. If you use `$methods`, disable Auto Routing (Legacy). In session-based applications, set `Config\Security::$csrfProtection` to `'session'`; the default `'cookie'` does not prevent Same-site attacks. Never disable CSRF protection for convenience (see `references/security.md`).
-- XSS: use `esc()` helper in views; never `echo $variable` directly (see `references/security.md`).
-- SQL injection: always use the Query Builder or parameterized `$db->query()` (see `references/security.md`).
-- File uploads: use `$this->request->getFile()`, then validate with `$file->isValid()`, `! $file->hasMoved()`, and `$file->getMimeType()` (not `getClientMimeType()`). Move with `$file->move($destination, $file->getRandomName())`. Use an application-controlled destination. Store uploads outside the public directory or in a CDN. Never allow the web server to execute uploaded files; block `.php` in upload directories (see `references/security.md`).
-- Session: use `session()`, not `$_SESSION`. `FileHandler` requires a private, non-public, non-shared `savePath` directory. Use `DatabaseHandler`, `RedisHandler`, or `MemcachedHandler` for load-balanced or multi-server deployments; `FileHandler` does not share sessions across servers (see `references/security.md`).
+- CSRF: enable the `'csrf'` alias (`CodeIgniter\Filters\CSRF`) in `$globals['before']` or `$methods` in `app/Config/Filters.php`. The filter verifies only POST, PUT, PATCH, and DELETE requests. If you use `$methods`, disable Auto Routing (Legacy). In session-based applications, set `Config\Security::$csrfProtection` to `'session'`; the default `'cookie'` does not prevent Same-site attacks. Never disable CSRF protection for convenience.
+- XSS: use `esc()` helper in views; never `echo $variable` directly.
+- SQL injection: always use the Query Builder or parameterized `$db->query()`.
+- File uploads: use `$this->request->getFile()`, then validate with `$file->isValid()`, `! $file->hasMoved()`, and `$file->getMimeType()` (not `getClientMimeType()`). Move with `$file->move($destination, $file->getRandomName())`. Use an application-controlled destination. Store uploads outside the public directory or in a CDN. Never allow the web server to execute uploaded files; block `.php` in upload directories.
+- Session: use `session()`, not `$_SESSION`. `FileHandler` requires a private, non-public, non-shared `savePath` directory. Use `DatabaseHandler`, `RedisHandler`, or `MemcachedHandler` for load-balanced or multi-server deployments; `FileHandler` does not share sessions across servers.

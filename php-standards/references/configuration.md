@@ -21,7 +21,6 @@ Implement this precedence once in one place. Do not let individual settings choo
 - Use one access path consistently. Do not mix `$_ENV`, `$_SERVER`, and `getenv()`.
 - `$_ENV` is populated only when `variables_order` includes `E`. When no framework loader exists, read environment variables once in a bootstrap with `getenv()`.
 - Do not rely on assigning to `$_ENV` to change process environment variables. Use the process or test environment instead.
-- For secret storage and secret logging prohibitions, see `references/security.md`. For structured logging, see `references/observability.md`.
 
 ## Config files
 
@@ -79,7 +78,6 @@ function envBool(string $key): bool
 - Do not expose secret values as public properties.
 - Implement `__debugInfo()` and an explicit redacted array or JSON representation for config objects. `var_dump()` and `print_r()` use `__debugInfo()`.
 - On PHP 8.2 and later, mark secret-bearing function parameters with `#[\SensitiveParameter]` so stack traces redact them. On PHP 8.1, use manual redaction and do not pass secrets in exception messages.
-- For secret logging prohibitions, see `references/security.md`. For structured logging, see `references/observability.md`.
 
 ```php
 <?php

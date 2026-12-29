@@ -1,6 +1,6 @@
 # Portability
 
-This file owns universal PHP runtime portability rules for capability detection, required and optional extensions, fallbacks, operating-system differences, architecture assumptions, and supported-platform test expectations. For declared PHP version policy and syntax compatibility, see `SKILL.md` and `references/types.md`. For required `ext-*` declarations and Composer platform checks, see `references/packages.md`. For security-specific extension checks, secure fallbacks, temporary files, and POSIX versus Windows permissions, see `references/security.md`. For character encoding and encoding conversion, see `references/encoding.md`. For CI execution and PHP version matrices, see `references/ci.md`. For platform-specific cache behavior, see `references/performance.md`. For integer overflow and large-number handling, see `references/pitfalls.md`. For CLI signal shutdown flow and command entrypoints, see `references/cli-applications.md`.
+This file owns universal PHP runtime portability rules for capability detection, required and optional extensions, fallbacks, operating-system differences, architecture assumptions, and supported-platform test expectations. For syntax compatibility, see `references/types.md`. For required `ext-*` declarations and Composer platform checks, see `references/packages.md`. For security-specific extension checks, secure fallbacks, temporary files, and POSIX versus Windows permissions, see `references/security.md`. For character encoding and encoding conversion, see `references/encoding.md`. For CI execution and PHP version matrices, see `references/ci.md`. For platform-specific cache behavior, see `references/performance.md`. For integer overflow and large-number handling, see `references/pitfalls.md`. For CLI signal shutdown flow and command entrypoints, see `references/cli-applications.md`.
 
 ## Capability detection
 
@@ -126,7 +126,7 @@ if (!pcntl_signal(SIGTERM, $handler)) {
 
 - Inject capability checks and test both outcomes. The example in `## Required and optional capabilities` passes a fake check that reports `proc_open` as unavailable; test the exception or fallback path alongside the available path.
 - For code that branches on OS behavior, run tests on every operating system family the project supports. Example: if Windows is supported, run the path and process tests on Windows as well as Linux. Do not claim support for an untested platform; mark unsupported platforms explicitly.
-- Test the declared PHP versions through `references/ci.md`. For CI execution and PHP version matrices, see `references/ci.md`.
+- Test the declared PHP versions through `references/ci.md`.
 
 ## Common mistakes
 

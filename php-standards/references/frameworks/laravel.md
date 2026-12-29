@@ -16,8 +16,6 @@ Laravel 13 supports PHP 8.3 to 8.6. Laravel 12 supports PHP 8.2 to 8.5. PHP 8.1 
 
 ## Naming deviations from universal rules
 
-Follow `references/naming.md` for universal naming rules; the table and interface section below record Laravel-specific deviations.
-
 | Element             | Laravel convention            | Note                                       |
 | ------------------- | ----------------------------- | ------------------------------------------ |
 | Database columns    | `snake_case`                  | e.g. `first_name`, `created_at`            |
@@ -243,7 +241,7 @@ Register listeners manually with `Event::listen()` in `AppServiceProvider::boot(
 
 ## Logging
 
-For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only Laravel logging APIs and configuration. For secret, PII, and redaction rules, see `references/security.md` and `references/configuration.md`. For package evaluation, see `references/toolchain.md` and `references/packages.md`.
+For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only Laravel logging APIs and configuration.
 
 - Inject `Psr\Log\LoggerInterface` in services and domain code. Laravel 12 and 13 bind it to `Illuminate\Log\LogManager`. The `Log` facade is a Laravel API convention for entry points such as controllers, middleware, and jobs, and must not replace injected loggers in domain services.
 - Configure channels in `config/logging.php`. Laravel logging uses Monolog. Use `Log::withContext()` for request-scoped context and `Log::withoutContext()` to clear it. When using `Log::shareContext()` across channels, clear it with `Log::withoutContext()` and `Log::flushSharedContext()`. In long-running workers, clear request-scoped context between requests and jobs. For queued jobs, add job context with job middleware.
@@ -302,9 +300,9 @@ Log::info('Order {orderId} paid.', ['orderId' => $orderId]);
 
 ## Console commands (Laravel)
 
-For universal CLI rules, see `references/cli-applications.md`. This section owns only Laravel Artisan command APIs and conventions. For signal availability and platform guards, see `references/portability.md`. For logging, see `references/observability.md`. For untrusted input and shell execution, see `references/security.md`. For test structure, see `references/testing.md`.
+For universal CLI rules, see `references/cli-applications.md`. This section owns only Laravel Artisan command APIs and conventions.
 
-- Keep commands in `app/Console/Commands` and delegate business logic to services as described in `references/project-structure.md` and `references/review.md`.
+- Keep commands in `app/Console/Commands` and delegate business logic to services as described in `references/project-structure.md`.
 - Laravel 13 defines the command signature and description with `#[Signature]` and `#[Description]` attributes from `Illuminate\Console\Attributes`. Laravel 12 uses protected `$signature` and `$description` properties and does not provide those attributes.
 - `handle()` runs the command. Returning `void` exits with code 0; return an integer to set the exit code. Call `fail()` to end the command with code 1.
 - Use `$this->trap()` for graceful shutdown signals such as `SIGTERM` and `SIGINT`. For signal availability, follow `references/portability.md`.
@@ -350,7 +348,7 @@ final class ExportOrders extends Command
 | `phpstan`      | **Larastan** (`larastan/larastan`) - PHPStan + Laravel extension |
 | `phpunit`      | **Pest** (`pestphp/pest`) - recommended in the Laravel ecosystem |
 
-These entries are recommendations, not overrides of the universal formatting rules in `references/style.md` or the toolchain guidance in `references/toolchain.md`. For any project with formatter configuration or a declared style standard, follow `references/style.md` and use any project `pint.json` or other formatter configuration. For a new Laravel project with no formatter configuration or declared style standard, use `vendor/bin/pint --preset psr12` or `vendor/bin/pint --preset per`, or set the `preset` in `pint.json`. Follow `references/style.md` for indentation conflicts.
+These entries are recommendations, not overrides of the universal formatting rules in `references/style.md` or the toolchain guidance in `references/toolchain.md`. For any project with formatter configuration or a declared style standard, follow `references/style.md` and use any project `pint.json` or other formatter configuration. For a new Laravel project with no formatter configuration or declared style standard, use `vendor/bin/pint --preset psr12` or `vendor/bin/pint --preset per`, or set the `preset` in `pint.json`.
 
 ```bash
 composer require --dev laravel/pint larastan/larastan pestphp/pest
@@ -389,7 +387,7 @@ it('creates a user', function (): void {
 
 Follow `references/security.md` for universal security rules. The items below add Laravel API specifics.
 
-- CSRF and request-forgery protection: Laravel 12 uses `ValidateCsrfToken` in the `web` middleware group; Laravel 13 uses `PreventRequestForgery`, which also checks `Sec-Fetch-Site`. API routes use Sanctum or token auth instead (see `references/security.md`).
-- Mass assignment: follow `references/security.md`. Laravel 12 and 13 use `$fillable`; Laravel 13 also supports `#[Fillable]`.
-- SQL: use Eloquent or parameterized query builder. Never use raw string interpolation in `DB::select()` (see `references/security.md`).
-- File uploads: use `Storage::putFile()` with a disk outside the document root. Validate the MIME type with the `mimes:` rule (see `references/security.md`).
+- CSRF and request-forgery protection: Laravel 12 uses `ValidateCsrfToken` in the `web` middleware group; Laravel 13 uses `PreventRequestForgery`, which also checks `Sec-Fetch-Site`. API routes use Sanctum or token auth instead.
+- Mass assignment: Laravel 12 and 13 use `$fillable`; Laravel 13 also supports `#[Fillable]`.
+- SQL: use Eloquent or parameterized query builder. Never use raw string interpolation in `DB::select()`.
+- File uploads: use `Storage::putFile()` with a disk outside the document root. Validate the MIME type with the `mimes:` rule.

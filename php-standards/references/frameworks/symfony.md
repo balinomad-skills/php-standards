@@ -20,8 +20,6 @@ Symfony 8.2 and 8.1 require PHP 8.4.1 or newer. Symfony 7.4 LTS requires PHP 8.2
 
 ## Naming deviations from universal rules
 
-Follow `references/naming.md` for universal naming rules; the table and interface section below record Symfony-specific deviations.
-
 | Element               | Symfony convention                    | Note                                                 |
 | --------------------- | ------------------------------------- | ---------------------------------------------------- |
 | Interface             | PascalCase + `Interface` suffix       | `UserRepositoryInterface`                            |
@@ -294,7 +292,7 @@ Symfony 7.4, 8.1, and 8.2 accept the four-parameter `voteOnAttribute()` signatur
 
 ## Logging
 
-For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only Symfony logging APIs and configuration. For secret, PII, and redaction rules, see `references/security.md` and `references/configuration.md`. For package evaluation, see `references/toolchain.md` and `references/packages.md`.
+For universal structured logging, metrics, and tracing rules, see `references/observability.md`. This section owns only Symfony logging APIs and configuration.
 
 - Inject `Psr\Log\LoggerInterface`. Symfony's minimal PSR-3 `Logger` defaults to ERROR for `null`, `php://stdout`, or `php://stderr` output and WARNING for other output streams; `SHELL_VERBOSITY` changes the minimum level. `ConsoleLogger` writes ERROR and above to the console error output when available and applies output verbosity to lower levels.
 - Install `symfony/monolog-bundle` when handlers, channels, or JSON formatting are required. Use `monolog.formatter.json` for JSON log entries.
@@ -338,7 +336,7 @@ monolog:
 
 ## Console commands (Symfony)
 
-For universal CLI rules, see `references/cli-applications.md`. This section owns only Symfony Console APIs and conventions. For signal availability and platform guards, see `references/portability.md`. For logging, see `references/observability.md`. For untrusted input and shell execution, see `references/security.md`. For test structure, see `references/testing.md`. For package evaluation, see `references/toolchain.md` and `references/packages.md`.
+For universal CLI rules, see `references/cli-applications.md`. This section owns only Symfony Console APIs and conventions.
 
 - Register commands with `#[AsCommand]` and return `Command::SUCCESS` (0), `Command::FAILURE` (1), or `Command::INVALID` (2).
 - On Symfony 6.4, extend `Command` and implement `execute(InputInterface $input, OutputInterface $output): int`. Symfony 7.3 and newer also support invokable command classes with `__invoke(): int` and the `#[Argument]` and `#[Option]` parameter attributes.
@@ -446,6 +444,6 @@ final class UserControllerTest extends WebTestCase
 
 Follow `references/security.md` for universal security rules. The items below add Symfony API specifics.
 
-- CSRF: enabled in forms automatically. For API endpoints, use API tokens or `lexik/jwt-authentication-bundle` (see `references/security.md`).
-- Never use `$_GET`, `$_POST`, `$_SESSION` directly; use the `Request` object and session service (see `references/security.md`).
-- Secrets: follow `references/security.md`. Use the Symfony Secrets vault (`bin/console secrets:set`) or environment variables. Never commit secrets; exclude `.env` in `.gitignore`.
+- CSRF: enabled in forms automatically. For API endpoints, use API tokens or `lexik/jwt-authentication-bundle`.
+- Never use `$_GET`, `$_POST`, `$_SESSION` directly; use the `Request` object and session service.
+- Secrets: use the Symfony Secrets vault (`bin/console secrets:set`) or environment variables. Never commit secrets; exclude `.env` in `.gitignore`.
