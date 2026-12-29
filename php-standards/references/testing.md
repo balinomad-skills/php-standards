@@ -218,7 +218,7 @@ abstract class DatabaseTestCase extends TestCase
 }
 ```
 
-In Laravel, use the `RefreshDatabase` or `DatabaseTransactions` trait.
+For framework-specific test traits and helpers, see the active framework file.
 
 ## Coverage
 
@@ -257,6 +257,6 @@ it('adds amounts of the same currency', function (): void {
 });
 ```
 
-Pest is fully compatible with PHPUnit assertions and runs in the same way. It is particularly popular in the Laravel ecosystem.
+Pest is fully compatible with PHPUnit assertions and runs in the same way.
 
-Pest 4 supports PHP 8.3. Pest 5 requires PHP 8.4 or later.
+For Pest PHP compatibility, see the compatibility table in `references/toolchain.md`.

@@ -20,6 +20,8 @@ Symfony 8.2 and 8.1 require PHP 8.4.1 or newer. Symfony 7.4 LTS requires PHP 8.2
 
 ## Naming deviations from universal rules
 
+Follow `references/naming.md` for universal naming rules; the table and interface section below record Symfony-specific deviations.
+
 | Element               | Symfony convention                    | Note                                                 |
 | --------------------- | ------------------------------------- | ---------------------------------------------------- |
 | Interface             | PascalCase + `Interface` suffix       | `UserRepositoryInterface`                            |
@@ -52,6 +54,14 @@ interface UserRepository { ... }
 - Use container parameters and `%env(...)%` in service configuration.
 - Real environment variables override values from `.env`.
 - For universal configuration rules, see `references/configuration.md`.
+
+For multi-server session storage, register a session handler service and configure `framework.session.handler_id` (see `references/performance.md`):
+
+```yaml
+framework:
+    session:
+        handler_id: Symfony\Component\HttpFoundation\Session\Storage\Handler\RedisSessionHandler
+```
 
 ## Doctrine ORM
 
@@ -193,6 +203,8 @@ public function create(#[MapRequestPayload] CreateUserDto $dto): JsonResponse
 For universal JSON encoding flags, depth limits, UTF-8, numbers, dates, and boundary rules, see `references/encoding.md`.
 
 ## Forms
+
+Follow `references/security.md` for universal input validation and sanitization rules.
 
 Use Symfony Form types for HTML forms and complex input validation:
 
@@ -406,6 +418,8 @@ If the project uses PHP config files, add `scanDirectories: [var/cache/dev/Symfo
 
 ## Testing (Symfony)
 
+Follow `references/testing.md` for universal test structure and test isolation rules.
+
 ```php
 // Unit test: no framework needed
 final class UserServiceTest extends TestCase
@@ -438,12 +452,14 @@ final class UserControllerTest extends WebTestCase
 - Use `WebTestCase` for HTTP layer tests.
 - Use `dama/doctrine-test-bundle` to wrap each test in a database transaction and roll it back.
 - Use `doctrine/doctrine-fixtures-bundle` to load fixture data.
-- Test console commands with `CommandTester` and console applications with `ApplicationTester`; call `setAutoExit(false)` before passing an application to `ApplicationTester`. Follow `references/cli-applications.md` for command entrypoints and exit codes and `references/testing.md` for test structure.
+- Test console commands with `CommandTester` and console applications with `ApplicationTester`; call `setAutoExit(false)` before passing an application to `ApplicationTester`. Follow `references/cli-applications.md` for command entrypoints and exit codes.
 
 ## Security (Symfony-specific)
 
 Follow `references/security.md` for universal security rules. The items below add Symfony API specifics.
 
 - CSRF: enabled in forms automatically. For API endpoints, use API tokens or `lexik/jwt-authentication-bundle`.
+- Twig auto-escaping: `.html.twig` templates escape output by default. Never use `|raw` for untrusted content.
 - Never use `$_GET`, `$_POST`, `$_SESSION` directly; use the `Request` object and session service.
 - Secrets: use the Symfony Secrets vault (`bin/console secrets:set`) or environment variables. Never commit secrets; exclude `.env` in `.gitignore`.
+- Security headers: set the required security headers in a `kernel.response` event listener or at the web server. SecurityBundle handles authentication and authorization, not these headers.

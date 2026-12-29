@@ -36,7 +36,7 @@ use const Vendor\A\CONST_X;   // 7. Constant imports
 - Follow an explicit user instruction for indentation before these rules.
 - Use the indentation already established in the file for edits to that file. If the file has no clear convention, use the project convention. If the project has no clear convention, use the PSR-12/PER baseline: 4 spaces per indent level and no tabs.
 - For a new file in an existing project, match the project convention. If no project convention is detectable, use the PSR-12/PER baseline unless the user specifies another standard.
-- A project formatter configuration (PHP CS Fixer, Pint, PHP_CodeSniffer, or EditorConfig) or a style standard declared by the project in documentation or tooling configuration defines the declared project standard. It takes precedence over the PSR-12/PER baseline.
+- A project formatter configuration (PHP CS Fixer, PHP_CodeSniffer, EditorConfig, or another project formatter configuration) or a style standard declared by the project in documentation or tooling configuration defines the declared project standard. It takes precedence over the PSR-12/PER baseline.
 - If the declared project standard conflicts with existing file or project indentation, ask the user whether to preserve the existing indentation for the current change or normalize the affected file or files to the declared standard. Recommend preserving the existing indentation for the current change and offering a separate normalization pass.
 - If multiple project declarations conflict, ask the user which project standard applies.
 - Do not ask about indentation when the existing file or project has a clear convention and no declared standard conflicts with it.

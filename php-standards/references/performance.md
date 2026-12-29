@@ -11,7 +11,7 @@ opcache.memory_consumption=256
 opcache.interned_strings_buffer=16
 opcache.max_accelerated_files=20000
 opcache.validate_timestamps=0  ; disable in production (restart to clear)
-opcache.save_comments=1        ; keep docblock annotations (Doctrine, PHPUnit)
+opcache.save_comments=1        ; keep docblock annotations
 opcache.enable_cli=0
 ```
 
@@ -153,25 +153,24 @@ The `--classmap-authoritative` flag builds a complete classmap so Composer never
 
 ## Session storage
 
-For multi-server setups, store sessions in Redis or a database, not the filesystem:
+For multi-server setups, store sessions in Redis or a database, not the filesystem.
 
-```php
-// Laravel
-SESSION_DRIVER=redis
-
-// Symfony
-framework:
-    session:
-        handler_id: 'session.handler.redis'
+```ini
+session.save_handler = redis
+session.save_path = "tcp://redis:6379"
 ```
+
+For framework-specific session configuration, see the active framework file.
 
 ## Queues and background jobs
 
 Move slow operations (email sending, PDF generation, third-party API calls) to background queues. Return HTTP responses immediately; process asynchronously:
 
 ```php
-// Laravel: dispatch a job instead of processing inline
-SendWelcomeEmail::dispatch($user);
+// Enqueue a job and return the response without waiting.
+$queue->push(SendWelcomeEmail::class, ['userId' => $user->id]);
 ```
 
-Recommended queue backends for production: Redis (via Laravel Horizon) or a managed service (AWS SQS, RabbitMQ).
+For framework-specific queue APIs, see the active framework file.
+
+Recommended queue backends for production: Redis or a managed service (AWS SQS, RabbitMQ).

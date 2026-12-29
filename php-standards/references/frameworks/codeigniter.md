@@ -26,6 +26,8 @@ PHP 8.6 is unverified for CodeIgniter 4.7.x and older 4.x because CodeIgniter 4 
 
 ## Naming deviations from universal rules
 
+Follow `references/naming.md` for universal naming rules; the table and interface section below record CodeIgniter-specific deviations.
+
 | Element             | CodeIgniter 4 convention                  | Example                              |
 | ------------------- | ----------------------------------------- | ------------------------------------ |
 | Controller          | PascalCase + optional `Controller` suffix | `User`, `UserController`             |
@@ -366,6 +368,8 @@ Use `references/toolchain.md` for `level`, `phpVersion`, `paths`, and the deprec
 
 ## Testing (CodeIgniter 4)
 
+Follow `references/testing.md` for universal test structure and test isolation rules.
+
 ```php
 use App\Models\UserModel;
 use CodeIgniter\Test\CIUnitTestCase;
@@ -407,7 +411,7 @@ final class UserControllerTest extends CIUnitTestCase
 - Use `FeatureTestTrait` for HTTP-level tests (controller + routing).
 - Use `CIUnitTestCase` (not bare PHPUnit `TestCase`) for full CI bootstrap.
 - When you override `setUp()` or `tearDown()`, call `parent::setUp()` and `parent::tearDown()` so framework and trait staging still run.
-- Test Spark commands with the `command()` helper. CodeIgniter 4.5.0 and newer provides `MockInputOutput` for command input and output assertions; on older versions, use the stream filter helpers available in that release. Follow `references/cli-applications.md` for command entrypoints and exit codes and `references/testing.md` for test structure.
+- Test Spark commands with the `command()` helper. CodeIgniter 4.5.0 and newer provides `MockInputOutput` for command input and output assertions; on older versions, use the stream filter helpers available in that release. Follow `references/cli-applications.md` for command entrypoints and exit codes.
 
 ## Security (CodeIgniter-specific)
 
@@ -417,4 +421,4 @@ Follow `references/security.md` for universal security rules. The items below ad
 - XSS: use `esc()` helper in views; never `echo $variable` directly.
 - SQL injection: always use the Query Builder or parameterized `$db->query()`.
 - File uploads: use `$this->request->getFile()`, then validate with `$file->isValid()`, `! $file->hasMoved()`, and `$file->getMimeType()` (not `getClientMimeType()`). Move with `$file->move($destination, $file->getRandomName())`. Use an application-controlled destination. Store uploads outside the public directory or in a CDN. Never allow the web server to execute uploaded files; block `.php` in upload directories.
-- Session: use `session()`, not `$_SESSION`. `FileHandler` requires a private, non-public, non-shared `savePath` directory. Use `DatabaseHandler`, `RedisHandler`, or `MemcachedHandler` for load-balanced or multi-server deployments; `FileHandler` does not share sessions across servers.
+- Session: use `session()`, not `$_SESSION`. `FileHandler` requires a private, non-public, non-shared `savePath` directory. Use `DatabaseHandler`, `RedisHandler`, or `MemcachedHandler` for load-balanced or multi-server deployments; `FileHandler` does not share sessions across servers (see `references/performance.md`).

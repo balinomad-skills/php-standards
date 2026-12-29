@@ -21,7 +21,7 @@ project/
 │   ├── Application/          # use cases / application services
 │   ├── Infrastructure/       # DB, HTTP, queues, third-party adapters
 │   │   └── Persistence/
-│   │       └── DoctrineUserRepository.php  # implements Domain\UserRepository
+│   │       └── PdoUserRepository.php  # implements Domain\UserRepository
 │   └── Http/                 # controllers, middleware, requests, resources
 │       ├── Controllers/
 │       ├── Middleware/
@@ -37,38 +37,7 @@ project/
 └── storage/                  # writable at runtime, never in VCS
 ```
 
-## Laravel layout
-
-```text
-laravel-app/
-├── app/
-│   ├── Console/              # Artisan commands
-│   ├── Exceptions/           # custom exception classes
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   ├── Middleware/
-│   │   ├── Requests/         # Form Request validation classes
-│   │   └── Resources/        # API resource transformers
-│   ├── Models/               # Eloquent models
-│   ├── Providers/            # Service providers
-│   └── Services/             # Domain/application services
-├── config/
-├── database/
-│   ├── factories/
-│   ├── migrations/
-│   └── seeders/
-├── public/
-├── resources/
-│   ├── views/
-│   └── lang/
-├── routes/
-│   ├── api.php
-│   └── web.php
-├── storage/
-└── tests/
-    ├── Feature/
-    └── Unit/
-```
+For framework-specific layouts and structure overrides, see the active framework file.
 
 ## PSR-4 autoloading
 

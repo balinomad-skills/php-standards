@@ -1,10 +1,12 @@
 # Security
 
+For framework-specific security APIs and configuration, see the active framework file.
+
 ## SQL injection
 
 For connection, transaction, and NULL handling, see `references/database.md`.
 
-Never construct queries by concatenating user input. Use parameterized queries via PDO or a query builder that produces parameterized SQL:
+Never construct queries by concatenating user input. Use parameterized queries via PDO or a query builder that produces parameterized SQL. Never trust that an ORM protects raw SQL: raw SQL requires the same bound-parameter pattern:
 
 ```php
 // BAD: SQL injection vulnerability
@@ -13,24 +15,11 @@ $pdo->query("SELECT * FROM users WHERE email = '{$email}'");
 // GOOD: parameterized
 $stmt = $pdo->prepare('SELECT * FROM users WHERE email = :email');
 $stmt->execute(['email' => $email]);
-
-// GOOD: Eloquent (Laravel), Doctrine, etc. use bindings internally
-User::where('email', $email)->first();
-```
-
-Never trust that an ORM will protect you if you drop to raw SQL; use `DB::select` with bindings:
-
-```php
-// BAD
-DB::select("SELECT * FROM users WHERE id = {$id}");
-
-// GOOD
-DB::select('SELECT * FROM users WHERE id = ?', [$id]);
 ```
 
 ## Cross-site scripting (XSS)
 
-Escape all output destined for HTML. Never echo raw user data:
+Escape all output destined for HTML. Never echo raw user data. Use an auto-escaping template engine for HTML templates. When a template engine does not auto-escape, escape every variable explicitly:
 
 ```php
 // BAD
@@ -40,16 +29,13 @@ echo $_GET['name'];
 echo htmlspecialchars($_GET['name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 ```
 
-In template engines (Blade, Twig), use their auto-escaping syntax:
-
-```blade
-{{ $user->name }}      {{-- safe: escaped --}}
-{!! $html !!}          {{-- unsafe: only use for trusted HTML --}}
+```php
+<p><?= htmlspecialchars($user->name, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?></p>
 ```
 
 ## Cross-site request forgery (CSRF)
 
-All state-mutating requests (POST, PUT, PATCH, DELETE) that use session cookies MUST be protected by a CSRF token. Laravel and Symfony provide middleware; CodeIgniter 4 provides filters. Always enable CSRF protection. Do not disable CSRF protection for convenience. Use separate stateless API routes with token authentication for API clients.
+All state-mutating requests (POST, PUT, PATCH, DELETE) that use session cookies MUST be protected by a CSRF token. Always enable CSRF protection. Do not disable CSRF protection for convenience. Use separate stateless API routes with token authentication for API clients.
 
 For example, include the server-issued CSRF token in a hidden form field or request header, and reject the request when the submitted token does not match the token bound to the session.
 
@@ -58,18 +44,32 @@ For example, include the server-issued CSRF token in a hidden form field or requ
 Validate before trusting any external input (HTTP parameters, headers, body, environment variables, uploaded files):
 
 ```php
-// GOOD: validate length, type, format before use
+// GOOD: validate type, format, and range before use
+$errors = [];
+
 $email = filter_var($input['email'] ?? '', FILTER_VALIDATE_EMAIL);
 if ($email === false) {
-    throw new \InvalidArgumentException('Invalid email');
+    $errors['email'] = 'Invalid email address.';
 }
 
-// Use a validation library for complex rules
-$validator = Validator::make($request->all(), [
-    'email'    => ['required', 'email', 'max:255'],
-    'password' => ['required', 'min:12'],
+$age = filter_var($input['age'] ?? '', FILTER_VALIDATE_INT, [
+    'options' => ['min_range' => 18, 'max_range' => 120],
 ]);
+if ($age === false) {
+    $errors['age'] = 'Age must be between 18 and 120.';
+}
+
+$password = $input['password'] ?? '';
+if (strlen($password) < 12) {
+    $errors['password'] = 'Password must be at least 12 characters.';
+}
+
+if ($errors !== []) {
+    throw new \InvalidArgumentException('Invalid input.');
+}
 ```
+
+For reusable or framework-specific rule sets, use the active framework's validation layer or a validation library.
 
 Never rely solely on client-side validation.
 
@@ -234,7 +234,8 @@ if (!in_array($mime, ['image/jpeg', 'image/png', 'image/gif'], true)) {
 }
 
 // Store files outside the document root or use a CDN
-$destination = storage_path('uploads/' . Str::random(40));
+$uploadRoot = getenv('UPLOAD_DIR') ?: dirname(__DIR__) . '/storage/uploads';
+$destination = $uploadRoot . '/' . bin2hex(random_bytes(20));
 move_uploaded_file($_FILES['upload']['tmp_name'], $destination);
 ```
 
@@ -247,11 +248,11 @@ Never use raw user input in file paths:
 
 ```php
 // BAD: user can pass "../../etc/passwd"
-$file = base_path($request->input('file'));
+$file = dirname(__DIR__) . '/storage/files/' . ($_GET['file'] ?? '');
 
 // GOOD: resolve and verify it stays inside the allowed root
-$base = realpath(storage_path('files'));
-$path = realpath($base . DIRECTORY_SEPARATOR . basename($request->input('file')));
+$base = realpath(dirname(__DIR__) . '/storage/files');
+$path = realpath($base . DIRECTORY_SEPARATOR . basename($_GET['file'] ?? ''));
 if (
     $base === false
     || $path === false
@@ -353,7 +354,7 @@ $secret = $_ENV['PAYMENT_API_KEY']
 
 ## HTTP security headers
 
-Set security headers at the web-server or middleware level:
+Set security headers at the web-server or middleware level.
 
 ```text
 Content-Security-Policy: default-src 'self'
@@ -363,8 +364,6 @@ Referrer-Policy: strict-origin-when-cross-origin
 Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 Permissions-Policy: geolocation=(), microphone=(), camera=()
 ```
-
-In Laravel, add via middleware. In Symfony, configure `SecurityBundle`.
 
 ## Outbound HTTP requests
 
@@ -388,14 +387,9 @@ session_regenerate_id(true);
 When hydrating models from request data, always whitelist:
 
 ```php
-// BAD: any request key maps to a model attribute
-$user->fill($request->all());
-
-// GOOD: explicit whitelist
-$user->fill($request->only(['name', 'email', 'bio']));
+// Whitelist allowed keys before hydrating a model.
+$allowed = array_intersect_key($requestData, array_flip(['name', 'email', 'bio']));
 ```
-
-In Laravel 12 and 13, define mass-assignable attributes with `$fillable`; Laravel 13 also supports `#[Fillable]`. Never use `$guarded = []` or `#[Unguarded]`.
 
 ## Dependency vulnerabilities
 

@@ -30,9 +30,9 @@ $pdo = new PDO(
 
 ## Database layer selection
 
-- Use the framework database layer when present: Eloquent or Query Builder in Laravel, Doctrine ORM or DBAL in Symfony, and Model or Query Builder in CodeIgniter 4.
+- Use the active framework's database layer when a project uses a framework; see the active framework file for framework-specific database APIs.
 - Use PDO with prepared statements for framework-agnostic code.
-- Use DBAL only when the project already uses Doctrine. Do not add a database abstraction package solely for simple queries.
+- Use a database abstraction layer only when the project already uses one. Do not add an abstraction package solely for simple queries; see `references/packages.md`.
 - Do not mix raw PDO and an ORM in the same unit of work unless they share the same connection and transaction.
 
 ## Transactions

@@ -200,7 +200,7 @@ interface Repository
     public function findById(int $id): object;
 }
 
-class DoctrineUserRepository implements Repository
+class UserRepository implements Repository
 {
     /** @inheritDoc */
     public function findById(int $id): object
@@ -329,16 +329,16 @@ Required when a class/interface extends or implements a generic type:
  * @extends AbstractRepository<T>
  * @implements RepositoryInterface<T>
  */
-class DoctrineRepository extends AbstractRepository implements RepositoryInterface
+class BaseRepository extends AbstractRepository implements RepositoryInterface
 {
     // T is resolved at the call site
 }
 
 // Concrete subclass: pin the type
 /**
- * @extends DoctrineRepository<User>
+ * @extends BaseRepository<User>
  */
-class DoctrineUserRepository extends DoctrineRepository { ... }
+class UserRepository extends BaseRepository { ... }
 
 // Generic trait
 /**

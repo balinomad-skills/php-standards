@@ -30,7 +30,7 @@ When a third-party package is genuinely required, evaluate it against these crit
 - **Vulnerability history**: Check vulnerability history with `composer audit` after adoption and the Packagist security advisories before adoption.
 - **Quality and compatibility**: Evaluate adoption, documentation, tests, security policy, and PHP compatibility.
 
-Prefer stable releases and packages with clear maintenance ownership. For recommended libraries, see `references/toolchain.md`.
+Prefer stable releases and packages with clear maintenance ownership. For the PHP compatibility of recommended tools and packages, see the compatibility table in `references/toolchain.md`.
 
 ## Dependency hygiene
 

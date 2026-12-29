@@ -61,7 +61,7 @@ $logger->info('Order {orderId} marked paid.', ['orderId' => 'ord_123']);
 - Include units in metric names and use stable names. Example: use `http.server.request.duration` with unit `s`, and `orders.processed` for a count.
 - Keep attributes low-cardinality. Never use user IDs, email addresses, UUIDs, raw URLs with query strings, or unbounded exception messages as labels.
 - Never include secrets or PII in metric attributes. See `references/security.md`.
-- Current OpenTelemetry PHP packages require PHP 8.2 or newer. Verify a compatible package set before using them in PHP 8.1 and 8.2 override projects.
+- For OpenTelemetry package PHP requirements, see the compatibility table in `references/toolchain.md`. Verify a compatible package set before using it in PHP 8.1 and 8.2 override projects.
 - Export metrics through OpenTelemetry OTLP to an OpenTelemetry Collector, then configure the collector for the monitoring backend. Keep metrics endpoints internal or authenticated.
 
 ```php

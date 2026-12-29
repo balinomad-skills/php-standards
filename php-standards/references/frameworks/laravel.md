@@ -16,6 +16,8 @@ Laravel 13 supports PHP 8.3 to 8.6. Laravel 12 supports PHP 8.2 to 8.5. PHP 8.1 
 
 ## Naming deviations from universal rules
 
+Follow `references/naming.md` for universal naming rules; the table and interface section below record Laravel-specific deviations.
+
 | Element             | Laravel convention            | Note                                       |
 | ------------------- | ----------------------------- | ------------------------------------------ |
 | Database columns    | `snake_case`                  | e.g. `first_name`, `created_at`            |
@@ -46,12 +48,53 @@ interface PaymentGateway { ... }
 interface UserRepositoryInterface { ... }
 ```
 
+## Project layout
+
+Follow `references/project-structure.md` for the framework-agnostic layout and separation of concerns; the tree below records Laravel-specific directories.
+
+```text
+laravel-app/
+├── app/
+│   ├── Console/              # Artisan commands
+│   ├── Exceptions/           # custom exception classes
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   ├── Middleware/
+│   │   ├── Requests/         # Form Request validation classes
+│   │   └── Resources/        # API resource transformers
+│   ├── Models/               # Eloquent models
+│   ├── Providers/            # Service providers
+│   └── Services/             # Domain/application services
+├── config/
+├── database/
+│   ├── factories/
+│   ├── migrations/
+│   └── seeders/
+├── public/
+├── resources/
+│   ├── views/
+│   └── lang/
+├── routes/
+│   ├── api.php
+│   └── web.php
+├── storage/
+└── tests/
+    ├── Feature/
+    └── Unit/
+```
+
 ## Configuration
 
 - Store application configuration in `config/*.php` files.
 - Use `config('key')` in application code.
 - Call `env()` only in configuration files because `.env` is not loaded after `config:cache`.
 - For universal configuration rules, see `references/configuration.md`.
+
+For multi-server session storage, configure `SESSION_DRIVER=redis` (see `references/performance.md`):
+
+```ini
+SESSION_DRIVER=redis
+```
 
 ## Eloquent and database
 
@@ -77,7 +120,6 @@ foreach ($orders as $order) {
 }
 ```
 
-- Mass assignment: follow `references/security.md`. Laravel 12 and 13 use `$fillable`; Laravel 13 also supports `#[Fillable]`. Laravel 12 has no `#[Fillable]` attribute.
 - Use `->sole()` instead of `->first()` when exactly one result is expected.
 - Use `->firstOrFail()` / `->findOrFail()` to throw a 404 automatically.
 - Scope frequently-used query conditions with local scopes. Laravel 12.4 and later 12.x releases and Laravel 13 support `#[Scope]` on a protected method. Laravel 12.0 to 12.3 use the legacy `public function scopeActive(Builder $query): void` prefix.
@@ -93,6 +135,8 @@ protected function active(Builder $query): void
 ```
 
 ## Form Requests for validation
+
+Follow `references/security.md` for universal input validation and sanitization rules.
 
 Move validation out of controllers into dedicated Form Request classes:
 
@@ -357,9 +401,19 @@ vendor/bin/phpstan analyse       # analyze
 php artisan test                 # run tests (wraps PHPUnit/Pest)
 ```
 
-For the Larastan extension include and PHPStan configuration, see `references/toolchain.md`.
+For the base PHPStan configuration (`level`, `phpVersion`, `paths`, and the deprecation rules include), see `references/toolchain.md`. Add the Larastan extension include and the Laravel `paths` override in `phpstan.neon`:
+
+```neon
+includes:
+    - vendor/larastan/larastan/extension.neon
+parameters:
+    paths:
+        - app
+```
 
 ## Testing (Laravel)
+
+Follow `references/testing.md` for universal test structure and test isolation rules.
 
 Use Pest with Laravel's test helpers:
 
@@ -377,17 +431,35 @@ it('creates a user', function (): void {
 });
 ```
 
-- Use `RefreshDatabase` (or `LazilyRefreshDatabase`) trait to reset state.
+- Use `RefreshDatabase` (or `LazilyRefreshDatabase`) or `DatabaseTransactions` to reset state.
 - Use model factories for test data; never raw SQL inserts.
 - Use `actingAs($user)` for authenticated requests.
 - Test jobs, events, and notifications with `Queue::fake()`, `Event::fake()`, `Notification::fake()`.
-- Test Artisan commands with `$this->artisan('orders:export', ['path' => $path])`, `expectsOutput()`, and `assertExitCode()`. `Artisan::call()` also returns the command exit code. Follow `references/cli-applications.md` for command entrypoints and exit codes and `references/testing.md` for test structure.
+- Test Artisan commands with `$this->artisan('orders:export', ['path' => $path])`, `expectsOutput()`, and `assertExitCode()`. `Artisan::call()` also returns the command exit code. Follow `references/cli-applications.md` for command entrypoints and exit codes.
 
 ## Security (Laravel-specific)
 
 Follow `references/security.md` for universal security rules. The items below add Laravel API specifics.
 
 - CSRF and request-forgery protection: Laravel 12 uses `ValidateCsrfToken` in the `web` middleware group; Laravel 13 uses `PreventRequestForgery`, which also checks `Sec-Fetch-Site`. API routes use Sanctum or token auth instead.
-- Mass assignment: Laravel 12 and 13 use `$fillable`; Laravel 13 also supports `#[Fillable]`.
-- SQL: use Eloquent or parameterized query builder. Never use raw string interpolation in `DB::select()`.
-- File uploads: use `Storage::putFile()` with a disk outside the document root. Validate the MIME type with the `mimes:` rule.
+- Mass assignment: Laravel 12 and 13 define mass-assignable attributes with `$fillable`; Laravel 13 also supports `#[Fillable]`, and Laravel 12 has no `#[Fillable]` attribute. Never use `$guarded = []` or `#[Unguarded]`.
+- Blade auto-escaping: `{{ }}` escapes output with `htmlspecialchars()` by default. Never use `{!! !!}` for untrusted content.
+- Security headers: set the required security headers in middleware or at the web server.
+- SQL: use Eloquent or a parameterized query builder. Never use raw string interpolation in `DB::select()`.
+- File uploads: use `Storage::putFile()` with a disk outside the document root. Validate the MIME type from file contents with the `mimetypes:` or `mimes:` rule. `Storage::putFile()` generates the filename server-side; never derive a `putFileAs()` or `storeAs()` filename from user input. Never allow script execution in the upload directory.
+
+For raw SQL, bind parameters:
+
+```php
+// BAD
+DB::select("SELECT * FROM users WHERE id = {$id}");
+
+// GOOD
+DB::select('SELECT * FROM users WHERE id = ?', [$id]);
+```
+
+Whitelist only intended attributes when filling a model:
+
+```php
+$user->fill($request->only(['name', 'email', 'bio']));
+```

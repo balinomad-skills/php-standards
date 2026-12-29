@@ -41,7 +41,7 @@ jobs:
 
 ## PHP version matrix
 
-Build the matrix from the project's declared supported PHP range. Include the minimum and maximum supported versions. If the project supports PHP 8.1 or 8.2 overrides, include them and use tool versions compatible with those PHP versions; PHPUnit 12 requires PHP 8.3 or later.
+Build the matrix from the project's declared supported PHP range. Include the minimum and maximum supported versions. If the project supports PHP 8.1 or 8.2 overrides, include them and use tool versions compatible with those PHP versions; see the compatibility table in `references/toolchain.md`.
 
 - Do not cancel the remaining matrix jobs when one PHP version fails. In GitHub Actions, set `fail-fast: false`.
 - Install the PHP extensions required by `composer.json` (`ext-*` requirements) through the CI system's PHP setup mechanism or container image.
