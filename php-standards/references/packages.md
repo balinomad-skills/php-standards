@@ -17,7 +17,7 @@ Prefer PHP built-in functions, SPL, and bundled extensions before adding a packa
 
 Require the `ext-*` packages the project actually uses in `composer.json`. `PDO` requires a driver extension such as `ext-pdo_mysql` or `ext-pdo_pgsql`; always-enabled extensions such as `json` do not need an `ext-*` requirement. Verify available extensions with `composer show --platform` and `composer check-platform-reqs`, and in CI.
 
-For cryptography and password hashing, see `references/security.md` instead of restating those rules.
+For cryptography and password hashing, see `references/security.md`.
 
 ## Choosing third-party packages
 

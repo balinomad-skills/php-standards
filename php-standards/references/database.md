@@ -97,7 +97,7 @@ function loadEmail(PDO $pdo, int $id): ?string
 
 ## Queries and N+1 prevention
 
-For query optimization, indexes, eager loading, pagination, and N+1 prevention, see `references/performance.md`. Do not duplicate its N+1 examples here.
+For query optimization, indexes, eager loading, pagination, and N+1 prevention, see `references/performance.md`.
 
 ## SQL injection
 
