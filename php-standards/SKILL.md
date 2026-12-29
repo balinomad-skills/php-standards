@@ -143,47 +143,34 @@ If the session was interrupted or the user sends "continue":
 
 ## Reference files: load based on task
 
-**Framework files**: loaded session-wide in step 3 of the session-start protocol above, not per task. They stay active for the entire session:
+Read each matching file once. Never pre-load files. Apply every matching condition.
 
-| Framework detected | Session file                           |
-| ------------------ | -------------------------------------- |
-| Laravel            | `references/frameworks/laravel.md`     |
-| Symfony            | `references/frameworks/symfony.md`     |
-| CodeIgniter        | `references/frameworks/codeigniter.md` |
-| Other / none       | (no file; universal rules apply)       |
+When writing, changing, reviewing, debugging, or improving PHP code, read `references/style.md` and `references/naming.md`. Do not load either file for a PHP question that involves no code work.
 
-**Foundation**: load for every coding task (writing, reviewing, debugging):
+When the session-start protocol selects Laravel, Symfony, or CodeIgniter 4, read and keep active only its framework file: `references/frameworks/laravel.md` for Laravel, `references/frameworks/symfony.md` for Symfony, or `references/frameworks/codeigniter.md` for CodeIgniter 4. Do not detect the framework again here. Do not load other framework files. Read the active framework file together with the baseline and topic files, never instead of them.
 
-| Task                               | Read                                           |
-| ---------------------------------- | ---------------------------------------------- |
-| Any coding task (default baseline) | `references/style.md` + `references/naming.md` |
+For any coding task, read every topic file below whose condition matches the actual subject of the task or the code under review. Ignore incidental mentions. Multiple topic files may apply. For a review task, match conditions against the reviewed code itself.
 
-**Topic files**: load _in addition to_ the foundation when the primary focus matches:
+- **Reviewing, improving, or debugging existing code**: read `references/review.md` and `references/pitfalls.md`.
+- **Handling errors, exceptions, or custom error types**: read `references/error-handling.md`.
+- **Working with security, input validation, SQL, XSS, CSRF, authentication, authorization, cryptography, temporary files, or file permissions**: read `references/security.md`.
+- **Working with types, `strict_types`, union or intersection types, DNF, or enums**: read `references/types.md`.
+- **Creating or changing project or package layout, PSR-4 mapping, or `composer.json` structure**: read `references/project-structure.md`.
+- **Selecting, evaluating, or managing packages and dependencies**: read `references/packages.md`.
+- **Working with configuration management, environment variables, validation, or config-object redaction**: read `references/configuration.md`.
+- **Handling runtime capabilities, OS-specific APIs, platform differences, architecture, fallbacks, or supported-platform tests**: read `references/portability.md`.
+- **Building or changing CLI argument parsing, exit codes, standard streams, signal-driven shutdown, or testable command entrypoints**: read `references/cli-applications.md`.
+- **Working with database access, PDO, transactions, NULL handling, or migrations**: read `references/database.md`.
+- **Making outbound HTTP requests or configuring timeouts, TLS verification, redirects, SSRF protection, retries, PSR-18, or PSR-7**: read `references/http-clients.md`.
+- **Encoding or decoding JSON, UTF-8, numbers, dates, NDJSON, or JSON boundaries**: read `references/encoding.md`.
+- **Working with performance, OPcache, caching, profiling, or query optimization**: read `references/performance.md`.
+- **Working with structured logging, PSR-3, Monolog, log context, correlation IDs, metrics, tracing, or OpenTelemetry**: read `references/observability.md`.
+- **Writing or reviewing tests, PHPUnit, mocking, data providers, or coverage**: read `references/testing.md`.
+- **Configuring linting, static analysis, PHPStan, PHP CS Fixer, Rector, or tooling**: read `references/toolchain.md`.
+- **Changing CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, or dependency update automation**: read `references/ci.md`.
+- **Working with PHPDoc tags, DocBlocks, generics, array shapes, or `@template`**: read `references/phpdoc.md`.
 
-| Primary focus                                                                                                                                                                                                                          | Also load                                         |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| Reviewing or improving existing code                                                                                                                                                                                                   | `references/review.md` + `references/pitfalls.md` |
-| Error handling, exceptions, custom error types                                                                                                                                                                                         | `references/error-handling.md`                    |
-| Security, input validation, SQL, XSS, CSRF, auth, cryptography, temporary files, file permissions                                                                                                                                      | `references/security.md`                          |
-| Types, strict_types, union/intersection/DNF, enums                                                                                                                                                                                     | `references/types.md`                             |
-| New project or package layout, PSR-4, composer.json structure                                                                                                                                                                          | `references/project-structure.md`                 |
-| Packages, dependencies, Packagist, Composer package selection                                                                                                                                                                          | `references/packages.md`                          |
-| Configuration management, environment variables, config validation, config-object redaction                                                                                                                                            | `references/configuration.md`                     |
-| Runtime portability for non-security capabilities, OS-specific APIs, platform differences, architecture, fallbacks, and supported-platform tests (see `references/security.md` for cryptography, temporary files, and permissions)     | `references/portability.md`                       |
-| CLI application structure and process behavior: argument parsing, exit codes, standard streams, signal-driven shutdown, and testable command entrypoints (for signal availability and platform guards see `references/portability.md`) | `references/cli-applications.md`                  |
-| Database access, PDO, transactions, NULL handling, migrations                                                                                                                                                                          | `references/database.md`                          |
-| HTTP clients, outbound HTTP, timeouts, TLS verification, redirects, SSRF, retries, PSR-18, PSR-7                                                                                                                                       | `references/http-clients.md`                      |
-| JSON, JSON encoding and decoding, JSON_THROW_ON_ERROR, JsonException, JSON_BIGINT_AS_STRING, JsonSerializable, UTF-8, character encoding, NDJSON                                                                                       | `references/encoding.md`                          |
-| Performance, OPcache, caching, profiling                                                                                                                                                                                               | `references/performance.md`                       |
-| Structured logging, PSR-3, Monolog, log context, correlation IDs, metrics, tracing, OpenTelemetry                                                                                                                                      | `references/observability.md`                     |
-| Tests, PHPUnit, mocking, data providers                                                                                                                                                                                                | `references/testing.md`                           |
-| Tooling, linting, static analysis, PHPStan, CS Fixer                                                                                                                                                                                   | `references/toolchain.md`                         |
-| CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, Dependabot                                                                                                                                                                      | `references/ci.md`                                |
-| PHPDoc tags, DocBlocks, generics, array shapes, @template                                                                                                                                                                              | `references/phpdoc.md`                            |
-
-**Non-code questions**: when no code is involved, do not load the foundation. Load only the reference file whose topic matches the question. Load no file when no topic matches or the question needs no reference.
-
-For a review task, load the files from every topic row whose primary focus matches the code under review. Load only what the task requires. Never pre-load all files.
+For a PHP question that involves no code work, read only the topic files whose conditions match the question. If no condition matches, read no file.
 
 ## Rules that always apply
 
