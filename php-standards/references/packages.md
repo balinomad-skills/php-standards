@@ -34,7 +34,7 @@ Prefer stable releases and packages with clear maintenance ownership. For recomm
 
 ## Dependency hygiene
 
-- Commit `composer.lock`; never commit `vendor/`. See `references/project-structure.md` for the layout rule.
+- Follow `references/project-structure.md` for the `composer.lock` and `vendor/` layout rule.
 - Use `composer install` from the lock file for CI and production; see `references/ci.md` for CI execution. Use `composer update` deliberately and review the lock-file diff.
 - Keep `minimum-stability` at its default `stable`; do not lower it without a deliberate prerelease policy. If the project lowers `minimum-stability`, set `prefer-stable: true`.
 - Avoid development branch constraints such as `dev-main` and unbounded `*` constraints in production requirements.

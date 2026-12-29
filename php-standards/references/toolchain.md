@@ -118,7 +118,6 @@ Alternative: [Psalm](https://psalm.dev/) (similar capability, different annotati
 - **Rector**: `vendor/bin/rector process --dry-run` removes some deprecated and no-op calls, but it is not a complete detector. Rector 2.9.7 removed `utf8_encode()` and `setAccessible()` with `withPhpSets(php83: true)` and did not rewrite `strftime()`. Treat Rector as a refactoring aid, not the detection gate.
 - **PHPCompatibility**: optional. Stable 9.3.5 predates PHP 8. Version 10.0.0-alpha3 supports PHP 7.2 or later and PHP_CodeSniffer 4.0.2 or later, but it is a prerelease. Do not add it to the default toolchain. Pin and verify it against the project's PHP version range if used.
 - **IDE inspections**: optional. Set the IDE PHP language level to the declared version. IDE deprecation inspections are not a CI gate.
-- **Table maintenance**: update the curated table in `references/pitfalls.md` when a supported PHP version is added or a PHP release changes deprecation status.
 
 ## CI and pre-commit
 
@@ -142,7 +141,7 @@ For CI/CD workflows, PHP version matrices, Composer validation and audit in CI, 
 | JSON serialization            | `symfony/serializer`, `crell/serde`                                        |
 | CLI applications              | `symfony/console`                                                          |
 
-Current OpenTelemetry PHP packages require PHP 8.2 or newer. Verify a compatible package set before using them in PHP 8.1 and 8.2 override projects.
+For OpenTelemetry PHP requirements, see `references/observability.md`.
 
 Symfony Console 8.2 requires PHP 8.4.1 or newer, 7.4 requires PHP 8.2 or newer, and 6.4 LTS requires PHP 8.1 or newer. Framework applications use the framework console component. Pin the package through `composer.lock` and evaluate package changes through `references/packages.md`.
 

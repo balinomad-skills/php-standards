@@ -126,14 +126,13 @@ try {
 
 ## Common mistakes
 
-| Mistake                                                          | Fix                                                                                                                 |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Concatenating values into log messages                           | Keep a literal message and pass values in the context array.                                                        |
-| Stringifying exceptions with `$e->getMessage()`                  | Pass `['exception' => $e]` so the formatter records exception details and stack trace.                              |
-| Logging secrets, PII, raw request bodies, or full config objects | Apply `references/security.md` and redact config objects as described in `references/configuration.md`.             |
-| Using high-cardinality metric labels                             | Use bounded attributes such as method, route template, status code, or job name; never use user IDs or raw URLs.    |
-| Leaving spans unended or active scopes attached                  | End spans and detach scopes in `finally`.                                                                           |
-| Using static global log context without resetting it             | Reset request-scoped log context and span context between jobs and requests in long-running workers.                |
-| Treating PSR-3 as a JSON format                                  | Configure a formatter such as Monolog `JsonFormatter`; PSR-3 defines the logger interface only.                     |
-| Duplicating profiling or security rules                          | Keep profiling in `references/performance.md` and security rules in `references/security.md`; cross-reference them. |
-| Logging and rethrowing                                           | Log at one boundary and propagate; see `references/error-handling.md`.                                              |
+| Mistake                                                          | Fix                                                                                                              |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Concatenating values into log messages                           | Keep a literal message and pass values in the context array.                                                     |
+| Stringifying exceptions with `$e->getMessage()`                  | Pass `['exception' => $e]` so the formatter records exception details and stack trace.                           |
+| Logging secrets, PII, raw request bodies, or full config objects | Apply `references/security.md` and redact config objects as described in `references/configuration.md`.          |
+| Using high-cardinality metric labels                             | Use bounded attributes such as method, route template, status code, or job name; never use user IDs or raw URLs. |
+| Leaving spans unended or active scopes attached                  | End spans and detach scopes in `finally`.                                                                        |
+| Using static global log context without resetting it             | Reset request-scoped log context and span context between jobs and requests in long-running workers.             |
+| Treating PSR-3 as a JSON format                                  | Configure a formatter such as Monolog `JsonFormatter`; PSR-3 defines the logger interface only.                  |
+| Logging and rethrowing                                           | Log at one boundary and propagate; see `references/error-handling.md`.                                           |

@@ -19,7 +19,7 @@ false == [];       // true
 true == "string";  // true
 ```
 
-**Fix**: Use `===` for all comparisons unless type coercion is intentional and documented. In switch statements, consider `match` (which uses strict equality).
+**Fix**: Apply the strict equality rule in `references/types.md`. In switch statements, consider `match`, which uses strict equality.
 
 ## Integer overflow and large numbers
 
@@ -75,7 +75,7 @@ if ($contents === false) {
 }
 ```
 
-Never use `@`. Use `JSON_THROW_ON_ERROR` for JSON (see `references/encoding.md`), check return values from IO functions, and validate input everywhere else. See `references/error-handling.md`.
+Use `JSON_THROW_ON_ERROR` for JSON (see `references/encoding.md`), check return values from IO functions, and validate input everywhere else. See `references/error-handling.md`.
 
 ## `strtotime` and date parsing fragility
 
@@ -284,7 +284,7 @@ Never deserialize untrusted user input; it can lead to remote code execution. Us
 
 ## Deprecated, removed, and no-op APIs
 
-This table is curated, not exhaustive. Treat deprecated, soft-deprecated, removed, and no-op APIs for the declared PHP version as defects in new or changed code. Use the detection tools in `references/toolchain.md` for broader coverage.
+This table is curated, not exhaustive. Use the detection tools in `references/toolchain.md` for broader coverage.
 
 | API                                                                                                                                     | Status            | Since                     | Replacement                                                                                                                                                                                                            | Notes                                                                                                                                             |
 | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |

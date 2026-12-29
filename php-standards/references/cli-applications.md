@@ -103,7 +103,7 @@ if (stream_isatty(STDIN)) {
 ## Signal handling
 
 - Use signal handling only for command lifecycle shutdown in long-running commands. Short commands can rely on normal termination unless they must release resources gracefully.
-- Handle `SIGINT` and `SIGTERM` when the signal capability is available. Do not duplicate the `pcntl` capability check or OS guard rule from `references/portability.md`; follow that file for availability and platform behavior.
+- Handle `SIGINT` and `SIGTERM` when the signal capability is available. Follow `references/portability.md` for availability and platform behavior.
 - Enable asynchronous signal dispatch with `pcntl_async_signals(true)` and install handlers with `pcntl_signal()`.
 - Keep the handler minimal. Set a stop flag; do not perform cleanup, write output, or call `exit()` inside the handler. Exit the loop, run cleanup in `finally`, and return a non-zero code when work is interrupted.
 - Do not treat signals as available on every platform; follow `references/portability.md` for platform support. `SIGKILL` cannot be caught or handled.
