@@ -18,7 +18,7 @@ This file covers PHP-specific CI requirements. Use the project's existing CI sys
 ## Workflow security and structure
 
 - Grant the CI job token only the permissions required by each job. In GitHub Actions, set `permissions: contents: read` at workflow level and grant `contents: write` or `security-events: write` only to jobs that need them.
-- Pin every CI dependency. In GitHub Actions, pin third-party actions to a full release tag or commit SHA. Never use `latest`, a branch name, or a floating major tag. Keep a stricter existing project pin policy when one exists.
+- Pin every CI dependency. In GitHub Actions, pin third-party actions to a full release tag, for example `actions/checkout@v7.0.1`. Never use `latest`, a branch name, or a floating major tag. A full release tag is mutable because the owner can move it to a different commit. For stricter security, pin to a full commit SHA with a comment showing the full release tag, for example `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1`. Use the full release tag when human readability is preferred. Keep a stricter existing project pin policy when one exists.
 - Pin tool versions through `composer.lock`, setup inputs, or explicit version commands. Do not rely on runner defaults for Composer, PHPUnit, PHPStan, or PHP CS Fixer.
 - Set a timeout on every job. In GitHub Actions, use `timeout-minutes`.
 - Cancel superseded test and lint runs, but do not cancel an in-progress release. In GitHub Actions, use `concurrency` with `cancel-in-progress: true` for test workflows and `false` for release workflows.
@@ -231,18 +231,18 @@ updates:
 
 ## Common CI mistakes
 
-| Mistake                                  | Fix                                                                                                                     |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Excess token permissions                 | Grant only the permissions each job needs; in GitHub Actions, set `contents: read` at workflow level                    |
-| Floating CI dependency references        | Pin actions, tools, and container images to full release tags or commit SHAs; in GitHub Actions, pin `uses:` references |
-| Missing PHP extensions                   | Install `ext-*` requirements from `composer.json` through the CI setup mechanism or container image                     |
-| `composer update` in CI                  | Use `composer install` from the committed lock file                                                                     |
-| Lock file incompatible with a matrix     | Verify lock compatibility or add a dedicated `composer update --prefer-lowest` job                                      |
-| Missing `composer validate` or audit     | Run `composer validate --strict` and `composer audit`                                                                   |
-| Testing only one PHP version             | Test the minimum and maximum supported PHP versions, plus required overrides                                            |
-| Coverage on every matrix entry           | Collect coverage on one job only                                                                                        |
-| Cancelling the matrix on first failure   | Let all matrix jobs finish; in GitHub Actions, set `fail-fast: false`                                                   |
-| Missing job timeouts                     | Set a timeout on every job; in GitHub Actions, use `timeout-minutes`                                                    |
-| Untrusted pull request code with secrets | Do not expose secrets to fork pull requests; in GitHub Actions, use `pull_request`, not `pull_request_target`           |
-| Ignoring deprecations                    | Fail tests on deprecations when supported and keep deprecation handling configured                                      |
-| Bypassing hooks or checks                | Run the same checks locally and in CI; do not bypass required checks                                                    |
+| Mistake                                  | Fix                                                                                                                                                               |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Excess token permissions                 | Grant only the permissions each job needs; in GitHub Actions, set `contents: read` at workflow level                                                              |
+| Floating CI dependency references        | Pin actions to full release tags, or to full commit SHAs with a comment showing the full release tag; pin tools and container images to exact versions or digests |
+| Missing PHP extensions                   | Install `ext-*` requirements from `composer.json` through the CI setup mechanism or container image                                                               |
+| `composer update` in CI                  | Use `composer install` from the committed lock file                                                                                                               |
+| Lock file incompatible with a matrix     | Verify lock compatibility or add a dedicated `composer update --prefer-lowest` job                                                                                |
+| Missing `composer validate` or audit     | Run `composer validate --strict` and `composer audit`                                                                                                             |
+| Testing only one PHP version             | Test the minimum and maximum supported PHP versions, plus required overrides                                                                                      |
+| Coverage on every matrix entry           | Collect coverage on one job only                                                                                                                                  |
+| Cancelling the matrix on first failure   | Let all matrix jobs finish; in GitHub Actions, set `fail-fast: false`                                                                                             |
+| Missing job timeouts                     | Set a timeout on every job; in GitHub Actions, use `timeout-minutes`                                                                                              |
+| Untrusted pull request code with secrets | Do not expose secrets to fork pull requests; in GitHub Actions, use `pull_request`, not `pull_request_target`                                                     |
+| Ignoring deprecations                    | Fail tests on deprecations when supported and keep deprecation handling configured                                                                                |
+| Bypassing hooks or checks                | Run the same checks locally and in CI; do not bypass required checks                                                                                              |
