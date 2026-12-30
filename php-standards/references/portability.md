@@ -103,6 +103,30 @@ $localTextLineEnding = PHP_EOL;
 - Guard functions from optional or single-platform extensions before calling them. `pcntl` is not available on Windows and is not enabled by default. `posix` can be disabled at compile time. Internal functions can be disabled with `disable_functions`. Use a capability check and an explicit fallback or failure.
 - Do not assume 64-bit integers. Use `PHP_INT_SIZE` or `PHP_INT_MAX` when behavior depends on integer width. Use strings or fixed-width representations for identifiers and values that can exceed `PHP_INT_MAX`. See `references/pitfalls.md` and `references/encoding.md`.
 - Use the input or format's explicit byte order and width when reading or writing binary data. Do not rely on the host architecture. Example: document each field's byte width and endianness in a binary protocol and use matching conversion code.
+- For functions migrated from resources to objects, check for `false` or `null` instead of `is_resource()`. PHP 8.1 migrated FileInfo, FTP, IMAP, LDAP, PgSQL, and PSpell resources to objects; PHP 8.4 migrated DBA and ODBC resources and SOAP URL and SDL handles. Example: `$info = finfo_open(FILEINFO_MIME_TYPE); if ($info === false) { throw new RuntimeException('Cannot open finfo'); }`, not `is_resource($info)`.
+- On PHP 8.6 and later, put `<` or `>` immediately after `s`, `S`, `l`, `L`, `q`, `Q`, `f`, or `d` in `pack()` and `unpack()` format strings to select little-endian or big-endian byte order. Other format codes reject the modifier with `ValueError`. On PHP 8.5 and earlier, use explicit byte-order codes such as `N`, `V`, `J`, `P`, `g`, `G`, `e`, and `E`. On PHP 8.6, a `<` or `>` immediately following a format code is parsed as a modifier rather than the start of an element name in `unpack()`, so use a repeater or rename the output key when needed.
+
+PHP 8.6 and later:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// Explicit big-endian and little-endian 32-bit integers.
+echo bin2hex(pack('l>', 1)), ' ', bin2hex(pack('l<', 1)), "\n"; // 00000001 01000000
+```
+
+PHP 8.5 and earlier:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+// Explicit byte-order codes.
+echo bin2hex(pack('N', 1)), "\n"; // 00000001
+```
 
 ```php
 <?php

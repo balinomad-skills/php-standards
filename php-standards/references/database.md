@@ -27,6 +27,20 @@ $pdo = new PDO(
 - Reuse the connection in long-running workers and handle reconnect after connection loss.
 - Do not enable persistent connections by default. Require measured need and stale-state handling before enabling them.
 - Configure DSN and connection settings through `references/configuration.md`. Keep credentials and secret handling in `references/security.md`. Require `ext-pdo` and the driver extension through `references/packages.md`.
+- On PHP 8.4 and later, driver-specific PDO subclasses are available: `Pdo\Mysql`, `Pdo\Pgsql`, `Pdo\Sqlite`, `Pdo\Odbc`, `Pdo\Firebird`, and `Pdo\DbLib`. Use the matching subclass for driver-specific attributes and methods when the driver extension is loaded. On PHP 8.5 and later, use `Pdo\<Driver>::ATTR_*` constants and methods instead of deprecated `PDO::MYSQL_*`, `PDO::PGSQL_*`, `PDO::SQLITE_*`, `PDO::pgsql*()`, and `PDO::sqlite*()`. On PHP 8.3 and earlier, use `PDO` and the `PDO::*` constants.
+
+PHP 8.4 and later:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+$pdo = new Pdo\Sqlite('sqlite::memory:', null, null, [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    Pdo\Sqlite::ATTR_OPEN_FLAGS => Pdo\Sqlite::OPEN_READWRITE | Pdo\Sqlite::OPEN_CREATE,
+]);
+```
 
 ## Database layer selection
 

@@ -47,6 +47,8 @@ fwrite(STDOUT, "Exporting {$path}.\n");
 - Return integer codes in the range 0 to 254. Do not use 255; PHP reserves it.
 - Never pass a string to `exit()` or `die()`. A string prints the text and exits with code 0.
 - Return an integer from command code and call `exit()` only at the top-level executable boundary. Do not call `exit()` inside commands, services, or domain code because `finally` blocks do not run after `exit()`.
+- On PHP 8.4 and later, `exit()` and `die()` are proper functions: normal type juggling and `strict_types` apply, invalid values throw `TypeError`, and named arguments and variable functions work. Pass an integer exit code or string message, not arrays or resources. Example: `exit(status: 2)` and `$exit = 'exit'; $exit(2);` work on PHP 8.4 and later; PHP 8.1-8.3 treat `exit()` as a language construct and reject named arguments and variable functions.
+- On PHP 8.4 and later, calling parameterless `exit()` inside a shutdown function or object destructor resets the exit code to 0. Do not call `exit()` there; return normally and let the top-level entrypoint set the exit code.
 - Run cleanup in `finally` blocks. Let the top-level CLI entrypoint catch uncaught failures, write diagnostics to stderr, and return exit code 1. Follow `references/error-handling.md` for exception chaining and cleanup and `references/observability.md` for logging.
 
 ```php

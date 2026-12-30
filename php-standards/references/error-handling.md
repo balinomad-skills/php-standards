@@ -55,6 +55,29 @@ try {
 }
 ```
 
+## Discarding return values (`#[\NoDiscard]` and `(void)`)
+
+Use `#[\NoDiscard]` on a function or method whose return value must be consumed. The attribute is ignored on PHP 8.4 and earlier; PHP 8.5 and later emits a warning when the return value is unused. Place the attribute on the concrete implementation: an interface or abstract declaration does not trigger the warning, and an overriding method must repeat the attribute. A method imported from a trait keeps the attribute because the trait method is copied into the using class.
+
+On PHP 8.5 and later, use `(void)` only as a statement to intentionally discard a value. Do not use `(void)` on a project that also supports PHP 8.3 or 8.4 because it is a parse error before PHP 8.5. On those versions, assign the result to a temporary variable such as `$_` when a discard must be documented, or fix the caller to consume the value.
+
+PHP 8.5 and later:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+#[\NoDiscard]
+function saveOrder(): int
+{
+    return 1;
+}
+
+$result = saveOrder(); // consumed
+(void) saveOrder();     // intentionally discarded on PHP 8.5+; use $_ = saveOrder() on PHP 8.3/8.4
+```
+
 ## Custom exception classes
 
 Define custom exceptions per domain boundary. This lets callers distinguish and handle them precisely:

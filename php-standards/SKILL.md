@@ -168,5 +168,6 @@ For any coding task, read every topic file below whose condition matches the act
 - **Configuring linting, static analysis, PHPStan, PHP CS Fixer, Rector, or tooling**: read `references/toolchain.md`.
 - **Changing CI/CD, CI pipelines, GitHub Actions, pre-commit hooks, or dependency update automation**: read `references/ci.md`.
 - **Working with PHPDoc tags, DocBlocks, generics, array shapes, or `@template`**: read `references/phpdoc.md`.
+- **Using cross-version language features without a dedicated topic owner (`#[\Override]`, dynamic class constant fetch, PHP 8.4 array helpers, pipe operator, constant expressions, attributes on compile-time non-class constants, or partial function application)**: read `references/version-features.md`.
 
 For a PHP question that involves no code work, read only the topic files whose conditions match the question. If no condition matches, read no file.

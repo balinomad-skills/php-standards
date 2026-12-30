@@ -47,6 +47,9 @@ $json = json_encode(['id' => $data['id']], JSON_THROW_ON_ERROR);
 - Document `JSON_UNESCAPED_UNICODE` and control-character escaping. Example: `json_encode(['name' => 'München'], JSON_THROW_ON_ERROR)` escapes non-ASCII text, while `JSON_UNESCAPED_UNICODE` emits literal UTF-8; U+0000 through U+001F remain escaped.
 - Limit `JSON_INVALID_UTF8_SUBSTITUTE` and `JSON_INVALID_UTF8_IGNORE` to contracts that permit data loss. Example: `JSON_INVALID_UTF8_SUBSTITUTE` replaces malformed bytes with U+FFFD, and `JSON_INVALID_UTF8_IGNORE` drops them.
 - Use `mb_strlen()` and `mb_substr()` with an explicit encoding for character counts and offsets. Example: use `mb_substr($name, 0, 10, 'UTF-8')`, not `substr($name, 0, 10)`, for a character limit; `strlen()`, `substr()`, and string offsets use bytes.
+- On PHP 8.3 and later, use `mb_str_pad()` with an explicit encoding for multibyte padding. On PHP 8.2 and earlier, compute padding by code point count or use a tested helper. Example: `mb_str_pad('é', 3, '-', STR_PAD_RIGHT, 'UTF-8')` returns `'é--'`.
+- On PHP 8.4 and later, use `mb_trim()`, `mb_ltrim()`, `mb_rtrim()`, `mb_ucfirst()`, and `mb_lcfirst()` with an explicit encoding for multibyte whitespace and case operations. On PHP 8.3 and earlier, use PCRE with the `u` modifier or `mb_convert_case()`/`mb_substr()` helpers as appropriate. Example: `mb_ucfirst('élan', 'UTF-8')` returns `'Élan'`, and `mb_trim(" \u{00A0}é ", null, 'UTF-8')` returns `'é'`.
+- Since PHP 8.2, `strtolower()`, `strtoupper()`, `ucfirst()`, `lcfirst()`, and related core case functions perform ASCII-only case conversion and are not locale-sensitive. Use `mb_strtolower()` or `mb_convert_case()` with an explicit encoding for Unicode text. Example: `strtolower('É')` leaves `'É'` unchanged, while `mb_strtolower('É', 'UTF-8')` returns `'é'`.
 
 ## Numbers
 
@@ -55,6 +58,8 @@ $json = json_encode(['id' => $data['id']], JSON_THROW_ON_ERROR);
 - Require `JSON_PRESERVE_ZERO_FRACTION` when `1.0` must remain a float literal. Example: `json_encode(1.0, JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR)` returns `1.0`, while the default returns `1`.
 - Prohibit `JSON_NUMERIC_CHECK`. Example: `json_encode(['zip' => '01234'], JSON_NUMERIC_CHECK | JSON_THROW_ON_ERROR)` produces `{"zip":1234}` and loses the leading zero.
 - Reject `NAN` and `INF` during validation. Example: `json_encode(['total' => NAN], JSON_THROW_ON_ERROR)` throws `JsonException`.
+- On PHP 8.4 and later, use `RoundingMode` enum cases with `round()` and BCMath for explicit rounding behavior. On PHP 8.3 and earlier, use the `PHP_ROUND_*` constants. Example: `round(2.5, 0, RoundingMode::HalfOdd)` returns `3.0`.
+- On PHP 8.4 and later, use `fpow()` for IEEE 754 power semantics and to avoid the deprecated `0 ** negative` and `pow(0, negative)` behavior. Guard zero and negative exponents on PHP 8.3 and earlier. Example: `fpow(0, -3)` returns `INF`, while `pow(0, -3)` emits `E_DEPRECATED` on 8.4-8.6.
 
 ## Dates and times
 

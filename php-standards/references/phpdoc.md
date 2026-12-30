@@ -165,6 +165,21 @@ public function createUser(string $name, string $email): User { ... }
 
 Format: `@deprecated <version> <replacement or reason>.` PHPStan core does not report usages of `@deprecated` symbols. The `phpstan-deprecation-rules` extension is required to report those usages. When installed, the extension reports them at every level, including level 0. The recommended toolchain in `toolchain.md` installs this extension.
 
+On PHP 8.4 and later, apply `#[\Deprecated(message: ..., since: ...)]` to functions, methods, and class constants that are deprecated, and pair it with `@deprecated` so static analysis and documentation retain the version and replacement. The attribute emits `E_USER_DEPRECATED` when the symbol is used. PHP 8.5 adds support for traits and compile-time constants declared with `const` outside classes. Do not apply the attribute to classes, interfaces, or enums; PHP rejects those targets. On PHP 8.3 and earlier, use `@deprecated` only.
+
+PHP 8.4 and later:
+
+```php
+/**
+ * @deprecated 2.4.0 Use UserService::createFromDto() instead.
+ */
+#[\Deprecated(message: 'Use UserService::createFromDto() instead.', since: '2.4.0')]
+function legacyCreateUser(string $name): string
+{
+    return $name;
+}
+```
+
 ### @internal
 
 Marks a symbol as implementation detail, not part of the public API. PHPStan reports internal usages only when `bleedingEdge` is enabled (PHPStan 2.1.13+ Bleeding Edge). PHPStan checks the top-level namespace, not the package. Psalm reports internal usage by default.

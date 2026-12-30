@@ -28,6 +28,7 @@ This repository publishes one Agent Skill under `php-standards/`. A skill is val
 ## Skill content rules
 
 - Do not add citations, source notes, version-basis sections, verification sections, `unconfirmed` labels, or reviewer-facing material to `php-standards/`.
+- Official PHP manual migration-guide lookup links in `references/versions.md` are the only exception to the no-citations rule. Limit them to official `php.net` migration hub and supported-versions pages for operational lookup. Do not add third-party mirrors or copied upstream content. Keep source-to-statement evidence in `audit/`.
 - Do not remove a verified claim merely because it has no in-skill citation.
 - Keep corrections and removals limited to the affected statements. Do not rewrite unaffected text.
 - When a correction changes a rule or recommendation, update every file under `php-standards/references/` that repeats it.
