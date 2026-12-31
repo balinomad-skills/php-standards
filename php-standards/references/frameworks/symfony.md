@@ -35,7 +35,6 @@ Follow `references/naming.md` for universal naming rules; the table and interfac
 | Form type class       | PascalCase + `Type`                   | `UserType`, `OrderFilterType`                        |
 | Voter class           | PascalCase + `Voter`                  | `PostVoter`                                          |
 | Event subscriber      | PascalCase + `Subscriber`             | `KernelSubscriber`                                   |
-| DTO                   | PascalCase                            | `CreateUserDto`, `OrderSummaryDto`                   |
 
 ## Interfaces: `Interface` suffix (Symfony convention)
 

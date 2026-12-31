@@ -124,7 +124,7 @@ function complex(
 
 ## Enums (PHP 8.1+)
 
-Prefer backed enums for anything stored in a database or serialized:
+Backed enums use `int` or `string` as the backing type. Prefer backed enums for anything stored in a database or serialized:
 
 ```php
 enum Status: string
@@ -312,6 +312,10 @@ class Point
 }
 ```
 
+## Constructor property promotion
+
+Prefer promotion for simple value-holding classes (DTOs, value objects). Do not use promotion when the constructor body needs non-trivial setup per property.
+
 ## Final promoted properties (PHP 8.5+)
 
 On PHP 8.5 and later, constructor property promotion may be used for a final property. On PHP 8.4 and earlier, declare the final property separately and assign it in the constructor:
@@ -349,24 +353,4 @@ On PHP 8.5 and later, casting a float that cannot be represented as an int, such
 
 ## PHPDoc types vs. native types
 
-Prefer native PHP type declarations over PHPDoc annotations. Add PHPDoc only when the native type system cannot express the constraint. See `references/phpdoc.md` for the full tag catalog, array shape syntax, generics (`@template`, `@extends`), and PHPStan/Psalm type extensions.
-
-Quick rule:
-
-```php
-// GOOD: native types sufficient; no PHPDoc needed
-public function findById(int $id): ?User { ... }
-
-// GOOD: PHPDoc adds what native types cannot: the list shape and element type
-/**
- * @return list<User>
- */
-public function findAll(): array { ... }
-
-// BAD: PHPDoc duplicates what the signature already says
-/**
- * @param int $id
- * @return User|null
- */
-public function findById(int $id): ?User { ... }
-```
+See `references/phpdoc.md` for when to write a DocBlock, the full tag catalog, array shape syntax, generics (`@template`, `@extends`), and PHPStan/Psalm type extensions.

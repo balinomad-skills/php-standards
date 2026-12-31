@@ -48,7 +48,7 @@ class Config
 }
 ```
 
-For deprecated APIs, see `references/pitfalls.md`; for tool and package compatibility, see `references/toolchain.md`.
+For the curated deprecated, removed, and no-op API table, see `references/pitfalls.md`; for tool and package compatibility, see `references/toolchain.md`.
 
 ## Deprecated APIs
 
@@ -62,11 +62,11 @@ $label = strftime('%Y-%m-%d');
 $label = date('Y-m-d');
 ```
 
-See `references/pitfalls.md` for the curated API table and `references/toolchain.md` for detection tools.
+This file owns the deprecated-API prohibition and replacement example. `references/pitfalls.md` owns the curated API table and per-API replacements; `references/toolchain.md` owns detection tools.
 
 ## Exact PHP version changes
 
-The official migration guides are operational lookup pointers, not citations or reviewer-facing notes; source-to-statement evidence stays in `audit/`. Each hub links to its new-features, incompatible, deprecated, and other-changes pages. Do not list subpage URLs here or mirror entire pages.
+The official migration guides are operational lookup pointers. Each hub links to its new-features, incompatible, deprecated, and other-changes pages.
 
 - [PHP 8.1 migration guide](https://www.php.net/manual/en/migration81.php)
 - [PHP 8.2 migration guide](https://www.php.net/manual/en/migration82.php)

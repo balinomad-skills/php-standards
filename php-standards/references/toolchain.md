@@ -66,6 +66,14 @@ Reviewed against Packagist and PECL package metadata on 2026-12-29.
 
 For package evaluation and dependency hygiene, see `references/packages.md`.
 
+## Coverage drivers
+
+Coverage requires the Xdebug or PCOV PHP extension loaded in the PHP CLI. These are PHP extensions, not Composer packages. Install the selected driver through the OS package manager, PIE, or the CI environment. For coverage targets and commands, see `references/testing.md`; for CI coverage setup, see `references/ci.md`.
+
+- PCOV is faster than Xdebug for coverage and collects line coverage only. PCOV does not need `XDEBUG_MODE=coverage`.
+- Xdebug also collects branch and path coverage. `XDEBUG_MODE=coverage` is only needed for Xdebug.
+- Load only one coverage driver at a time.
+
 ## Composer
 
 ```bash
@@ -151,7 +159,7 @@ Alternative: [Psalm](https://psalm.dev/) (similar capability, different annotati
 ## Deprecated, removed, and no-op API detection
 
 - **PHPStan with `phpstan/phpstan-deprecation-rules`**: primary static detector. It reports built-in and userland `@deprecated` symbols at every level, including level 0. It is gated by `phpVersion`. It does not detect every removed or no-op API, or runtime-only patterns such as `preg_replace()` modifiers.
-- **Runtime and test diagnostics**: enable `E_ALL` in development. Treat `E_DEPRECATED` as a failure in tests and CI. `PHPUnit 12.5` supports `--fail-on-deprecation`. Verify the option for the PHPUnit release allowed by the project's declared PHP version; see the compatibility table above for runner PHP requirements.
+- **Runtime and test diagnostics**: runtime and PHPUnit settings can fail on deprecations. See `references/error-handling.md` for `E_ALL` and `error_reporting`, `references/testing.md` for PHPUnit deprecation-failure behavior and configuration, and `references/ci.md` for the CI command gate. The compatibility table above lists supported PHPUnit and runner versions.
 - **Rector**: `vendor/bin/rector process --dry-run` removes some deprecated and no-op calls, but it is not a complete detector. Rector 2.9.7 removed `utf8_encode()` and `setAccessible()` with `withPhpSets(php83: true)` and did not rewrite `strftime()`. Treat Rector as a refactoring aid, not the detection gate.
 - **PHPCompatibility**: optional. The compatibility table lists the stable and prerelease lines and their requirements. Do not add it to the default toolchain. Pin and verify it against the project's PHP version range if used.
 - **IDE inspections**: optional. Set the IDE PHP language level to the declared version. IDE deprecation inspections are not a CI gate.

@@ -111,7 +111,7 @@ Avoid generic names (`$data`, `$info`, `$stuff`, `$temp`, `$result`) unless the 
 
 ## Underscore prefixes
 
-See `references/style.md` for the underscore prefix rules.
+Never use a leading underscore to signal protected or private visibility on properties, constants, or methods. Declare visibility explicitly with `public`, `protected`, or `private`; see `references/style.md` for declaration formatting. Method names beginning with `__` are reserved for PHP magic methods.
 
 ## Namespace conventions
 

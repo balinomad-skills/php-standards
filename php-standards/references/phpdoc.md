@@ -4,6 +4,8 @@ PHPStan and Psalm understand the same core syntax; prefixed variants (`@phpstan-
 
 Examples are illustrative and not executable.
 
+For inline-comment policy, see `references/style.md`.
+
 ## When to write a DocBlock
 
 Write a DocBlock when the signature alone is insufficient:
@@ -541,7 +543,3 @@ Class-level (describe the class, not its constructor):
  */
 final class User implements Equatable { ... }
 ```
-
-## Inline comments
-
-Default to no inline comments. Write an inline comment only for an external constraint, a required workaround, or a rejected alternative. Do not use inline comments to restate what the code does. Improve the code instead of adding an inline comment.

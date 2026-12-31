@@ -393,13 +393,7 @@ $allowed = array_intersect_key($requestData, array_flip(['name', 'email', 'bio']
 
 ## Dependency vulnerabilities
 
-Run `composer audit` in CI to detect known CVEs in dependencies:
-
-```bash
-composer audit
-```
-
-Keep dependencies updated. Use Dependabot or Renovate for automated PRs. For package selection and abandoned-package handling, see `references/packages.md`.
+Audit locked dependencies with `composer audit` and remediate reported vulnerabilities before release. Keep dependencies updated. Use Dependabot or Renovate for automated dependency-update pull requests; see `references/ci.md` for CI workflow execution and `references/toolchain.md` for the command reference. For package selection and abandoned-package handling, see `references/packages.md`.
 
 ## eval() and code execution
 

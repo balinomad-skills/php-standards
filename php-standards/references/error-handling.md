@@ -168,7 +168,7 @@ error_reporting = E_ALL
 display_errors  = On
 ```
 
-Never use `@` to suppress errors. Diagnose and fix root causes.
+Never use `@` to suppress errors. Diagnose and fix root causes. Treat `E_DEPRECATED` as a failure in development rather than suppressing it; see `references/testing.md` for PHPUnit test configuration and `references/ci.md` for the CI gate.
 
 ## Converting PHP errors to exceptions
 

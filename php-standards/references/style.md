@@ -1,6 +1,6 @@
 # Style
 
-This file owns indentation detection, project-standard precedence, and the PSR-12/PER indentation default.
+This file owns indentation detection, project-standard precedence, the PSR-12/PER indentation default, and inline-comment policy.
 
 ## File layout
 
@@ -118,7 +118,6 @@ class Foo
 ```
 
 - No `var` keyword.
-- No underscore prefix to signal protected/private.
 - One property or constant per statement.
 - Space between type declaration and property name.
 
@@ -142,7 +141,6 @@ public function fooBar(int $a, string $b = 'default'): ?string
 - Opening brace on its own line, except for a split signature list (see below).
 - No space between method name and `(`.
 - No space after `(` or before `)`.
-- No underscore prefix to signal protected/private.
 
 ### Multi-line signatures
 
@@ -184,10 +182,7 @@ function handle(
 ): void { ... }
 ```
 
-For PHP 8.1 overrides, use a union or intersection type without DNF.
-
-- `null` in a union MUST be last: `string|null`, not `null|string`.
-- A single type unioned with `null` SHOULD use `?T` shorthand.
+For nullable, union, intersection, and DNF type rules and version gates, see `references/types.md`.
 
 ### Variadic and reference parameters
 
@@ -360,7 +355,6 @@ enum Status: string
 }
 ```
 
-- Backed enums use `int` or `string` backing type.
 - Methods and constants follow the same visibility and formatting rules as class methods and constants, except that non-public enum methods and constants MUST use `private`.
 
 ## Readonly properties and classes
@@ -398,4 +392,10 @@ class User
 }
 ```
 
-Prefer promotion for simple value-holding classes (DTOs, value objects). Do not use promotion when the constructor body needs non-trivial setup per property.
+For constructor property promotion usage guidance and promoted property semantics, see `references/types.md`.
+
+## Inline comments
+
+Default to no inline comments. Write an inline comment only for an external constraint, a required workaround, or a rejected alternative. Do not use inline comments to restate what the code does. Improve the code instead of adding an inline comment.
+
+For DocBlocks and PHPDoc tags, see `references/phpdoc.md`.

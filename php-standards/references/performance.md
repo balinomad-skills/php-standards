@@ -65,33 +65,47 @@ Use Redis or Memcached for shared caches in multi-server deployments. APCu cache
 For connection, transaction, and NULL handling, see `references/database.md`.
 
 - Retrieve only the columns you need. Avoid `SELECT *`.
-- Use eager loading to prevent N+1 queries:
+- Eager-load or batch-load related data to prevent N+1 queries. The rule is one query per relation set, not one query per row; ORM callers use the eager-loading API in the active framework file:
 
 ```php
-// BAD: N+1 (one query per user's posts)
-$users = User::all();
+// BAD: one query per user for post counts
+$users = $pdo->query('SELECT id, name FROM users')->fetchAll();
 foreach ($users as $user) {
-    echo $user->posts->count();  // query per iteration
+    $stmt = $pdo->prepare('SELECT COUNT(*) FROM posts WHERE user_id = ?');
+    $stmt->execute([$user['id']]);
+    $postCounts[$user['id']] = (int) $stmt->fetchColumn();
 }
 
-// GOOD: 2 queries total
-$users = User::with('posts')->get();
-foreach ($users as $user) {
-    echo $user->posts->count();
+// GOOD: two queries total
+$users = $pdo->query('SELECT id, name FROM users')->fetchAll();
+$postCounts = [];
+if ($users !== []) {
+    $ids = array_column($users, 'id');
+    $placeholders = implode(', ', array_fill(0, count($ids), '?'));
+    $stmt = $pdo->prepare(
+        "SELECT user_id, COUNT(*) AS post_count FROM posts WHERE user_id IN ($placeholders) GROUP BY user_id"
+    );
+    $stmt->execute($ids);
+    $postCounts = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
 }
 ```
 
 - Add database indexes on columns used in `WHERE`, `JOIN`, and `ORDER BY`.
 - Use `EXPLAIN` / `EXPLAIN ANALYZE` to examine slow queries.
 - Paginate large result sets; never load unbounded result sets into memory.
-- Use chunked processing for large batches:
+- Use chunked processing for large batches. Prefer keyset pagination over large offsets so each batch is bounded and rows are not skipped or repeated:
 
 ```php
-User::query()->chunkById(500, function (Collection $users) {
+$lastId = 0;
+do {
+    $stmt = $pdo->prepare('SELECT id, email FROM users WHERE id > ? ORDER BY id LIMIT 500');
+    $stmt->execute([$lastId]);
+    $users = $stmt->fetchAll();
     foreach ($users as $user) {
-        dispatch(new SendReminderJob($user));
+        // Process or enqueue work for this row.
+        $lastId = (int) $user['id'];
     }
-});
+} while (count($users) === 500);
 ```
 
 ## Memory management

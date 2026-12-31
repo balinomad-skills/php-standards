@@ -38,6 +38,8 @@ Minimum `phpunit.xml`:
 </phpunit>
 ```
 
+Treat deprecations as test failures. `PHPUnit 12.5` supports `--fail-on-deprecation`; verify the option for the PHPUnit release allowed by the project's declared PHP version, and see the compatibility table in `references/toolchain.md` for runner PHP requirements. When the PHPUnit release does not support the option, configure equivalent deprecation handling in `phpunit.xml`. For the CI command gate, see `references/ci.md`.
+
 ## Test structure: Arrange / Act / Assert
 
 Every test follows the AAA pattern:
@@ -232,11 +234,7 @@ Generate a coverage report:
 XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-html build/coverage
 ```
 
-Coverage requires the Xdebug or PCOV PHP extension loaded in the PHP CLI. These are PHP extensions, not Composer packages. Install the driver through the OS package manager, PIE, or the CI environment. See `references/ci.md` for the `shivammathur/setup-php` coverage setup.
-
-- PCOV is faster than Xdebug for coverage and collects line coverage only. PCOV does not need `XDEBUG_MODE=coverage`.
-- Xdebug also collects branch and path coverage. `XDEBUG_MODE=coverage` is only needed for Xdebug.
-- Load only one coverage driver at a time.
+Coverage requires Xdebug or PCOV loaded in the PHP CLI. See `references/toolchain.md` for coverage-driver selection, installation, and behavior, and `references/ci.md` for the CI coverage setup with `shivammathur/setup-php`.
 
 ## Test isolation
 

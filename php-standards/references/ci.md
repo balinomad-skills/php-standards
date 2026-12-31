@@ -1,6 +1,6 @@
 # CI/CD and pre-commit
 
-This file owns CI/CD workflows, pre-commit hooks, dependency update automation, and release workflows for PHP projects. For tool versions and configuration, see `references/toolchain.md`. For test design and coverage targets, see `references/testing.md`. For dependency vulnerability policy, see `references/security.md`. For package selection and dependency hygiene policy, see `references/packages.md`.
+This file owns CI/CD workflows, pre-commit hooks, dependency update workflow and configuration execution, and release workflows for PHP projects. For tool versions and configuration, see `references/toolchain.md`. For test design and coverage targets, see `references/testing.md`. For dependency vulnerability and remediation policy, see `references/security.md`. For package selection and dependency hygiene policy, see `references/packages.md`.
 
 This file covers PHP-specific CI requirements. Use the project's existing CI system; the examples use GitHub Actions. GitHub Actions keys such as `permissions`, `concurrency`, `timeout-minutes`, and `pull_request_target` are examples, not portable syntax. Apply the same PHP requirements and safeguards in GitLab CI, Jenkins, or another CI system, and use that system's syntax instead of copying GitHub Actions syntax.
 
@@ -75,7 +75,7 @@ vendor/bin/phpunit --fail-on-deprecation
 - `composer audit` checks installed dependencies for known vulnerabilities; after `composer install` from the lock file, these match the locked dependency set. Use `--locked` to audit the lock file directly without an installed `vendor/` directory. See `references/security.md` for the dependency vulnerability policy.
 - Use `composer install` from the committed lock file in CI. Do not run `composer update` in the normal test job.
 - Use `--error-format=github` with GitHub Actions annotations; use the project's CI annotation format otherwise.
-- Use `--fail-on-deprecation` only when the project's PHPUnit version supports it; configure equivalent deprecation handling in `phpunit.xml` when it does not.
+- Use `--fail-on-deprecation` only when the project's PHPUnit version supports it; see `references/testing.md` for PHPUnit deprecation-failure behavior and configuration.
 - Collect coverage with PCOV or Xdebug on one job and upload the report there.
 
 ## Pre-commit hooks
@@ -208,7 +208,7 @@ jobs:
 
 ## Dependency updates
 
-Use Dependabot or Renovate for automated dependency updates. Dependabot is GitHub-specific; use Renovate when the project uses another CI system or needs multi-platform updates. Keep the dependency vulnerability policy in `references/security.md`.
+For dependency update and remediation policy, including whether to use automated updates, see `references/security.md`. Configure and run the chosen update automation in CI; Dependabot is GitHub-specific, so use Renovate when the project uses another CI system or needs multi-platform updates.
 
 GitHub Dependabot example:
 

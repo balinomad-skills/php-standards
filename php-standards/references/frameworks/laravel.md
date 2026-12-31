@@ -27,9 +27,6 @@ Follow `references/naming.md` for universal naming rules; the table and interfac
 | Route name          | `dot.notation`                | `users.index`, `admin.users.show`          |
 | Config key          | `snake_case`                  | `config('app.debug')`                      |
 | Blade view file     | `snake_case` or `kebab-case`  | `user_profile.blade.php`                   |
-| Job class           | PascalCase verb phrase        | `ProcessPaymentRefund`                     |
-| Event class         | PascalCase past tense         | `OrderShipped`                             |
-| Listener class      | PascalCase verb phrase        | `SendShipmentNotification`                 |
 | Policy class        | PascalCase + `Policy`         | `UserPolicy`, `OrderPolicy`                |
 | Observer class      | PascalCase + `Observer`       | `UserObserver`                             |
 | Rule class          | PascalCase                    | `ValidPhoneNumber`                         |
@@ -118,6 +115,18 @@ $orders = Order::all();
 foreach ($orders as $order) {
     echo $order->customer->name; // query per iteration
 }
+```
+
+Process large result sets in chunks with `chunkById()` and dispatch slow per-row work to queued jobs (see `references/performance.md`):
+
+```php
+use Illuminate\Support\Collection;
+
+User::query()->chunkById(500, function (Collection $users) {
+    foreach ($users as $user) {
+        dispatch(new SendReminderJob($user));
+    }
+});
 ```
 
 - Use `->sole()` instead of `->first()` when exactly one result is expected.
