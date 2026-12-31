@@ -68,6 +68,8 @@ This file owns the deprecated-API prohibition and replacement example. `referenc
 
 The official migration guides are operational lookup pointers. Each hub links to its new-features, incompatible, deprecated, and other-changes pages.
 
+For migrations from PHP versions before 8.1, use the migration guides listed in the [PHP manual appendices](https://www.php.net/manual/en/appendices.php).
+
 - [PHP 8.1 migration guide](https://www.php.net/manual/en/migration81.php)
 - [PHP 8.2 migration guide](https://www.php.net/manual/en/migration82.php)
 - [PHP 8.3 migration guide](https://www.php.net/manual/en/migration83.php)

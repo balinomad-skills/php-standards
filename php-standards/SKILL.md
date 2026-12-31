@@ -1,7 +1,7 @@
 ---
 name: php-standards
 description: |
-    Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code. Applies PHP coding standards and review rules to PHP source code, project layout, dependencies, testing, and tooling. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, strict_types, Packagist. Does not apply to general web-development questions that mention PHP incidentally. Does not apply to non-PHP code in a mixed-language project, where the matching language skill applies when available. Does not apply to generic CI/CD, security, or dependency questions that do not involve PHP or a PHP project.
+    Triggers on all PHP coding tasks: writing, reviewing, debugging, and improving PHP code, and on requests to plan migration from PHP versions below 8.1. Applies PHP coding standards and review rules to PHP source code, project layout, dependencies, testing, and tooling. Also triggers when .php files, composer.json, or composer.lock are present. Keywords: PHP, Laravel, Symfony, CodeIgniter, Composer, PSR, PHPUnit, artisan, strict_types, Packagist. Does not apply to general web-development questions that mention PHP incidentally. Does not apply to non-PHP code in a mixed-language project, where the matching language skill applies when available. Does not apply to generic CI/CD, security, or dependency questions that do not involve PHP or a PHP project.
 license: MIT
 metadata:
     version: 1.0.0
@@ -37,11 +37,22 @@ Run once at the start of any session where `.php` files, `composer.json`, or `co
 
     > No PHP version signal found in the provided files. May I use PHP 8.3 as the project baseline?
 
-    If the detected version is below 8.1, announce the unsupported version and stop:
+    If the detected version is below 8.1, announce the unsupported version and stop. Include the detected version in place of the version shown in this sample:
 
-    > PHP 8.0 is below the minimum supported version (8.1). This skill does not support this version. Declare PHP 8.1 or newer to continue.
+    > PHP 7.4 is below the minimum supported version (8.1). This skill does not support this version. Declare PHP 8.1 or newer to continue.
 
     Stop code generation. Do not present PHP 8.1 syntax as valid for the project. Wait for the user to declare a supported version before continuing.
+
+    If the user explicitly asks for migration help, give the following checklist without generating application code:
+
+    1. Record the current PHP version, framework, and dependency versions.
+    2. Choose a supported target version at or above the PHP 8.3 baseline.
+    3. Follow the official PHP migration guide for each version step from the recorded version to the target; see `references/versions.md`.
+    4. Upgrade the framework and dependencies alongside each PHP step so each intermediate combination is supported.
+    5. Run static and runtime compatibility checks and the existing tests at each step; use `references/toolchain.md` when it identifies a suitable tool.
+    6. Plan deployment rollback and keep database changes separate.
+
+    This is signposting only. The skill does not verify migration steps, tool behavior, or compatibility with the pre-8.1 version. A migration target does not change the declared version. Continue to stop code generation until the user declares that the project's current version is supported.
 
     Once a supported version is declared or accepted, keep it fixed for the session. Do not ask again to re-confirm the version. If a project declares PHP 8.1 or 8.2, warn the user. State that the declared version is end of life. Use only code compatible with the fixed PHP version in the main answer.
 
