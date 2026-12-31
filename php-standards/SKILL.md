@@ -43,7 +43,7 @@ Run once at the start of any session where `.php` files, `composer.json`, or `co
 
     Stop code generation. Do not present PHP 8.1 syntax as valid for the project. Wait for the user to declare a supported version before continuing.
 
-    Once a supported version is declared or accepted, keep it fixed for the session. Do not ask again to re-confirm the version. If a project declares PHP 8.1 or 8.2, warn the user. State that the declared version is end of life or near end of life. Use only code compatible with the fixed PHP version in the main answer.
+    Once a supported version is declared or accepted, keep it fixed for the session. Do not ask again to re-confirm the version. If a project declares PHP 8.1 or 8.2, warn the user. State that the declared version is end of life. Use only code compatible with the fixed PHP version in the main answer.
 
     When a compatible solution exists and a newer feature improves the code, you may show it in a separate block. Annotate the block with the required version. Put code incompatible with the fixed PHP version only in that separate block. If the user marks the version as strict or declines a newer feature suggestion, do not suggest newer features again.
 
@@ -124,7 +124,7 @@ Run once at the start of any session where `.php` files, `composer.json`, or `co
 
     Example:
 
-    > PHP 8.2 is behind Laravel 13, which requires PHP 8.3 or newer. Preferred: raise PHP to PHP 8.3 or newer. Alternative: use Laravel 12 with PHP 8.2 and accept the security-only warning. Which option do you want?
+    > PHP 8.2 is behind Laravel 13, which requires PHP 8.3 or newer. Preferred: raise PHP to PHP 8.3 or newer. Alternative: use Laravel 12 with PHP 8.2 and accept the PHP end-of-life warning and Laravel security-only warning. Which option do you want?
 
     Before changing either version, check existing code and dependencies for compatibility. Do not silently change either version. After the user decides, update the fixed version or versions for the session and recheck compatibility.
 

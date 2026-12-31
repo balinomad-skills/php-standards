@@ -64,7 +64,7 @@ Nothing is installed by this path, so there is nothing to remove.
 
 ## What's inside
 
-php-standards governs PHP source code for writing, reviewing, debugging, and improving PHP projects. The default minimum version is PHP 8.3. For new projects, recommend PHP 8.5, with PHP 8.6 acceptable when dependencies support it; 8.3 remains the supported floor. Reviewed against PHP 8.3 to 8.6 (2026-12).
+php-standards governs PHP source code for writing, reviewing, debugging, and improving PHP projects. The default minimum version is PHP 8.3. For new projects, recommend PHP 8.5, with PHP 8.6 acceptable when dependencies support it; 8.3 remains the supported floor. Override-eligible with end-of-life warning: PHP 8.1 and 8.2. Reviewed against PHP 8.3 to 8.6 (2026-12).
 
 - PHP and framework version detection at session start, including version policies and PHP/framework compatibility checks for Laravel 12/13, Symfony 6.4/7.4/8.1/8.2, and CodeIgniter 4
 - Style and naming baseline for every coding task
