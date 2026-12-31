@@ -124,6 +124,8 @@ function complex(
 
 ## Enums (PHP 8.1+)
 
+For declaration formatting examples, see `references/style.md`.
+
 Backed enums use `int` or `string` as the backing type. Prefer backed enums for anything stored in a database or serialized:
 
 ```php
@@ -160,6 +162,8 @@ enum Direction
 ```
 
 ## Readonly properties (PHP 8.1+)
+
+For declaration formatting examples, see `references/style.md`.
 
 A readonly property can be initialized once, normally in the constructor, and cannot be modified afterward. Use for DTOs, value objects, and domain events:
 
@@ -209,6 +213,8 @@ class PromotedConfig
 
 ## Readonly classes (PHP 8.2+)
 
+For declaration formatting examples, see `references/style.md`.
+
 `readonly class` makes every property implicitly readonly. Prefer over annotating each property individually when all properties are readonly:
 
 ```php
@@ -239,6 +245,8 @@ $money = new readonly class (100) {
 
 ## Asymmetric visibility (PHP 8.4+)
 
+For declaration formatting examples, see `references/style.md`.
+
 Control read and write access independently:
 
 ```php
@@ -251,7 +259,7 @@ class Product
 
 Use for domain entities where reads should be public but writes should be controlled by the class or its subclasses.
 
-On PHP 8.4 and later, asymmetric visibility applies only to typed properties. The set visibility must be the same as or more restrictive than the get visibility; `protected public(set)` is a syntax error. A `private(set)` property is automatically final and cannot be redeclared in a child class. Do not put spaces in the modifier: `private(set)`, not `private( set )`. On PHP 8.3 and earlier, including PHP 8.1 and 8.2 override projects, use a private or protected property with a getter method or constructor initialization, such as `private int $id; public function id(): int { return $this->id; }`.
+On PHP 8.4 and later, asymmetric visibility applies only to typed properties. The set visibility must be the same as or more restrictive than the get visibility; `protected public(set)` is a syntax error. A `private(set)` property is automatically final and cannot be redeclared in a child class. On PHP 8.3 and earlier, including PHP 8.1 and 8.2 override projects, use a private or protected property with a getter method or constructor initialization, such as `private int $id; public function id(): int { return $this->id; }`.
 
 On PHP 8.5 and later, static properties may use asymmetric visibility. On PHP 8.4 and earlier, static asymmetric visibility is a fatal error; use a private static property with a static accessor instead:
 

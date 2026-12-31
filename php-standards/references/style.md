@@ -120,6 +120,9 @@ class Foo
 - No `var` keyword.
 - One property or constant per statement.
 - Space between type declaration and property name.
+- Write the asymmetric visibility modifier without spaces: `private(set)`, not `private( set )`.
+
+For asymmetric visibility rules, version gates, and fallbacks, see `references/types.md`.
 
 ### Abstract, final, static ordering
 
@@ -357,6 +360,8 @@ enum Status: string
 
 - Methods and constants follow the same visibility and formatting rules as class methods and constants, except that non-public enum methods and constants MUST use `private`.
 
+For enum semantics, backed versus pure enums, and version gates, see `references/types.md`.
+
 ## Readonly properties and classes
 
 ```php
@@ -369,7 +374,7 @@ class Point
     ) {}
 }
 
-// Readonly class (PHP 8.2+): all properties implicitly readonly
+// Readonly class (PHP 8.2+)
 readonly class Money
 {
     public function __construct(
@@ -378,6 +383,8 @@ readonly class Money
     ) {}
 }
 ```
+
+For readonly rules, version gates, cloning, defaults, and anonymous classes, see `references/types.md`.
 
 ## Constructor property promotion
 
