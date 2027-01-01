@@ -5,7 +5,7 @@ description: |
 license: MIT
 metadata:
     version: 1.0.0
-    updated: "2026-12-26"
+    updated: "2027-01-01"
     php_reviewed: 8.6.1
 ---
 
